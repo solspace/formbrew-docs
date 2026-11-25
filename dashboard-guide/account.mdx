@@ -1,0 +1,101 @@
+---
+title: "Your account"
+description: "Change your name and password, set up two-step verification and passkeys, connect Google, and review where you're signed in."
+---
+
+Your account belongs to you, not to a workspace. To manage it, open the menu with your name at the bottom of the sidebar:
+
+- **Profile** changes your name.
+- **Account settings** controls how you sign in, and shows where you're signed in and your recent security activity.
+
+## Profile
+
+Your name is shown to the people you work with in Formbrew workspaces. Edit it and select **Save**. You can't change your account's email address yet.
+
+## Confirm it's you
+
+Some changes add or remove a way into your account. Formbrew asks you to confirm it's you before you make them, unless you signed in within the last 10 minutes:
+
+- Adding or removing a passkey.
+- Connecting or disconnecting Google.
+- Setting a password on an account that only uses Google.
+- Creating a management token or changing its permissions. See [Agent access](/dashboard-guide/agent-access).
+
+In **Confirm it's you**, enter your **Password** and select **Confirm with password**. If your account has a passkey, you can select **Use a passkey** instead. A confirmation counts for 10 minutes.
+
+{/* docs-check: production-setting auth.google-sign-in */}
+
+If your account uses Google, you can also select **Sign in with Google again**. Google brings you back to the same page, where you make the change again.
+
+## Password
+
+Enter your **Current password** and a **New password**, then select **Change password**. Changing your password signs out every other device.
+
+Passwords are 12 to 128 characters long. Formbrew refuses a password that has appeared in a data breach.
+
+If your account only uses Google, enter a **New password** and select **Set password**. You can then sign in with your email too, and turn on two-step verification.
+
+## Two-step verification
+
+Two-step verification asks for a code from an authenticator app after your password. It protects password sign-in, so your account needs a password first. A Google sign-in relies on your Google account's own security, and a passkey is already two factors, so neither asks for the code.
+
+### Turn on two-step verification
+
+1. Select **Turn on two-step verification**, enter your **Password**, and select **Continue**.
+2. Scan the QR code with an authenticator app such as 1Password, Google Authenticator, or Microsoft Authenticator. If you can't scan it, enter the key shown under the code in the app.
+3. Save your 10 backup codes with **Copy codes** or **Download**, and keep them somewhere safe. Each code signs you in once if you lose your authenticator. Then select **I've saved my backup codes**.
+4. Enter the **Authenticator code** your app shows now and **One of your backup codes**, then select **Turn on**. The backup code you enter still works afterwards.
+
+Formbrew then suggests adding a passkey. A passkey also gets you in if you lose your authenticator.
+
+### Backup codes
+
+Account settings warns you when 3 or fewer backup codes are left. To replace them all, select **Create new backup codes** and enter your password. Your old codes stop working.
+
+### Turn off two-step verification
+
+Select **Turn off** and enter your password. Password sign-ins stop asking for a code, and your backup codes stop working.
+
+## Passkeys
+
+A passkey signs you in with your fingerprint, face, or device PIN, without a password or two-step code. Your password or Google stays as a fallback.
+
+1. Select **Add a passkey**.
+2. Enter a **Name** that tells your passkeys apart, such as the device it's on, and select **Continue**.
+3. Save the passkey where your browser or password manager asks.
+
+Select **Rename** next to a passkey to change its name. Select **Remove** and then **Remove passkey** to delete it. Also remove it from your device or password manager.
+
+## Google
+
+{/* docs-check: production-setting auth.google-sign-in */}
+
+Connect Google to sign in with **Continue with Google**. Select **Connect Google** and choose the Google account that uses your Formbrew email address. Formbrew refuses a Google account with a different address.
+
+To stop signing in with Google, select **Disconnect Google**, then **Disconnect**. If Google is your only way to sign in, set a password first.
+
+## Signed-in devices
+
+**Signed-in devices** lists every browser where your account is signed in, and marks the one you're using with **This device**. A session lasts 7 days and renews while you use Formbrew.
+
+- **Sign out other devices** keeps you signed in on this device only.
+- **Sign out everywhere** signs out every device, including this one.
+
+## Recent security activity
+
+**Recent security activity** lists your 50 latest sign-ins and changes to how you sign in, newest first. Each entry shows when it happened, the browser, and the IP address. Only you can see it.
+
+If you don't recognize an entry, change your password and select **Sign out everywhere**.
+
+## Security notices
+
+Formbrew emails a security notice to your account's address when:
+
+- Your password is changed, reset, or set.
+- Two-step verification is turned on or off, or you create new backup codes.
+- A backup code is used. The email says how many are left.
+- A passkey is added or removed.
+- Google is connected or disconnected.
+- You create a management token or change its permissions.
+
+Signing in doesn't send a notice. If a notice describes a change you didn't make, change your password and select **Sign out everywhere**.

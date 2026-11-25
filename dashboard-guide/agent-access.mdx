@@ -14,6 +14,8 @@ A management token lets a coding agent create and edit forms in one workspace wi
 5. Optionally set an expiration date. Tokens don't expire unless you set one.
 6. Click **Create token**.
 
+If you didn't sign in within the last 10 minutes, Formbrew asks you to [confirm it's you](/dashboard-guide/account#confirm-its-you) first. A token can act for you until it expires or is revoked, so Formbrew also emails you when you create one.
+
 Copy the token and the workspace ID before you close the dialog. Formbrew shows the token only once and keeps only a hash of it.
 
 Give the token to your agent through its secure configuration or an environment variable. Don't paste it into a chat, commit it to a repository, or put it in website code. [Managed mode](/agents/managed-mode) explains how agents use it.
@@ -32,7 +34,7 @@ Tokens can never change billing, members, workspace settings, or webhooks, add e
 
 ## Change or revoke a token
 
-In **Agent access**, click **Edit access** to rename a token or replace its permissions. The new permissions apply to the token's next request.
+In **Agent access**, click **Edit access** to rename a token or replace its permissions. The new permissions apply to the token's next request. Replacing permissions asks you to confirm it's you, like creating a token, and emails you. Renaming doesn't.
 
 Click **Revoke** to stop a token immediately. You can't undo a revocation. Create a new token instead; it doesn't inherit the old token's permissions.
 

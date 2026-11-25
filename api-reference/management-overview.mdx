@@ -10,7 +10,7 @@ https://api.formbrew.com/management/v1
 ```
 
 <Note>
-  Your own code can call the form, field, allowed origin, form status, public form token, email settings, and submission operations with a [management token](/agents/managed-mode). Each token belongs to one workspace and holds only the permissions a workspace owner or administrator grants. Every other operation accepts only sign-in tokens issued to the Formbrew dashboard. Formbrew doesn't offer OAuth apps.
+  Your own code can call the form, field, allowed origin, form status, public form token, email settings, and submission operations with a [management token](/agents/managed-mode). Each token belongs to one workspace and holds only the permissions a workspace owner or administrator grants. Every other operation works only from the Formbrew dashboard, while you're signed in. Formbrew doesn't offer OAuth apps.
 </Note>
 
 ## What you can do today
@@ -25,12 +25,12 @@ The Management API and the Public API are separate. Public form tokens don't wor
 
 ## Authentication
 
-Except for the health checks, the OpenAPI document, and an internal billing callback, every operation requires an `Authorization: Bearer` header with one of these credentials:
+Except for the health checks, the OpenAPI document, and an internal billing callback, every operation requires one of these credentials:
 
-- An access token from a signed-in dashboard session. Dashboard sign-in tokens aren't a supported credential for integrations.
-- A management token, which starts with `fbm_`. It works only on the operations listed in the note above, within its permissions. Other operations return `403` with `MANAGEMENT_TOKEN_OPERATION_NOT_ALLOWED`. See [Managed mode](/agents/managed-mode#authenticate-requests) for permissions and errors.
+- A management token, which starts with `fbm_`, in an `Authorization: Bearer` header. It works only on the operations listed in the note above, within its permissions. Other operations return `403` with `MANAGEMENT_TOKEN_OPERATION_NOT_ALLOWED`. See [Managed mode](/agents/managed-mode#authenticate-requests) for permissions and errors.
+- The dashboard's sign-in session, a cookie that only the Formbrew dashboard can use. It isn't a supported credential for integrations.
 
-A missing or invalid token returns `401`. Browsers can call the API only from the dashboard.
+A missing or invalid credential returns `401`. Browsers can call the API only from the dashboard.
 
 ## Workspace selection
 

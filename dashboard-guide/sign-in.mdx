@@ -1,0 +1,77 @@
+---
+title: "Sign in"
+description: "Create your account from an invitation, sign in with a password, passkey, or Google, and reset a forgotten password."
+---
+
+Formbrew accounts are by invitation. You can create one from either of these:
+
+- A workspace invitation, which a workspace owner or admin sends you. See [Members and roles](/dashboard-guide/members#invite-a-member).
+- A sign-up invitation from Formbrew, for creating your own workspace.
+
+## Create your account
+
+1. Open the link in your invitation email. Invitations expire after seven days.
+2. Check the **Email**. It's the address the invitation was sent to, and you can't change it.
+3. Enter your **Name** and a **Password**, then select **Create account**.
+
+Passwords are 12 to 128 characters long. Formbrew refuses a password that has appeared in a data breach.
+
+After a workspace invitation, select **Accept invitation** to join the workspace, or **Decline**. After a sign-up invitation, create your first workspace. See [Workspaces](/dashboard-guide/workspaces).
+
+{/* docs-check: production-setting auth.google-sign-in */}
+
+Instead of choosing a password, you can select **Continue with Google**. Choose the Google account that uses the invited address. Formbrew refuses any other Google account.
+
+If the page says **This invitation can't be used**, the link has expired, was revoked, or was already used. Ask whoever invited you to send a new one. If you already have an account, select **Sign in** at the bottom of the page.
+
+## Sign in
+
+Open [formbrew.com](https://formbrew.com) and select **Log in**. Then sign in in one of these ways:
+
+- Enter your **Email** and **Password**, then select **Sign in**. If two-step verification is on, Formbrew then asks for a code.
+- Use a passkey. When you select the **Email** field, your browser offers the passkeys you saved for Formbrew. You can also select **Sign in with a passkey**. A passkey sign-in doesn't ask for a two-step code.
+
+{/* docs-check: production-setting auth.google-sign-in */}
+
+You can also select **Continue with Google** once your account uses Google: you created it with Google, or you connected Google in [Account settings](/dashboard-guide/account#google). Google always asks which of your Google accounts to use. Formbrew never connects a Google account during sign-in, even one with the same email address. Sign in another way and connect Google first.
+
+You stay signed in on a device for 7 days, and the session renews while you use Formbrew. To sign out, open the menu with your name at the bottom of the sidebar and select **Log out**. See [Signed-in devices](/dashboard-guide/account#signed-in-devices) to sign out other devices.
+
+| Message | What to do |
+| --- | --- |
+| **That email and password don't match an account.** | Check both, or [reset your password](#reset-your-password). |
+| **Too many attempts. Wait a few minutes and try again.** | Formbrew limits sign-in attempts from one IP address and for one email. Wait, then try again. |
+| **Sign-in is temporarily unavailable. Try again in a minute.** | Formbrew can't check sign-in attempts right now. Try again shortly. |
+| **Formbrew couldn't be reached. Check your connection and try again.** | Your request didn't reach Formbrew. Check your connection, then try again. |
+
+## Two-step verification
+
+If you turned on [two-step verification](/dashboard-guide/account#two-step-verification), every password sign-in asks for a code after your password.
+
+1. Enter the 6-digit **Authenticator code** from your authenticator app.
+2. Select **Continue**.
+
+Without your app, select **Use a backup code instead** and enter one of your backup codes. Each code works once, and Formbrew emails you when one is used.
+
+Five wrong codes end that sign-in: Formbrew takes you back to the first step, and you sign in again to get another try. After 10 wrong codes in a row, two-step verification locks for 15 minutes.
+
+Formbrew doesn't remember devices, so every password sign-in asks for a code.
+
+### If you lose your authenticator
+
+Sign in with a passkey or Google, if your account has one. Then, in [Account settings](/dashboard-guide/account#two-step-verification), turn two-step verification off and on again with your new authenticator app.
+
+<Warning>
+  If you lose your authenticator and every backup code, and your account has no passkey or Google, you can't sign in yet. Keep your backup codes somewhere safe, and add a passkey as a second way in.
+</Warning>
+
+## Reset your password
+
+1. On the sign-in page, select **Forgot password?**
+2. Enter your account's **Email** and select **Send reset link**.
+3. Open the link in the email. It works for an hour.
+4. Enter your new password in **New password** and **New password again**, then select **Save new password**.
+
+Formbrew shows **Check your email** whether or not the address has an account, and limits how many reset emails one address receives.
+
+A reset signs out every device and doesn't sign you in. Sign in with your new password afterwards. If two-step verification is on, Formbrew still asks for a code. If your account only uses Google, a reset gives it a password.

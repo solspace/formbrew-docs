@@ -19,9 +19,10 @@ Paths are relative to `https://api.formbrew.com/management/v1`. Unless noted, op
 | `GET` | `/ready` | Reports whether the service can handle requests; returns `503` when it can't. No authentication. |
 | `GET` | `/openapi.json` | Downloads the Management API OpenAPI document. No authentication. |
 | `GET` | `/me` | Returns your user ID, email address, and name. |
+| `GET` | `/me/security-events` | Lists your 50 most recent sign-ins and changes to how you sign in, newest first. |
 | `GET` | `/workspaces` | Lists the workspaces you belong to, with your role and membership status. |
 
-`/me` and `/workspaces` are account-level operations and don't use `X-Workspace-ID`. Use a workspace `id` from `/workspaces` as the `X-Workspace-ID` value.
+`/me`, `/me/security-events`, and `/workspaces` are account-level operations and don't use `X-Workspace-ID`. Use a workspace `id` from `/workspaces` as the `X-Workspace-ID` value.
 
 ## Forms
 

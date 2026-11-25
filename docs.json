@@ -19,6 +19,10 @@
             "pages": ["index", "dashboard-guide/getting-started"]
           },
           {
+            "group": "Your account",
+            "pages": ["dashboard-guide/sign-in", "dashboard-guide/account"]
+          },
+          {
             "group": "Build forms",
             "pages": [
               "dashboard-guide/forms",
