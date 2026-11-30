@@ -11,6 +11,7 @@
   "paths": {
     "/v1/health": {
       "get": {
+        "operationId": "checkPublicApiHealth",
         "summary": "Check public API health",
         "tags": [
           "Health"
@@ -64,6 +65,7 @@
     },
     "/v1/forms/{token}": {
       "get": {
+        "operationId": "getPublicForm",
         "summary": "Get an active form definition",
         "tags": [
           "Forms"
@@ -137,7 +139,8 @@
                                         "type": "object",
                                         "properties": {
                                           "multiline": {
-                                            "type": "boolean"
+                                            "type": "boolean",
+                                            "description": "true for a multi-line text box (a textarea)."
                                           }
                                         },
                                         "required": [
@@ -148,11 +151,13 @@
                                       {
                                         "type": "null"
                                       }
-                                    ]
+                                    ],
+                                    "description": "null for a single-line text box, or {\"multiline\": true}."
                                   },
                                   "type": {
                                     "type": "string",
-                                    "const": "TEXT"
+                                    "const": "TEXT",
+                                    "description": "A text box, single-line unless configJson is {\"multiline\": true}."
                                   },
                                   "validationJson": {
                                     "anyOf": [
@@ -160,11 +165,13 @@
                                         "type": "object",
                                         "properties": {
                                           "maxLength": {
+                                            "description": "Most characters allowed, up to 10,000.",
                                             "type": "integer",
                                             "minimum": 0,
                                             "maximum": 10000
                                           },
                                           "minLength": {
+                                            "description": "Fewest characters allowed.",
                                             "type": "integer",
                                             "minimum": 0,
                                             "maximum": 10000
@@ -175,7 +182,8 @@
                                       {
                                         "type": "null"
                                       }
-                                    ]
+                                    ],
+                                    "description": "Length rules, or null for none."
                                   }
                                 },
                                 "required": [
@@ -231,11 +239,13 @@
                                     "type": "boolean"
                                   },
                                   "configJson": {
-                                    "type": "null"
+                                    "type": "null",
+                                    "description": "Always null."
                                   },
                                   "type": {
                                     "type": "string",
-                                    "const": "EMAIL"
+                                    "const": "EMAIL",
+                                    "description": "An email address."
                                   },
                                   "validationJson": {
                                     "anyOf": [
@@ -243,11 +253,13 @@
                                         "type": "object",
                                         "properties": {
                                           "maxLength": {
+                                            "description": "Most characters allowed, up to 10,000.",
                                             "type": "integer",
                                             "minimum": 0,
                                             "maximum": 10000
                                           },
                                           "minLength": {
+                                            "description": "Fewest characters allowed.",
                                             "type": "integer",
                                             "minimum": 0,
                                             "maximum": 10000
@@ -258,7 +270,8 @@
                                       {
                                         "type": "null"
                                       }
-                                    ]
+                                    ],
+                                    "description": "Length rules, or null for none."
                                   }
                                 },
                                 "required": [
@@ -314,11 +327,13 @@
                                     "type": "boolean"
                                   },
                                   "configJson": {
-                                    "type": "null"
+                                    "type": "null",
+                                    "description": "Always null."
                                   },
                                   "type": {
                                     "type": "string",
-                                    "const": "NUMBER"
+                                    "const": "NUMBER",
+                                    "description": "A number."
                                   },
                                   "validationJson": {
                                     "anyOf": [
@@ -326,20 +341,25 @@
                                         "type": "object",
                                         "properties": {
                                           "allowNegative": {
+                                            "description": "false refuses numbers below zero.",
                                             "type": "boolean"
                                           },
                                           "integer": {
+                                            "description": "true accepts whole numbers only.",
                                             "type": "boolean"
                                           },
                                           "max": {
+                                            "description": "Largest number allowed.",
                                             "type": "number"
                                           },
                                           "maxDecimalPlaces": {
+                                            "description": "Most digits after the decimal point, 0 to 15.",
                                             "type": "integer",
                                             "minimum": 0,
                                             "maximum": 15
                                           },
                                           "min": {
+                                            "description": "Smallest number allowed.",
                                             "type": "number"
                                           }
                                         },
@@ -348,7 +368,8 @@
                                       {
                                         "type": "null"
                                       }
-                                    ]
+                                    ],
+                                    "description": "Number rules, or null for none."
                                   }
                                 },
                                 "required": [
@@ -404,11 +425,13 @@
                                     "type": "boolean"
                                   },
                                   "configJson": {
-                                    "type": "null"
+                                    "type": "null",
+                                    "description": "Always null."
                                   },
                                   "type": {
                                     "type": "string",
-                                    "const": "PHONE"
+                                    "const": "PHONE",
+                                    "description": "A phone number, in any format."
                                   },
                                   "validationJson": {
                                     "anyOf": [
@@ -416,11 +439,13 @@
                                         "type": "object",
                                         "properties": {
                                           "maxLength": {
+                                            "description": "Most characters allowed, up to 64.",
                                             "type": "integer",
                                             "minimum": 0,
                                             "maximum": 64
                                           },
                                           "minLength": {
+                                            "description": "Fewest characters allowed.",
                                             "type": "integer",
                                             "minimum": 0,
                                             "maximum": 64
@@ -431,7 +456,8 @@
                                       {
                                         "type": "null"
                                       }
-                                    ]
+                                    ],
+                                    "description": "Length rules, up to 64 characters, or null for none."
                                   }
                                 },
                                 "required": [
@@ -487,11 +513,13 @@
                                     "type": "boolean"
                                   },
                                   "configJson": {
-                                    "type": "null"
+                                    "type": "null",
+                                    "description": "Always null."
                                   },
                                   "type": {
                                     "type": "string",
-                                    "const": "WEBSITE"
+                                    "const": "WEBSITE",
+                                    "description": "A website address, starting with http:// or https://."
                                   },
                                   "validationJson": {
                                     "anyOf": [
@@ -499,14 +527,17 @@
                                         "type": "object",
                                         "properties": {
                                           "httpsOnly": {
+                                            "description": "true accepts only https:// addresses.",
                                             "type": "boolean"
                                           },
                                           "maxLength": {
+                                            "description": "Most characters allowed, up to 10,000.",
                                             "type": "integer",
                                             "minimum": 0,
                                             "maximum": 10000
                                           },
                                           "minLength": {
+                                            "description": "Fewest characters allowed.",
                                             "type": "integer",
                                             "minimum": 0,
                                             "maximum": 10000
@@ -517,7 +548,8 @@
                                       {
                                         "type": "null"
                                       }
-                                    ]
+                                    ],
+                                    "description": "Website rules, or null for none."
                                   }
                                 },
                                 "required": [
@@ -573,14 +605,17 @@
                                     "type": "boolean"
                                   },
                                   "configJson": {
-                                    "type": "null"
+                                    "type": "null",
+                                    "description": "Always null."
                                   },
                                   "type": {
                                     "type": "string",
-                                    "const": "CHECKBOX"
+                                    "const": "CHECKBOX",
+                                    "description": "One checkbox, such as agreeing to terms."
                                   },
                                   "validationJson": {
-                                    "type": "null"
+                                    "type": "null",
+                                    "description": "Always null."
                                   }
                                 },
                                 "required": [
@@ -646,15 +681,18 @@
                                           "properties": {
                                             "id": {
                                               "type": "string",
-                                              "minLength": 1
+                                              "minLength": 1,
+                                              "description": "Stable ID of the option, unique in the field. Keep it when editing."
                                             },
                                             "label": {
                                               "type": "string",
-                                              "minLength": 1
+                                              "minLength": 1,
+                                              "description": "The text people see."
                                             },
                                             "value": {
                                               "type": "string",
-                                              "minLength": 1
+                                              "minLength": 1,
+                                              "description": "What submissions store when this option is chosen. Unique in the field."
                                             }
                                           },
                                           "required": [
@@ -663,9 +701,11 @@
                                             "value"
                                           ],
                                           "additionalProperties": false
-                                        }
+                                        },
+                                        "description": "The choices, in the order people see them."
                                       },
                                       "reservedValues": {
+                                        "description": "Every value this field's options have used, so a new option never takes an old one's value. When given, it includes every current value.",
                                         "type": "array",
                                         "items": {
                                           "type": "string",
@@ -676,11 +716,13 @@
                                     "required": [
                                       "options"
                                     ],
-                                    "additionalProperties": false
+                                    "additionalProperties": false,
+                                    "description": "The options people tick."
                                   },
                                   "type": {
                                     "type": "string",
-                                    "const": "CHECKBOX_GROUP"
+                                    "const": "CHECKBOX_GROUP",
+                                    "description": "Checkboxes: people tick any of the options in configJson."
                                   },
                                   "validationJson": {
                                     "anyOf": [
@@ -688,11 +730,13 @@
                                         "type": "object",
                                         "properties": {
                                           "maxSelections": {
+                                            "description": "Most options a person may tick.",
                                             "type": "integer",
                                             "minimum": 0,
                                             "maximum": 9007199254740991
                                           },
                                           "minSelections": {
+                                            "description": "Fewest options a person must tick.",
                                             "type": "integer",
                                             "minimum": 0,
                                             "maximum": 9007199254740991
@@ -703,7 +747,8 @@
                                       {
                                         "type": "null"
                                       }
-                                    ]
+                                    ],
+                                    "description": "How many options may be ticked, or null for any number."
                                   }
                                 },
                                 "required": [
@@ -769,15 +814,18 @@
                                           "properties": {
                                             "id": {
                                               "type": "string",
-                                              "minLength": 1
+                                              "minLength": 1,
+                                              "description": "Stable ID of the option, unique in the field. Keep it when editing."
                                             },
                                             "label": {
                                               "type": "string",
-                                              "minLength": 1
+                                              "minLength": 1,
+                                              "description": "The text people see."
                                             },
                                             "value": {
                                               "type": "string",
-                                              "minLength": 1
+                                              "minLength": 1,
+                                              "description": "What submissions store when this option is chosen. Unique in the field."
                                             }
                                           },
                                           "required": [
@@ -786,9 +834,11 @@
                                             "value"
                                           ],
                                           "additionalProperties": false
-                                        }
+                                        },
+                                        "description": "The choices, in the order people see them."
                                       },
                                       "reservedValues": {
+                                        "description": "Every value this field's options have used, so a new option never takes an old one's value. When given, it includes every current value.",
                                         "type": "array",
                                         "items": {
                                           "type": "string",
@@ -799,14 +849,17 @@
                                     "required": [
                                       "options"
                                     ],
-                                    "additionalProperties": false
+                                    "additionalProperties": false,
+                                    "description": "The options people pick from."
                                   },
                                   "type": {
                                     "type": "string",
-                                    "const": "RADIO_GROUP"
+                                    "const": "RADIO_GROUP",
+                                    "description": "Radio buttons: people pick one of the options in configJson."
                                   },
                                   "validationJson": {
-                                    "type": "null"
+                                    "type": "null",
+                                    "description": "Always null."
                                   }
                                 },
                                 "required": [
@@ -872,15 +925,18 @@
                                           "properties": {
                                             "id": {
                                               "type": "string",
-                                              "minLength": 1
+                                              "minLength": 1,
+                                              "description": "Stable ID of the option, unique in the field. Keep it when editing."
                                             },
                                             "label": {
                                               "type": "string",
-                                              "minLength": 1
+                                              "minLength": 1,
+                                              "description": "The text people see."
                                             },
                                             "value": {
                                               "type": "string",
-                                              "minLength": 1
+                                              "minLength": 1,
+                                              "description": "What submissions store when this option is chosen. Unique in the field."
                                             }
                                           },
                                           "required": [
@@ -889,9 +945,11 @@
                                             "value"
                                           ],
                                           "additionalProperties": false
-                                        }
+                                        },
+                                        "description": "The choices, in the order people see them."
                                       },
                                       "reservedValues": {
+                                        "description": "Every value this field's options have used, so a new option never takes an old one's value. When given, it includes every current value.",
                                         "type": "array",
                                         "items": {
                                           "type": "string",
@@ -902,14 +960,17 @@
                                     "required": [
                                       "options"
                                     ],
-                                    "additionalProperties": false
+                                    "additionalProperties": false,
+                                    "description": "The options people pick from."
                                   },
                                   "type": {
                                     "type": "string",
-                                    "const": "SELECT"
+                                    "const": "SELECT",
+                                    "description": "A dropdown: people pick one of the options in configJson."
                                   },
                                   "validationJson": {
-                                    "type": "null"
+                                    "type": "null",
+                                    "description": "Always null."
                                   }
                                 },
                                 "required": [
@@ -973,20 +1034,24 @@
                                           "date",
                                           "time",
                                           "both"
-                                        ]
+                                        ],
+                                        "description": "What the field asks for: a date, a time, or both."
                                       }
                                     },
                                     "required": [
                                       "mode"
                                     ],
-                                    "additionalProperties": false
+                                    "additionalProperties": false,
+                                    "description": "What the field asks for."
                                   },
                                   "type": {
                                     "type": "string",
-                                    "const": "DATETIME"
+                                    "const": "DATETIME",
+                                    "description": "A date, a time, or both, as configJson.mode says."
                                   },
                                   "validationJson": {
-                                    "type": "null"
+                                    "type": "null",
+                                    "description": "Always null."
                                   }
                                 },
                                 "required": [
@@ -1056,7 +1121,8 @@
                                             "audio",
                                             "video"
                                           ]
-                                        }
+                                        },
+                                        "description": "The kinds of files accepted: images, pdf, documents, audio, video."
                                       },
                                       "maxFileBytes": {
                                         "anyOf": [
@@ -1068,12 +1134,14 @@
                                           {
                                             "type": "null"
                                           }
-                                        ]
+                                        ],
+                                        "description": "Largest file in bytes, or null for the plan's limit."
                                       },
                                       "maxFiles": {
                                         "type": "integer",
                                         "minimum": 1,
-                                        "maximum": 20
+                                        "maximum": 20,
+                                        "description": "Most files one submission can attach here, 1 to 20."
                                       }
                                     },
                                     "required": [
@@ -1081,14 +1149,17 @@
                                       "maxFileBytes",
                                       "maxFiles"
                                     ],
-                                    "additionalProperties": false
+                                    "additionalProperties": false,
+                                    "description": "Which files, and how many. Left out on create: one image, PDF or document."
                                   },
                                   "type": {
                                     "type": "string",
-                                    "const": "FILE"
+                                    "const": "FILE",
+                                    "description": "File uploads, on plans that include them."
                                   },
                                   "validationJson": {
-                                    "type": "null"
+                                    "type": "null",
+                                    "description": "Always null."
                                   }
                                 },
                                 "required": [
@@ -1151,7 +1222,8 @@
                                         "properties": {
                                           "defaultValue": {
                                             "type": "string",
-                                            "maxLength": 10000
+                                            "maxLength": 10000,
+                                            "description": "The value renderers put in the field. The page can change it, and the server never fills it in."
                                           }
                                         },
                                         "required": [
@@ -1162,14 +1234,17 @@
                                       {
                                         "type": "null"
                                       }
-                                    ]
+                                    ],
+                                    "description": "null, or {\"defaultValue\": \"...\"} up to 10,000 characters."
                                   },
                                   "type": {
                                     "type": "string",
-                                    "const": "HIDDEN"
+                                    "const": "HIDDEN",
+                                    "description": "A value the page sends without showing it, such as a campaign. Never required."
                                   },
                                   "validationJson": {
-                                    "type": "null"
+                                    "type": "null",
+                                    "description": "Always null."
                                   }
                                 },
                                 "required": [
@@ -1230,20 +1305,24 @@
                                     "properties": {
                                       "targetFieldId": {
                                         "type": "string",
-                                        "minLength": 1
+                                        "minLength": 1,
+                                        "description": "ID of the field this one must match: Text, Email, Website, Phone, Number or Date/Time."
                                       }
                                     },
                                     "required": [
                                       "targetFieldId"
                                     ],
-                                    "additionalProperties": false
+                                    "additionalProperties": false,
+                                    "description": "The field to match."
                                   },
                                   "type": {
                                     "type": "string",
-                                    "const": "CONFIRM"
+                                    "const": "CONFIRM",
+                                    "description": "Asks again for another field, such as Email, and must match it. Never required."
                                   },
                                   "validationJson": {
-                                    "type": "null"
+                                    "type": "null",
+                                    "description": "Always null."
                                   }
                                 },
                                 "required": [
@@ -1313,6 +1392,7 @@
                                                   "type": "object",
                                                   "properties": {
                                                     "content": {
+                                                      "description": "Text and line breaks.",
                                                       "type": "array",
                                                       "items": {
                                                         "anyOf": [
@@ -1320,6 +1400,7 @@
                                                             "type": "object",
                                                             "properties": {
                                                               "marks": {
+                                                                "description": "At most one each of bold, italic and link.",
                                                                 "maxItems": 3,
                                                                 "type": "array",
                                                                 "items": {
@@ -1329,7 +1410,8 @@
                                                                       "properties": {
                                                                         "type": {
                                                                           "type": "string",
-                                                                          "const": "bold"
+                                                                          "const": "bold",
+                                                                          "description": "Bold text."
                                                                         }
                                                                       },
                                                                       "required": [
@@ -1342,7 +1424,8 @@
                                                                       "properties": {
                                                                         "type": {
                                                                           "type": "string",
-                                                                          "const": "italic"
+                                                                          "const": "italic",
+                                                                          "description": "Italic text."
                                                                         }
                                                                       },
                                                                       "required": [
@@ -1358,17 +1441,20 @@
                                                                           "properties": {
                                                                             "href": {
                                                                               "type": "string",
-                                                                              "maxLength": 2048
+                                                                              "maxLength": 2048,
+                                                                              "description": "An http(s) or mailto URL, up to 2,048 characters."
                                                                             }
                                                                           },
                                                                           "required": [
                                                                             "href"
                                                                           ],
-                                                                          "additionalProperties": false
+                                                                          "additionalProperties": false,
+                                                                          "description": "Where the link goes."
                                                                         },
                                                                         "type": {
                                                                           "type": "string",
-                                                                          "const": "link"
+                                                                          "const": "link",
+                                                                          "description": "A link."
                                                                         }
                                                                       },
                                                                       "required": [
@@ -1382,11 +1468,13 @@
                                                               },
                                                               "text": {
                                                                 "type": "string",
-                                                                "minLength": 1
+                                                                "minLength": 1,
+                                                                "description": "The text, not empty."
                                                               },
                                                               "type": {
                                                                 "type": "string",
-                                                                "const": "text"
+                                                                "const": "text",
+                                                                "description": "A run of text."
                                                               }
                                                             },
                                                             "required": [
@@ -1400,7 +1488,8 @@
                                                             "properties": {
                                                               "type": {
                                                                 "type": "string",
-                                                                "const": "hardBreak"
+                                                                "const": "hardBreak",
+                                                                "description": "A line break."
                                                               }
                                                             },
                                                             "required": [
@@ -1413,7 +1502,8 @@
                                                     },
                                                     "type": {
                                                       "type": "string",
-                                                      "const": "paragraph"
+                                                      "const": "paragraph",
+                                                      "description": "A paragraph."
                                                     }
                                                   },
                                                   "required": [
@@ -1437,15 +1527,18 @@
                                                               "type": "number",
                                                               "const": 3
                                                             }
-                                                          ]
+                                                          ],
+                                                          "description": "2 or 3."
                                                         }
                                                       },
                                                       "required": [
                                                         "level"
                                                       ],
-                                                      "additionalProperties": false
+                                                      "additionalProperties": false,
+                                                      "description": "The heading's level."
                                                     },
                                                     "content": {
+                                                      "description": "Text and line breaks.",
                                                       "type": "array",
                                                       "items": {
                                                         "anyOf": [
@@ -1453,6 +1546,7 @@
                                                             "type": "object",
                                                             "properties": {
                                                               "marks": {
+                                                                "description": "At most one each of bold, italic and link.",
                                                                 "maxItems": 3,
                                                                 "type": "array",
                                                                 "items": {
@@ -1462,7 +1556,8 @@
                                                                       "properties": {
                                                                         "type": {
                                                                           "type": "string",
-                                                                          "const": "bold"
+                                                                          "const": "bold",
+                                                                          "description": "Bold text."
                                                                         }
                                                                       },
                                                                       "required": [
@@ -1475,7 +1570,8 @@
                                                                       "properties": {
                                                                         "type": {
                                                                           "type": "string",
-                                                                          "const": "italic"
+                                                                          "const": "italic",
+                                                                          "description": "Italic text."
                                                                         }
                                                                       },
                                                                       "required": [
@@ -1491,17 +1587,20 @@
                                                                           "properties": {
                                                                             "href": {
                                                                               "type": "string",
-                                                                              "maxLength": 2048
+                                                                              "maxLength": 2048,
+                                                                              "description": "An http(s) or mailto URL, up to 2,048 characters."
                                                                             }
                                                                           },
                                                                           "required": [
                                                                             "href"
                                                                           ],
-                                                                          "additionalProperties": false
+                                                                          "additionalProperties": false,
+                                                                          "description": "Where the link goes."
                                                                         },
                                                                         "type": {
                                                                           "type": "string",
-                                                                          "const": "link"
+                                                                          "const": "link",
+                                                                          "description": "A link."
                                                                         }
                                                                       },
                                                                       "required": [
@@ -1515,11 +1614,13 @@
                                                               },
                                                               "text": {
                                                                 "type": "string",
-                                                                "minLength": 1
+                                                                "minLength": 1,
+                                                                "description": "The text, not empty."
                                                               },
                                                               "type": {
                                                                 "type": "string",
-                                                                "const": "text"
+                                                                "const": "text",
+                                                                "description": "A run of text."
                                                               }
                                                             },
                                                             "required": [
@@ -1533,7 +1634,8 @@
                                                             "properties": {
                                                               "type": {
                                                                 "type": "string",
-                                                                "const": "hardBreak"
+                                                                "const": "hardBreak",
+                                                                "description": "A line break."
                                                               }
                                                             },
                                                             "required": [
@@ -1546,7 +1648,8 @@
                                                     },
                                                     "type": {
                                                       "type": "string",
-                                                      "const": "heading"
+                                                      "const": "heading",
+                                                      "description": "A heading."
                                                     }
                                                   },
                                                   "required": [
@@ -1571,6 +1674,7 @@
                                                               "type": "object",
                                                               "properties": {
                                                                 "content": {
+                                                                  "description": "Text and line breaks.",
                                                                   "type": "array",
                                                                   "items": {
                                                                     "anyOf": [
@@ -1578,6 +1682,7 @@
                                                                         "type": "object",
                                                                         "properties": {
                                                                           "marks": {
+                                                                            "description": "At most one each of bold, italic and link.",
                                                                             "maxItems": 3,
                                                                             "type": "array",
                                                                             "items": {
@@ -1587,7 +1692,8 @@
                                                                                   "properties": {
                                                                                     "type": {
                                                                                       "type": "string",
-                                                                                      "const": "bold"
+                                                                                      "const": "bold",
+                                                                                      "description": "Bold text."
                                                                                     }
                                                                                   },
                                                                                   "required": [
@@ -1600,7 +1706,8 @@
                                                                                   "properties": {
                                                                                     "type": {
                                                                                       "type": "string",
-                                                                                      "const": "italic"
+                                                                                      "const": "italic",
+                                                                                      "description": "Italic text."
                                                                                     }
                                                                                   },
                                                                                   "required": [
@@ -1616,17 +1723,20 @@
                                                                                       "properties": {
                                                                                         "href": {
                                                                                           "type": "string",
-                                                                                          "maxLength": 2048
+                                                                                          "maxLength": 2048,
+                                                                                          "description": "An http(s) or mailto URL, up to 2,048 characters."
                                                                                         }
                                                                                       },
                                                                                       "required": [
                                                                                         "href"
                                                                                       ],
-                                                                                      "additionalProperties": false
+                                                                                      "additionalProperties": false,
+                                                                                      "description": "Where the link goes."
                                                                                     },
                                                                                     "type": {
                                                                                       "type": "string",
-                                                                                      "const": "link"
+                                                                                      "const": "link",
+                                                                                      "description": "A link."
                                                                                     }
                                                                                   },
                                                                                   "required": [
@@ -1640,11 +1750,13 @@
                                                                           },
                                                                           "text": {
                                                                             "type": "string",
-                                                                            "minLength": 1
+                                                                            "minLength": 1,
+                                                                            "description": "The text, not empty."
                                                                           },
                                                                           "type": {
                                                                             "type": "string",
-                                                                            "const": "text"
+                                                                            "const": "text",
+                                                                            "description": "A run of text."
                                                                           }
                                                                         },
                                                                         "required": [
@@ -1658,7 +1770,8 @@
                                                                         "properties": {
                                                                           "type": {
                                                                             "type": "string",
-                                                                            "const": "hardBreak"
+                                                                            "const": "hardBreak",
+                                                                            "description": "A line break."
                                                                           }
                                                                         },
                                                                         "required": [
@@ -1671,18 +1784,21 @@
                                                                 },
                                                                 "type": {
                                                                   "type": "string",
-                                                                  "const": "paragraph"
+                                                                  "const": "paragraph",
+                                                                  "description": "A paragraph."
                                                                 }
                                                               },
                                                               "required": [
                                                                 "type"
                                                               ],
                                                               "additionalProperties": false
-                                                            }
+                                                            },
+                                                            "description": "Paragraphs only: lists can't nest."
                                                           },
                                                           "type": {
                                                             "type": "string",
-                                                            "const": "listItem"
+                                                            "const": "listItem",
+                                                            "description": "A list item."
                                                           }
                                                         },
                                                         "required": [
@@ -1690,11 +1806,13 @@
                                                           "type"
                                                         ],
                                                         "additionalProperties": false
-                                                      }
+                                                      },
+                                                      "description": "The list's items."
                                                     },
                                                     "type": {
                                                       "type": "string",
-                                                      "const": "bulletList"
+                                                      "const": "bulletList",
+                                                      "description": "A bulleted list."
                                                     }
                                                   },
                                                   "required": [
@@ -1707,12 +1825,14 @@
                                                   "type": "object",
                                                   "properties": {
                                                     "attrs": {
+                                                      "description": "Where the numbering starts.",
                                                       "type": "object",
                                                       "properties": {
                                                         "start": {
                                                           "type": "integer",
                                                           "minimum": 1,
-                                                          "maximum": 1000000
+                                                          "maximum": 1000000,
+                                                          "description": "The first number, 1 to 1,000,000."
                                                         }
                                                       },
                                                       "required": [
@@ -1733,6 +1853,7 @@
                                                               "type": "object",
                                                               "properties": {
                                                                 "content": {
+                                                                  "description": "Text and line breaks.",
                                                                   "type": "array",
                                                                   "items": {
                                                                     "anyOf": [
@@ -1740,6 +1861,7 @@
                                                                         "type": "object",
                                                                         "properties": {
                                                                           "marks": {
+                                                                            "description": "At most one each of bold, italic and link.",
                                                                             "maxItems": 3,
                                                                             "type": "array",
                                                                             "items": {
@@ -1749,7 +1871,8 @@
                                                                                   "properties": {
                                                                                     "type": {
                                                                                       "type": "string",
-                                                                                      "const": "bold"
+                                                                                      "const": "bold",
+                                                                                      "description": "Bold text."
                                                                                     }
                                                                                   },
                                                                                   "required": [
@@ -1762,7 +1885,8 @@
                                                                                   "properties": {
                                                                                     "type": {
                                                                                       "type": "string",
-                                                                                      "const": "italic"
+                                                                                      "const": "italic",
+                                                                                      "description": "Italic text."
                                                                                     }
                                                                                   },
                                                                                   "required": [
@@ -1778,17 +1902,20 @@
                                                                                       "properties": {
                                                                                         "href": {
                                                                                           "type": "string",
-                                                                                          "maxLength": 2048
+                                                                                          "maxLength": 2048,
+                                                                                          "description": "An http(s) or mailto URL, up to 2,048 characters."
                                                                                         }
                                                                                       },
                                                                                       "required": [
                                                                                         "href"
                                                                                       ],
-                                                                                      "additionalProperties": false
+                                                                                      "additionalProperties": false,
+                                                                                      "description": "Where the link goes."
                                                                                     },
                                                                                     "type": {
                                                                                       "type": "string",
-                                                                                      "const": "link"
+                                                                                      "const": "link",
+                                                                                      "description": "A link."
                                                                                     }
                                                                                   },
                                                                                   "required": [
@@ -1802,11 +1929,13 @@
                                                                           },
                                                                           "text": {
                                                                             "type": "string",
-                                                                            "minLength": 1
+                                                                            "minLength": 1,
+                                                                            "description": "The text, not empty."
                                                                           },
                                                                           "type": {
                                                                             "type": "string",
-                                                                            "const": "text"
+                                                                            "const": "text",
+                                                                            "description": "A run of text."
                                                                           }
                                                                         },
                                                                         "required": [
@@ -1820,7 +1949,8 @@
                                                                         "properties": {
                                                                           "type": {
                                                                             "type": "string",
-                                                                            "const": "hardBreak"
+                                                                            "const": "hardBreak",
+                                                                            "description": "A line break."
                                                                           }
                                                                         },
                                                                         "required": [
@@ -1833,18 +1963,21 @@
                                                                 },
                                                                 "type": {
                                                                   "type": "string",
-                                                                  "const": "paragraph"
+                                                                  "const": "paragraph",
+                                                                  "description": "A paragraph."
                                                                 }
                                                               },
                                                               "required": [
                                                                 "type"
                                                               ],
                                                               "additionalProperties": false
-                                                            }
+                                                            },
+                                                            "description": "Paragraphs only: lists can't nest."
                                                           },
                                                           "type": {
                                                             "type": "string",
-                                                            "const": "listItem"
+                                                            "const": "listItem",
+                                                            "description": "A list item."
                                                           }
                                                         },
                                                         "required": [
@@ -1852,11 +1985,13 @@
                                                           "type"
                                                         ],
                                                         "additionalProperties": false
-                                                      }
+                                                      },
+                                                      "description": "The list's items."
                                                     },
                                                     "type": {
                                                       "type": "string",
-                                                      "const": "orderedList"
+                                                      "const": "orderedList",
+                                                      "description": "A numbered list."
                                                     }
                                                   },
                                                   "required": [
@@ -1866,36 +2001,43 @@
                                                   "additionalProperties": false
                                                 }
                                               ]
-                                            }
+                                            },
+                                            "description": "Paragraphs, headings and lists, with at most 10,000 characters of text."
                                           },
                                           "type": {
                                             "type": "string",
-                                            "const": "doc"
+                                            "const": "doc",
+                                            "description": "Always \"doc\"."
                                           }
                                         },
                                         "required": [
                                           "content",
                                           "type"
                                         ],
-                                        "additionalProperties": false
+                                        "additionalProperties": false,
+                                        "description": "What the field shows: a document of paragraphs, headings and lists."
                                       },
                                       "version": {
                                         "type": "number",
-                                        "const": 1
+                                        "const": 1,
+                                        "description": "Always 1."
                                       }
                                     },
                                     "required": [
                                       "document",
                                       "version"
                                     ],
-                                    "additionalProperties": false
+                                    "additionalProperties": false,
+                                    "description": "The text to show."
                                   },
                                   "type": {
                                     "type": "string",
-                                    "const": "CONTENT"
+                                    "const": "CONTENT",
+                                    "description": "Text shown in the form, with no answer. Never required."
                                   },
                                   "validationJson": {
-                                    "type": "null"
+                                    "type": "null",
+                                    "description": "Always null."
                                   }
                                 },
                                 "required": [
@@ -2155,6 +2297,7 @@
     },
     "/v1/forms/{token}/submit": {
       "post": {
+        "operationId": "submitPublicForm",
         "summary": "Submit an active form",
         "tags": [
           "Submissions"
@@ -2605,6 +2748,7 @@
     },
     "/v1/forms/{token}/submitted": {
       "get": {
+        "operationId": "getSuccessPage",
         "summary": "Show the hosted success page",
         "tags": [
           "Submissions"
@@ -2707,6 +2851,7 @@
     },
     "/v1/forms/{token}/uploads": {
       "post": {
+        "operationId": "declareUploads",
         "summary": "Declare files to upload",
         "tags": [
           "Uploads"
@@ -3089,6 +3234,7 @@
     },
     "/v1/uploads/{uploadId}/download": {
       "get": {
+        "operationId": "downloadWebhookFile",
         "summary": "Download a file from a webhook link",
         "tags": [
           "Uploads"

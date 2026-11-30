@@ -79,7 +79,7 @@ Form tools need the listed permission on the form, plus `forms:read`. A tool the
 | `get_token_info` | None | Shows the token's workspace and permissions. |
 | `list_forms`, `get_form` | `forms:read` | Lists and reads forms the token can read. |
 | `create_form` | Create forms | Creates an active form without fields. |
-| `save_form_definition` | `forms:edit` | Replaces a form's fields and presentation, with schema-version conflict checks. |
+| `save_form_definition` | `forms:edit` | Replaces a form's fields and presentation, with schema-version conflict checks. Field settings follow the [field reference](/integrations/field-reference). |
 | `update_form_settings` | `forms:edit`, or `security:edit` for the honeypot input name | Changes the name, slug, submit button, success message, success redirect URL, or spam protection. |
 | `set_form_status` | `forms:activate` | Activates or deactivates a form. |
 | `set_allowed_origins` | `forms:origins` | Replaces the allowed origins. |

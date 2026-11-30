@@ -75,7 +75,11 @@
           },
           {
             "group": "Concepts",
-            "pages": ["integrations/public-access", "integrations/submissions-and-errors"]
+            "pages": [
+              "integrations/public-access",
+              "integrations/submissions-and-errors",
+              "integrations/field-reference"
+            ]
           },
           {
             "group": "Coding agents",
@@ -94,6 +98,10 @@
           {
             "group": "Troubleshooting",
             "pages": ["integrations/troubleshooting"]
+          },
+          {
+            "group": "Releases",
+            "pages": ["changelog"]
           },
           {
             "group": "Public API",

@@ -1,0 +1,264 @@
+---
+title: "Field reference"
+description: "Every field type and its JSON settings, for the Management API, the MCP server, and custom rendering."
+---
+
+A field's JSON has the same shape in the [Management API](/api-reference/management-resources#form-fields), the [MCP server](/agents/mcp), and public form definitions. Its `type` decides which `configJson` and `validationJson` it takes. [Fields](/dashboard-guide/fields) describes the same settings as the dashboard shows them.
+
+## Common properties
+
+| Property | Type | Rule |
+| --- | --- | --- |
+| `type` | string | One of the types below, in uppercase. |
+| `label` | string | Required. The question or name people see. Formbrew trims it. |
+| `key` | string | The answer's name in submissions and webhooks. Made from the label when you leave it out. Changing it renames the answer in new submissions. |
+| `required` | boolean | Whether an answer is required. Hidden, Confirm, and Content fields are never required. |
+| `placeholder` | string | Example text in an empty input. |
+| `helpText` | string | A hint shown with the field. |
+| `configJson` | object or `null` | The type's settings, or `null` for a type without any. You can leave it out on create unless the type needs it. |
+| `validationJson` | object or `null` | The type's rules, or `null` for none. |
+
+In a full definition save (`PUT /forms/{formId}/definition`, or the MCP tool `save_form_definition`), each entry wraps one field and places it: `rowIndex` and `columnIndex` on the entry, up to 5 fields in a row, and a row of its own for each Hidden field. Existing fields keep their `fieldId`; new ones send `null`.
+
+## Text
+
+A single-line text box, or a multi-line one with `{"multiline": true}`.
+
+{/* docs-check: field-settings TEXT */}
+
+| Setting | Type | Rule |
+| --- | --- | --- |
+| `configJson.multiline` | boolean | `true` for a multi-line text box. `configJson: null` is single-line. |
+| `validationJson.minLength` | integer | Fewest characters, 0 to 10,000. |
+| `validationJson.maxLength` | integer | Most characters, 0 to 10,000, and not below the minimum. |
+
+```json
+{ "type": "TEXT", "label": "Message", "configJson": { "multiline": true }, "validationJson": { "maxLength": 2000 } }
+```
+
+## Email
+
+An email address. Formbrew trims it and checks it.
+
+{/* docs-check: field-settings EMAIL */}
+
+| Setting | Type | Rule |
+| --- | --- | --- |
+| `validationJson.minLength` | integer | Fewest characters, 0 to 10,000. |
+| `validationJson.maxLength` | integer | Most characters, 0 to 10,000, and not below the minimum. |
+
+`configJson` is `null`.
+
+## Number
+
+A finite number.
+
+{/* docs-check: field-settings NUMBER */}
+
+| Setting | Type | Rule |
+| --- | --- | --- |
+| `validationJson.min` | number | Smallest number allowed. |
+| `validationJson.max` | number | Largest number allowed, not below the minimum. |
+| `validationJson.integer` | boolean | `true` accepts whole numbers only. |
+| `validationJson.maxDecimalPlaces` | integer | Most digits after the decimal point, 0 to 15. `0` also means whole numbers only. |
+| `validationJson.allowNegative` | boolean | `false` refuses numbers below zero. The minimum and maximum can't be negative then. |
+
+A rule that's set must hold, and at least one is needed when `validationJson` isn't `null`. `configJson` is `null`.
+
+## Phone
+
+A phone number as text, in any format.
+
+{/* docs-check: field-settings PHONE */}
+
+| Setting | Type | Rule |
+| --- | --- | --- |
+| `validationJson.minLength` | integer | Fewest characters, 0 to 64. |
+| `validationJson.maxLength` | integer | Most characters, 0 to 64, and not below the minimum. |
+
+`configJson` is `null`.
+
+## Website
+
+An absolute `http://` or `https://` address.
+
+{/* docs-check: field-settings WEBSITE */}
+
+| Setting | Type | Rule |
+| --- | --- | --- |
+| `validationJson.httpsOnly` | boolean | `true` accepts only `https://` addresses. |
+| `validationJson.minLength` | integer | Fewest characters, 0 to 10,000. |
+| `validationJson.maxLength` | integer | Most characters, 0 to 10,000, and not below the minimum. |
+
+`configJson` is `null`.
+
+## Checkbox
+
+One checkbox, such as agreeing to terms. A required one must be checked.
+
+{/* docs-check: field-settings CHECKBOX */}
+
+A Checkbox has no settings: `configJson` and `validationJson` are `null`.
+
+## Checkbox group
+
+Checkboxes: people tick any of the options.
+
+{/* docs-check: field-settings CHECKBOX_GROUP */}
+
+| Setting | Type | Rule |
+| --- | --- | --- |
+| `configJson.options` | array | Required, at least one. See [Choice options](#choice-options). |
+| `configJson.options[].id` | string | The option's stable ID, unique in the field. |
+| `configJson.options[].label` | string | The text people see. |
+| `configJson.options[].value` | string | What submissions store, unique in the field. |
+| `configJson.reservedValues` | array of strings | Every value the field's options have used. |
+| `validationJson.minSelections` | integer | Fewest options to tick. |
+| `validationJson.maxSelections` | integer | Most options to tick, not below the minimum. Neither rule can exceed the number of options. |
+
+```json
+{
+  "type": "CHECKBOX_GROUP",
+  "label": "Interests",
+  "configJson": {
+    "options": [
+      { "id": "opt_product", "label": "Product news", "value": "product" },
+      { "id": "opt_events", "label": "Events", "value": "events" }
+    ]
+  },
+  "validationJson": { "maxSelections": 2 }
+}
+```
+
+## Radio group
+
+Radio buttons: people pick one option.
+
+{/* docs-check: field-settings RADIO_GROUP */}
+
+| Setting | Type | Rule |
+| --- | --- | --- |
+| `configJson.options` | array | Required, at least one. See [Choice options](#choice-options). |
+| `configJson.options[].id` | string | The option's stable ID, unique in the field. |
+| `configJson.options[].label` | string | The text people see. |
+| `configJson.options[].value` | string | What submissions store, unique in the field. |
+| `configJson.reservedValues` | array of strings | Every value the field's options have used. |
+
+`validationJson` is `null`.
+
+## Select
+
+A dropdown: people pick one option.
+
+{/* docs-check: field-settings SELECT */}
+
+| Setting | Type | Rule |
+| --- | --- | --- |
+| `configJson.options` | array | Required, at least one. See [Choice options](#choice-options). |
+| `configJson.options[].id` | string | The option's stable ID, unique in the field. |
+| `configJson.options[].label` | string | The text people see. |
+| `configJson.options[].value` | string | What submissions store, unique in the field. |
+| `configJson.reservedValues` | array of strings | Every value the field's options have used. |
+
+`validationJson` is `null`.
+
+## Date / Time
+
+A date, a time, or both. Answers have no time zone: `2026-03-14`, `09:30:00`, or `2026-03-14T09:30:00`.
+
+{/* docs-check: field-settings DATETIME */}
+
+| Setting | Type | Rule |
+| --- | --- | --- |
+| `configJson.mode` | string | Required: `date`, `time`, or `both`. |
+
+`validationJson` is `null`.
+
+## Hidden
+
+A value the page sends without showing it, such as a campaign. Never required.
+
+{/* docs-check: field-settings HIDDEN */}
+
+| Setting | Type | Rule |
+| --- | --- | --- |
+| `configJson.defaultValue` | string | The value managed forms submit, up to 10,000 characters. `configJson: null` has none. |
+
+Anyone who submits the form can change a Hidden value, so never trust it for prices or permissions. `validationJson` is `null`.
+
+## Confirm
+
+Asks again for another field's answer, such as an email address, and must match it. Never required: it follows its target's `required`. Formbrew never stores the confirmation.
+
+{/* docs-check: field-settings CONFIRM */}
+
+| Setting | Type | Rule |
+| --- | --- | --- |
+| `configJson.targetFieldId` | string | The ID of the Text, Email, Number, Phone, Website, or Date / Time field to match. |
+| `configJson.targetClientId` | string | Only in a full definition save, instead of `targetFieldId`: the `clientId` of a field created in the same save. |
+
+`validationJson` is `null`.
+
+## Content
+
+Text shown in the form, with no answer. Never required.
+
+{/* docs-check: field-settings CONTENT */}
+
+| Setting | Type | Rule |
+| --- | --- | --- |
+| `configJson.version` | integer | Always `1`. |
+| `configJson.document` | object | The text: see [Content documents](#content-documents). |
+
+`validationJson` is `null`.
+
+## Choice options
+
+- Each option is an object with `id`, `label`, and `value`: `{ "id": "opt_small", "label": "Small", "value": "small" }`. Plain strings aren't options.
+- `value` is what submissions and webhooks carry. Keep an option's `id` and `value` when you rename its `label`, so existing answers keep their meaning.
+- `reservedValues` is optional. When you send it, it includes every current value and every value the field has used before, so a new option never reuses an old one's value. The dashboard keeps it for you.
+
+## Content documents
+
+```json
+{
+  "version": 1,
+  "document": {
+    "type": "doc",
+    "content": [
+      { "type": "heading", "attrs": { "level": 2 }, "content": [{ "type": "text", "text": "Before you start" }] },
+      {
+        "type": "paragraph",
+        "content": [
+          { "type": "text", "text": "Read our " },
+          { "type": "text", "text": "terms", "marks": [{ "type": "link", "attrs": { "href": "https://example.com/terms" } }] }
+        ]
+      }
+    ]
+  }
+}
+```
+
+- Blocks are `paragraph`, `heading` (`attrs.level` 2 or 3), `bulletList`, and `orderedList` (optional `attrs.start`, 1 to 1,000,000). List items (`listItem`) contain paragraphs only, so lists can't nest.
+- Inline nodes are `text`, which isn't empty, and `hardBreak`. Text can carry one each of the `bold`, `italic`, and `link` marks. A link's `attrs.href` is an `http`, `https`, or `mailto` URL of up to 2,048 characters.
+- A document holds at most 10,000 characters of text and 1,024 nodes. HTML, images, and styles aren't supported.
+
+## Errors
+
+A field that doesn't fit its type fails the whole request with `400 VALIDATION_ERROR`. Each entry in `details` has the `path` to the problem and a `message` that says what the type expects. For example, options sent as plain strings get:
+
+```json
+{
+  "error": "VALIDATION_ERROR",
+  "message": "Request validation failed.",
+  "details": [
+    {
+      "code": "invalid_type",
+      "path": ["fields", 1, "field", "configJson", "options", 0],
+      "message": "Each option is an object with id, label and value, such as {\"id\": \"small\", \"label\": \"Small\", \"value\": \"small\"}."
+    }
+  ]
+}
+```
+
+A `type` that isn't one of the types above names the one to use: `TEXTAREA` gets `TEXT` with `{"multiline": true}`, and `DROPDOWN` gets `SELECT`. The MCP server reports the same problems, each starting with the field's position, label, and type, such as `Field 2 "Size" (SELECT)`.

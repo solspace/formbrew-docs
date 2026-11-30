@@ -41,7 +41,7 @@ Record `data.id`, `data.schemaVersion`, and `data.status` from the `201` respons
 
 ### 2. Add the fields
 
-Replace the definition with the approved fields. New fields use `"fieldId": null` and a `clientId` you choose; the response maps each `clientId` to its new field ID.
+Replace the definition with the approved fields. New fields use `"fieldId": null` and a `clientId` you choose; the response maps each `clientId` to its new field ID. The [field reference](/integrations/field-reference) lists every type's `configJson` and `validationJson`.
 
 ```bash
 curl "$FORMBREW_API/forms/FORM_ID/definition" \

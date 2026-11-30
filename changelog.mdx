@@ -1,0 +1,34 @@
+---
+title: "SDK changelog"
+description: "What changed in each release of @formbrew/js, @formbrew/react, and @formbrew/embed."
+rss: true
+---
+
+`@formbrew/js`, `@formbrew/react`, and `@formbrew/embed` share one version and are released together. Pin an exact version, and read a release's migration notes before you upgrade to it. The [JavaScript](/integrations/javascript), [React](/integrations/react), and [embed](/integrations/embed) pages always show the current version.
+
+<Update label="0.6.0" description="November 11, 2026">
+  - **Error codes are uppercase** in the SDKs and the API. `FormbrewError.code` is `VALIDATION_ERROR`, `RATE_LIMIT_EXCEEDED`, `CONFIGURATION_ERROR`, `INVALID_RESPONSE`, `NETWORK_ERROR`, or `HTTP_ERROR`, where it was `ValidationError`, `RateLimitExceeded`, and so on. The API changed at the same time, so earlier versions receive the new codes from it too.
+  - **File fields:** the SDKs can render and upload them, with `client.declareUploads()`, `client.upload()`, `createFormbrewUploader()`, and `createUploadingClient()` in `@formbrew/js`, and `FormbrewFileField` and a `file` slot in `@formbrew/react`. Forms can't have File fields yet.
+
+  **Migration:** update code that compares `FormbrewError.code` with the old names.
+</Update>
+
+<Update label="0.5.0" description="October 26, 2026">
+  - **Managed forms follow the form builder's layout.** Every field except Hidden ones renders in a `div.fb-row` for its row, in column order. The optional stylesheet gives a row's fields equal widths and stacks them when the form is narrower than `--fb-row-breakpoint` (`30rem` by default).
+  - `getFieldLayout(fields)` in `@formbrew/js/form` groups fields into the same rows for custom renderers.
+
+  **Migration:** fields are no longer direct children of the form element. Update CSS and scripts that select `.fb-form > .fb-field`; `.fb-form .fb-field` keeps working. Set `--fb-row-breakpoint: 0px` to keep rows side by side at every width.
+</Update>
+
+<Update label="0.4.0" description="September 17, 2026">
+  - **New field types and settings:** multi-line Text, Number rules for negative numbers and decimal places, Date / Time, Hidden, Confirm, and Content.
+  - `@formbrew/react` adds `dateTime`, `hidden`, `confirm`, and `content` slots and field components, and exports `FormbrewFields` from its root and `/fields` entries. Custom forms can use `synchronizeConfirmFields` from `@formbrew/js/form`.
+
+  **Migration:** version 0.3.0 and earlier reject the whole form when it uses any of these types or settings. Upgrade every integration of a form before you add them.
+</Update>
+
+<Update label="0.3.0" description="September 11, 2026">
+  - The three packages share one version from this release on. It's the embed's first stable release.
+  - **Select fields:** `SelectFieldDefinition` and `isSelectField()` in `@formbrew/js`, and `FormbrewSelectField` and a `select` slot in `@formbrew/react`.
+  - The field `width` property and the `FormbrewFieldWidth` type are gone.
+</Update>
