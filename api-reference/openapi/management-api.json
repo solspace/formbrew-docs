@@ -58752,6 +58752,10 @@
                       "items": {
                         "type": "object",
                         "properties": {
+                          "agentInvoked": {
+                            "type": "boolean",
+                            "description": "True when the visitor's browser reported that an AI agent filled in the form (WebMCP). Browsers and page scripts can claim this, so don't rely on it."
+                          },
                           "aiSpamCheck": {
                             "anyOf": [
                               {
@@ -58946,6 +58950,7 @@
                           "valuesJson": {}
                         },
                         "required": [
+                          "agentInvoked",
                           "aiSpamCheck",
                           "createdAt",
                           "formId",
@@ -59209,6 +59214,10 @@
                       "items": {
                         "type": "object",
                         "properties": {
+                          "agentInvoked": {
+                            "type": "boolean",
+                            "description": "True when the visitor's browser reported that an AI agent filled in the form (WebMCP). Browsers and page scripts can claim this, so don't rely on it."
+                          },
                           "aiSpamCheck": {
                             "anyOf": [
                               {
@@ -59503,6 +59512,7 @@
                           }
                         },
                         "required": [
+                          "agentInvoked",
                           "aiSpamCheck",
                           "createdAt",
                           "formId",
@@ -59767,6 +59777,10 @@
                       "items": {
                         "type": "object",
                         "properties": {
+                          "agentInvoked": {
+                            "type": "boolean",
+                            "description": "True when the visitor's browser reported that an AI agent filled in the form (WebMCP). Browsers and page scripts can claim this, so don't rely on it."
+                          },
                           "aiSpamCheck": {
                             "anyOf": [
                               {
@@ -60062,6 +60076,7 @@
                           }
                         },
                         "required": [
+                          "agentInvoked",
                           "aiSpamCheck",
                           "createdAt",
                           "formId",
@@ -60913,6 +60928,10 @@
                     "data": {
                       "type": "object",
                       "properties": {
+                        "agentInvoked": {
+                          "type": "boolean",
+                          "description": "True when the visitor's browser reported that an AI agent filled in the form (WebMCP). Browsers and page scripts can claim this, so don't rely on it."
+                        },
                         "aiSpamCheck": {
                           "anyOf": [
                             {
@@ -61107,6 +61126,7 @@
                         "valuesJson": {}
                       },
                       "required": [
+                        "agentInvoked",
                         "aiSpamCheck",
                         "createdAt",
                         "formId",
@@ -61403,6 +61423,10 @@
                     "data": {
                       "type": "object",
                       "properties": {
+                        "agentInvoked": {
+                          "type": "boolean",
+                          "description": "True when the visitor's browser reported that an AI agent filled in the form (WebMCP). Browsers and page scripts can claim this, so don't rely on it."
+                        },
                         "aiSpamCheck": {
                           "anyOf": [
                             {
@@ -61597,6 +61621,7 @@
                         "valuesJson": {}
                       },
                       "required": [
+                        "agentInvoked",
                         "aiSpamCheck",
                         "createdAt",
                         "formId",
@@ -62847,6 +62872,10 @@
                       "items": {
                         "type": "object",
                         "properties": {
+                          "agentInvoked": {
+                            "type": "boolean",
+                            "description": "True when the visitor's browser reported that an AI agent filled in the form (WebMCP). Browsers and page scripts can claim this, so don't rely on it."
+                          },
                           "aiSpamCheck": {
                             "anyOf": [
                               {
@@ -63041,6 +63070,7 @@
                           "valuesJson": {}
                         },
                         "required": [
+                          "agentInvoked",
                           "aiSpamCheck",
                           "createdAt",
                           "formId",
