@@ -6,6 +6,14 @@ rss: true
 
 `@formbrew/js`, `@formbrew/react`, and `@formbrew/embed` share one version and are released together. Pin an exact version, and read a release's migration notes before you upgrade to it. The [JavaScript](/integrations/javascript), [React](/integrations/react), and [embed](/integrations/embed) pages always show the current version.
 
+<Update label="0.7.0" description="December 1, 2026">
+  - **WebMCP, opt-in:** with `webMcp` in `mountFormbrewForm()` and `FormbrewForm`, or `web-mcp` on `<formbrew-form>`, a form tells the visitor's browser that an AI agent can fill it in. The visitor still checks the answers and presses the submit button. Submissions an agent filled in are labelled in the dashboard and carry `agentInvoked: true` in the Management API. See [WebMCP](/integrations/webmcp).
+  - `@formbrew/js/form` exports the helpers a custom form needs for WebMCP: `getWebMcpAttributes()`, `respondToAgent()`, `agentInvokedMetadata()`, `collectDetachedHoneypot()`, and `invalidFormMessage()`.
+  - Each package's npm page links its documentation.
+
+  **Migration:** none. Forms without the option render as they did in 0.6.0.
+</Update>
+
 <Update label="0.6.0" description="November 11, 2026">
   - **Error codes are uppercase** in the SDKs and the API. `FormbrewError.code` is `VALIDATION_ERROR`, `RATE_LIMIT_EXCEEDED`, `CONFIGURATION_ERROR`, `INVALID_RESPONSE`, `NETWORK_ERROR`, or `HTTP_ERROR`, where it was `ValidationError`, `RateLimitExceeded`, and so on. The API changed at the same time, so earlier versions receive the new codes from it too.
   - **File fields:** the SDKs can render and upload them, with `client.declareUploads()`, `client.upload()`, `createFormbrewUploader()`, and `createUploadingClient()` in `@formbrew/js`, and `FormbrewFileField` and a `file` slot in `@formbrew/react`. Forms can't have File fields yet.

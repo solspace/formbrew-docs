@@ -32,7 +32,7 @@ bun add @formbrew/js
 ```
 </CodeGroup>
 
-The current version is `0.6.0`. Server-side use requires Node.js 20 or later.
+The current version is `0.7.0`. Server-side use requires Node.js 20 or later.
 
 ## Managed DOM form
 
@@ -76,6 +76,7 @@ The renderer fetches the definition, creates semantic native controls in the for
 | `onSuccess` | Called with the submission result and the controller. |
 | `onError` | Called with a `FormbrewError` when a submission fails. |
 | `signal` | `AbortSignal` that cancels loading or destroys the mounted form. |
+| `webMcp` | Lets an AI agent in the visitor's browser fill in the form: `true`, or `{ name, description }`. Off by default. See [WebMCP](/integrations/webmcp). |
 
 `mountFormbrewForm()` returns a promise for a controller with `definition`, `form`, `target`, `reset()`, and `destroy()`. If the definition cannot load, the promise rejects with a `FormbrewError` and the target shows an error message.
 

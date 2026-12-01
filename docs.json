@@ -70,7 +70,8 @@
               "integrations/html",
               "integrations/javascript",
               "integrations/react",
-              "integrations/custom-rendering"
+              "integrations/custom-rendering",
+              "integrations/webmcp"
             ]
           },
           {

@@ -1,0 +1,67 @@
+---
+title: "Let visitors' AI agents fill in your form"
+description: "Opt in to WebMCP so an AI agent in the visitor's browser can fill in a Formbrew form, which the visitor then sends."
+---
+
+A visitor may ask an AI agent in their browser to fill in a form for them. With the WebMCP option on, available from version `0.7.0`, a form that `@formbrew/js`, `@formbrew/react`, or the hosted embed renders tells the browser it's a tool the agent can use. The agent fills in the fields; the visitor checks the answers and presses the submit button. Formbrew never lets the agent send the form itself.
+
+The option is off by default.
+
+## Turn it on
+
+<CodeGroup>
+
+```js JavaScript
+import { createFormbrewClient } from "@formbrew/js";
+import { mountFormbrewForm } from "@formbrew/js/dom";
+
+const client = createFormbrewClient({ token: "YOUR_PUBLIC_FORM_TOKEN" });
+await mountFormbrewForm("#contact", { client, webMcp: true });
+```
+
+```tsx React
+import { FormbrewForm } from "@formbrew/react";
+
+export const Contact = () => (
+  <FormbrewForm
+    token="YOUR_PUBLIC_FORM_TOKEN"
+    webMcp
+  />
+);
+```
+
+```html Embed
+<formbrew-form token="YOUR_PUBLIC_FORM_TOKEN" web-mcp></formbrew-form>
+```
+
+</CodeGroup>
+
+The form gets the `toolname` and `tooldescription` attributes of the browser's declarative WebMCP API. The tool's name is the form's slug, and its description names the form and its fields. To choose them yourself in JavaScript or React, pass an object:
+
+```js
+await mountFormbrewForm("#contact", {
+  client,
+  webMcp: { description: "Ask for a product demo.", name: "book_demo" },
+});
+```
+
+A name is 1 to 128 letters, digits, `_`, `.`, or `-`, and must be unique on the page.
+
+## What the agent sees
+
+- **The fields:** every field the visitor answers, described by its label. Hidden fields and file fields aren't part of the tool.
+- **No spam trap:** Formbrew keeps the form's honeypot out of the tool, so an agent doesn't fill it in and get the submission rejected.
+- **The outcome:** after the visitor sends the form, the agent gets the success message, or the error that stopped the submission.
+
+## Browsers
+
+WebMCP is experimental. Chrome runs it as an origin trial: register your site for the WebMCP trial and add its token to your pages, or turn on `chrome://flags/#enable-webmcp-testing` to try it yourself. Microsoft Edge runs its own trial, and the browser in the ChatGPT desktop app supports form tools. Other browsers ignore the attributes, and the form works as usual.
+
+## Submissions an agent filled in
+
+When the browser reports that an agent filled in the form, Formbrew marks the submission:
+
+- The dashboard shows **Filled in by: An AI agent, as reported by the browser**.
+- The Management API returns `agentInvoked: true`, and the submission's metadata holds `webmcp_agent_invoked: true`.
+
+Formbrew can't check this report: a page's own scripts can make it too. Use it to understand your submissions, never to trust or reject one.

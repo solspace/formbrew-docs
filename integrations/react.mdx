@@ -32,7 +32,7 @@ bun add @formbrew/react
 ```
 </CodeGroup>
 
-The current version is `0.6.0`. It depends on the matching `@formbrew/js` version, which your package manager installs automatically.
+The current version is `0.7.0`. It depends on the matching `@formbrew/js` version, which your package manager installs automatically.
 
 ## Managed form
 
@@ -66,6 +66,7 @@ The component loads and renders the current definition, includes the honeypot, p
 | `onLoadError` | Called with a `FormbrewError` when the definition cannot load. |
 | `resetOnSuccess` | Set to `false` to keep entered values after an accepted submission. Defaults to `true`. |
 | `slots` | Replacement components for fields and form states. |
+| `webMcp` | Lets an AI agent in the visitor's browser fill in the form: `true`, or `{ name, description }`. Off by default. See [WebMCP](/integrations/webmcp). |
 | `ref` | A `FormbrewFormHandle` with `abort()` and `reset()`. |
 
 Other native `<form>` attributes, such as `className` and `aria-label`, pass through to the form element.
