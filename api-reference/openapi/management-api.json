@@ -311,12 +311,16 @@
                           "format": "email",
                           "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
                         },
+                        "awaitingApproval": {
+                          "type": "boolean"
+                        },
                         "formName": {
                           "type": "string"
                         }
                       },
                       "required": [
                         "address",
+                        "awaitingApproval",
                         "formName"
                       ],
                       "additionalProperties": false
@@ -13165,7 +13169,7 @@
                         }
                       },
                       "allForms": {
-                        "maxItems": 32,
+                        "maxItems": 40,
                         "type": "array",
                         "items": {
                           "type": "string",
@@ -13181,11 +13185,15 @@
                             "tokens:revoke",
                             "email:read",
                             "email:edit",
+                            "email:recipients",
                             "security:edit",
                             "submissions:read",
                             "submissions:edit",
                             "submissions:delete",
-                            "submissions:restore"
+                            "submissions:restore",
+                            "submissions:export",
+                            "webhooks:read",
+                            "webhooks:edit"
                           ]
                         }
                       },
@@ -13196,7 +13204,7 @@
                             "type": "boolean"
                           },
                           "newFormActions": {
-                            "maxItems": 32,
+                            "maxItems": 40,
                             "type": "array",
                             "items": {
                               "type": "string",
@@ -13212,11 +13220,15 @@
                                 "tokens:revoke",
                                 "email:read",
                                 "email:edit",
+                                "email:recipients",
                                 "security:edit",
                                 "submissions:read",
                                 "submissions:edit",
                                 "submissions:delete",
-                                "submissions:restore"
+                                "submissions:restore",
+                                "submissions:export",
+                                "webhooks:read",
+                                "webhooks:edit"
                               ]
                             }
                           }
@@ -13234,7 +13246,7 @@
                           "type": "object",
                           "properties": {
                             "actions": {
-                              "maxItems": 32,
+                              "maxItems": 40,
                               "type": "array",
                               "items": {
                                 "type": "string",
@@ -13250,11 +13262,15 @@
                                   "tokens:revoke",
                                   "email:read",
                                   "email:edit",
+                                  "email:recipients",
                                   "security:edit",
                                   "submissions:read",
                                   "submissions:edit",
                                   "submissions:delete",
-                                  "submissions:restore"
+                                  "submissions:restore",
+                                  "submissions:export",
+                                  "webhooks:read",
+                                  "webhooks:edit"
                                 ]
                               }
                             },
@@ -13747,7 +13763,7 @@
                         }
                       },
                       "allForms": {
-                        "maxItems": 32,
+                        "maxItems": 40,
                         "type": "array",
                         "items": {
                           "type": "string",
@@ -13763,11 +13779,15 @@
                             "tokens:revoke",
                             "email:read",
                             "email:edit",
+                            "email:recipients",
                             "security:edit",
                             "submissions:read",
                             "submissions:edit",
                             "submissions:delete",
-                            "submissions:restore"
+                            "submissions:restore",
+                            "submissions:export",
+                            "webhooks:read",
+                            "webhooks:edit"
                           ]
                         }
                       },
@@ -13778,7 +13798,7 @@
                             "type": "boolean"
                           },
                           "newFormActions": {
-                            "maxItems": 32,
+                            "maxItems": 40,
                             "type": "array",
                             "items": {
                               "type": "string",
@@ -13794,11 +13814,15 @@
                                 "tokens:revoke",
                                 "email:read",
                                 "email:edit",
+                                "email:recipients",
                                 "security:edit",
                                 "submissions:read",
                                 "submissions:edit",
                                 "submissions:delete",
-                                "submissions:restore"
+                                "submissions:restore",
+                                "submissions:export",
+                                "webhooks:read",
+                                "webhooks:edit"
                               ]
                             }
                           }
@@ -13816,7 +13840,7 @@
                           "type": "object",
                           "properties": {
                             "actions": {
-                              "maxItems": 32,
+                              "maxItems": 40,
                               "type": "array",
                               "items": {
                                 "type": "string",
@@ -13832,11 +13856,15 @@
                                   "tokens:revoke",
                                   "email:read",
                                   "email:edit",
+                                  "email:recipients",
                                   "security:edit",
                                   "submissions:read",
                                   "submissions:edit",
                                   "submissions:delete",
-                                  "submissions:restore"
+                                  "submissions:restore",
+                                  "submissions:export",
+                                  "webhooks:read",
+                                  "webhooks:edit"
                                 ]
                               }
                             },
@@ -15224,6 +15252,7 @@
                                   "Notification",
                                   "Submission",
                                   "Upload",
+                                  "WebhookEndpoint",
                                   "WorkspaceAiSpamCheckSetting"
                                 ]
                               },
@@ -17773,6 +17802,7 @@
         "tags": [
           "Email settings"
         ],
+        "description": "The address is emailed a confirmation link and receives nothing until it is used. An address a management token adds that isn't a workspace member's verified account email also waits until an owner or admin approves it on formbrew.com; approvalUrl links to that page.",
         "requestBody": {
           "required": true,
           "content": {
@@ -17832,6 +17862,18 @@
                           "format": "email",
                           "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
                         },
+                        "approvalUrl": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "format": "uri"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ],
+                          "description": "While the status is pending_approval: the formbrew.com page where an owner or admin approves the address. Otherwise null."
+                        },
                         "createdAt": {
                           "type": "string",
                           "format": "date-time",
@@ -17854,12 +17896,14 @@
                           "type": "string",
                           "enum": [
                             "active",
+                            "pending_approval",
                             "pending_verification",
                             "verification_expired",
                             "plan_paused",
                             "suppressed",
                             "disabled"
-                          ]
+                          ],
+                          "description": "active: receives owner notifications. pending_approval: added by a management token; receives nothing until an owner or admin approves it on formbrew.com (approvalUrl), and it must still confirm its address. pending_verification: its confirmation link hasn't been used yet. verification_expired: that link expired. plan_paused: confirmed, but over the plan's recipient limit. suppressed: Formbrew stopped sending to it after delivery problems. disabled: the owner's account email isn't verified."
                         },
                         "verificationSentAt": {
                           "anyOf": [
@@ -17876,6 +17920,7 @@
                       },
                       "required": [
                         "address",
+                        "approvalUrl",
                         "createdAt",
                         "followsOwner",
                         "id",
@@ -18181,6 +18226,18 @@
                           "format": "email",
                           "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
                         },
+                        "approvalUrl": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "format": "uri"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ],
+                          "description": "While the status is pending_approval: the formbrew.com page where an owner or admin approves the address. Otherwise null."
+                        },
                         "createdAt": {
                           "type": "string",
                           "format": "date-time",
@@ -18203,12 +18260,14 @@
                           "type": "string",
                           "enum": [
                             "active",
+                            "pending_approval",
                             "pending_verification",
                             "verification_expired",
                             "plan_paused",
                             "suppressed",
                             "disabled"
-                          ]
+                          ],
+                          "description": "active: receives owner notifications. pending_approval: added by a management token; receives nothing until an owner or admin approves it on formbrew.com (approvalUrl), and it must still confirm its address. pending_verification: its confirmation link hasn't been used yet. verification_expired: that link expired. plan_paused: confirmed, but over the plan's recipient limit. suppressed: Formbrew stopped sending to it after delivery problems. disabled: the owner's account email isn't verified."
                         },
                         "verificationSentAt": {
                           "anyOf": [
@@ -18225,6 +18284,7 @@
                       },
                       "required": [
                         "address",
+                        "approvalUrl",
                         "createdAt",
                         "followsOwner",
                         "id",
@@ -18786,6 +18846,18 @@
                           "format": "email",
                           "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
                         },
+                        "approvalUrl": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "format": "uri"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ],
+                          "description": "While the status is pending_approval: the formbrew.com page where an owner or admin approves the address. Otherwise null."
+                        },
                         "createdAt": {
                           "type": "string",
                           "format": "date-time",
@@ -18808,12 +18880,14 @@
                           "type": "string",
                           "enum": [
                             "active",
+                            "pending_approval",
                             "pending_verification",
                             "verification_expired",
                             "plan_paused",
                             "suppressed",
                             "disabled"
-                          ]
+                          ],
+                          "description": "active: receives owner notifications. pending_approval: added by a management token; receives nothing until an owner or admin approves it on formbrew.com (approvalUrl), and it must still confirm its address. pending_verification: its confirmation link hasn't been used yet. verification_expired: that link expired. plan_paused: confirmed, but over the plan's recipient limit. suppressed: Formbrew stopped sending to it after delivery problems. disabled: the owner's account email isn't verified."
                         },
                         "verificationSentAt": {
                           "anyOf": [
@@ -18830,6 +18904,381 @@
                       },
                       "required": [
                         "address",
+                        "approvalUrl",
+                        "createdAt",
+                        "followsOwner",
+                        "id",
+                        "primary",
+                        "replacesPrimary",
+                        "status",
+                        "verificationSentAt"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "details": {},
+                    "error": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "requestId": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error",
+                    "message"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "details": {},
+                    "error": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "requestId": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error",
+                    "message"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "details": {},
+                    "error": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "requestId": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error",
+                    "message"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "details": {},
+                    "error": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "requestId": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error",
+                    "message"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "details": {},
+                    "error": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "requestId": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error",
+                    "message"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "details": {},
+                    "error": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "requestId": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error",
+                    "message"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "details": {},
+                    "error": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "requestId": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error",
+                    "message"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "details": {},
+                    "error": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "requestId": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error",
+                    "message"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/management/v1/forms/{formId}/email-recipients/{recipientId}/approve": {
+      "post": {
+        "operationId": "approveEmailRecipient",
+        "summary": "Approve an owner notification recipient a management token added",
+        "tags": [
+          "Email settings"
+        ],
+        "description": "Lets a recipient a management token added receive owner notifications once it has also confirmed its address. Accepted only from formbrew.com itself, and only while the recipient's address is the one given; otherwise 409. A recipient that isn't waiting is returned unchanged.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "address": {
+                    "description": "The address the page showed. The recipient is approved only while this is still its address.",
+                    "type": "string",
+                    "maxLength": 320
+                  }
+                },
+                "required": [
+                  "address"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "in": "path",
+            "name": "formId",
+            "required": true
+          },
+          {
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "in": "path",
+            "name": "recipientId",
+            "required": true
+          },
+          {
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Immutable workspace ID"
+            },
+            "in": "header",
+            "name": "x-workspace-id",
+            "required": true,
+            "description": "Immutable workspace ID"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "address": {
+                          "type": "string",
+                          "maxLength": 320,
+                          "format": "email",
+                          "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
+                        },
+                        "approvalUrl": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "format": "uri"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ],
+                          "description": "While the status is pending_approval: the formbrew.com page where an owner or admin approves the address. Otherwise null."
+                        },
+                        "createdAt": {
+                          "type": "string",
+                          "format": "date-time",
+                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                        },
+                        "followsOwner": {
+                          "type": "boolean"
+                        },
+                        "id": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "primary": {
+                          "type": "boolean"
+                        },
+                        "replacesPrimary": {
+                          "type": "boolean"
+                        },
+                        "status": {
+                          "type": "string",
+                          "enum": [
+                            "active",
+                            "pending_approval",
+                            "pending_verification",
+                            "verification_expired",
+                            "plan_paused",
+                            "suppressed",
+                            "disabled"
+                          ],
+                          "description": "active: receives owner notifications. pending_approval: added by a management token; receives nothing until an owner or admin approves it on formbrew.com (approvalUrl), and it must still confirm its address. pending_verification: its confirmation link hasn't been used yet. verification_expired: that link expired. plan_paused: confirmed, but over the plan's recipient limit. suppressed: Formbrew stopped sending to it after delivery problems. disabled: the owner's account email isn't verified."
+                        },
+                        "verificationSentAt": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "format": "date-time",
+                              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        }
+                      },
+                      "required": [
+                        "address",
+                        "approvalUrl",
                         "createdAt",
                         "followsOwner",
                         "id",
@@ -19313,6 +19762,18 @@
                                 "format": "email",
                                 "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
                               },
+                              "approvalUrl": {
+                                "anyOf": [
+                                  {
+                                    "type": "string",
+                                    "format": "uri"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ],
+                                "description": "While the status is pending_approval: the formbrew.com page where an owner or admin approves the address. Otherwise null."
+                              },
                               "createdAt": {
                                 "type": "string",
                                 "format": "date-time",
@@ -19335,12 +19796,14 @@
                                 "type": "string",
                                 "enum": [
                                   "active",
+                                  "pending_approval",
                                   "pending_verification",
                                   "verification_expired",
                                   "plan_paused",
                                   "suppressed",
                                   "disabled"
-                                ]
+                                ],
+                                "description": "active: receives owner notifications. pending_approval: added by a management token; receives nothing until an owner or admin approves it on formbrew.com (approvalUrl), and it must still confirm its address. pending_verification: its confirmation link hasn't been used yet. verification_expired: that link expired. plan_paused: confirmed, but over the plan's recipient limit. suppressed: Formbrew stopped sending to it after delivery problems. disabled: the owner's account email isn't verified."
                               },
                               "verificationSentAt": {
                                 "anyOf": [
@@ -19357,6 +19820,7 @@
                             },
                             "required": [
                               "address",
+                              "approvalUrl",
                               "createdAt",
                               "followsOwner",
                               "id",
@@ -19953,6 +20417,18 @@
                                 "format": "email",
                                 "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
                               },
+                              "approvalUrl": {
+                                "anyOf": [
+                                  {
+                                    "type": "string",
+                                    "format": "uri"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ],
+                                "description": "While the status is pending_approval: the formbrew.com page where an owner or admin approves the address. Otherwise null."
+                              },
                               "createdAt": {
                                 "type": "string",
                                 "format": "date-time",
@@ -19975,12 +20451,14 @@
                                 "type": "string",
                                 "enum": [
                                   "active",
+                                  "pending_approval",
                                   "pending_verification",
                                   "verification_expired",
                                   "plan_paused",
                                   "suppressed",
                                   "disabled"
-                                ]
+                                ],
+                                "description": "active: receives owner notifications. pending_approval: added by a management token; receives nothing until an owner or admin approves it on formbrew.com (approvalUrl), and it must still confirm its address. pending_verification: its confirmation link hasn't been used yet. verification_expired: that link expired. plan_paused: confirmed, but over the plan's recipient limit. suppressed: Formbrew stopped sending to it after delivery problems. disabled: the owner's account email isn't verified."
                               },
                               "verificationSentAt": {
                                 "anyOf": [
@@ -19997,6 +20475,7 @@
                             },
                             "required": [
                               "address",
+                              "approvalUrl",
                               "createdAt",
                               "followsOwner",
                               "id",
@@ -68327,6 +68806,272 @@
         }
       }
     },
+    "/management/v1/forms/{formId}/submissions/export-link": {
+      "get": {
+        "operationId": "getSubmissionExportLink",
+        "summary": "Get a link to export form submissions",
+        "tags": [
+          "Submissions"
+        ],
+        "description": "Returns a link to the form's Submissions page on formbrew.com, where a signed-in person allowed to export submissions downloads them with these filters. The caller never receives the file.",
+        "parameters": [
+          {
+            "schema": {
+              "description": "Include submissions whose checks are still running. They are read-only and their deliveries have not been sent. Excluded by default.",
+              "type": "string",
+              "enum": [
+                "true",
+                "false"
+              ]
+            },
+            "in": "query",
+            "name": "includePending",
+            "description": "Include submissions whose checks are still running. They are read-only and their deliveries have not been sent. Excluded by default."
+          },
+          {
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "in": "path",
+            "name": "formId",
+            "required": true
+          },
+          {
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Immutable workspace ID"
+            },
+            "in": "header",
+            "name": "x-workspace-id",
+            "required": true,
+            "description": "Immutable workspace ID"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "url": {
+                          "type": "string",
+                          "format": "uri",
+                          "description": "A formbrew.com page where a signed-in person with the export permission downloads the form's submissions. Opening it is the only way to get the file."
+                        }
+                      },
+                      "required": [
+                        "url"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "details": {},
+                    "error": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "requestId": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error",
+                    "message"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "details": {},
+                    "error": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "requestId": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error",
+                    "message"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "details": {},
+                    "error": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "requestId": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error",
+                    "message"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "details": {},
+                    "error": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "requestId": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error",
+                    "message"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "details": {},
+                    "error": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "requestId": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error",
+                    "message"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "details": {},
+                    "error": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "requestId": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error",
+                    "message"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "details": {},
+                    "error": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "requestId": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error",
+                    "message"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/management/v1/usage": {
       "get": {
         "operationId": "getUsage",
@@ -68662,6 +69407,7 @@
         "tags": [
           "Webhooks"
         ],
+        "description": "Management tokens need webhooks:read, and see every URL masked and no signing secret.",
         "parameters": [
           {
             "schema": {
@@ -68697,6 +69443,22 @@
                       "items": {
                         "type": "object",
                         "properties": {
+                          "awaitingConfirmation": {
+                            "type": "boolean",
+                            "description": "True while the webhook waits for a person to confirm its URL on formbrew.com. A webhook a management token creates, or whose URL a token changes, receives nothing until then, and submissions that arrive meanwhile are never sent to it."
+                          },
+                          "confirmationUrl": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "format": "uri"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ],
+                            "description": "While the webhook waits: the formbrew.com page where a person with edit access confirms its URL. Null otherwise."
+                          },
                           "createdAt": {
                             "type": "string",
                             "format": "date-time",
@@ -68728,10 +69490,13 @@
                             "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
                           },
                           "url": {
-                            "type": "string"
+                            "type": "string",
+                            "description": "Where deliveries go. Responses to management tokens mask it, because many webhook URLs work as credentials: the scheme and host, then /…/ and the path's last 4 characters (none of a path under 8 characters), never the query string."
                           }
                         },
                         "required": [
+                          "awaitingConfirmation",
+                          "confirmationUrl",
                           "createdAt",
                           "enabled",
                           "formId",
@@ -68951,6 +69716,7 @@
         "tags": [
           "Webhooks"
         ],
+        "description": "Management tokens need webhooks:edit. A webhook a token creates waits until a person confirms its URL on formbrew.com, at the confirmation URL in the response, and receives no submissions until then. Only people get the signing secret.",
         "requestBody": {
           "required": true,
           "content": {
@@ -69015,6 +69781,22 @@
                         "endpoint": {
                           "type": "object",
                           "properties": {
+                            "awaitingConfirmation": {
+                              "type": "boolean",
+                              "description": "True while the webhook waits for a person to confirm its URL on formbrew.com. A webhook a management token creates, or whose URL a token changes, receives nothing until then, and submissions that arrive meanwhile are never sent to it."
+                            },
+                            "confirmationUrl": {
+                              "anyOf": [
+                                {
+                                  "type": "string",
+                                  "format": "uri"
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ],
+                              "description": "While the webhook waits: the formbrew.com page where a person with edit access confirms its URL. Null otherwise."
+                            },
                             "createdAt": {
                               "type": "string",
                               "format": "date-time",
@@ -69046,10 +69828,13 @@
                               "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
                             },
                             "url": {
-                              "type": "string"
+                              "type": "string",
+                              "description": "Where deliveries go. Responses to management tokens mask it, because many webhook URLs work as credentials: the scheme and host, then /…/ and the path's last 4 characters (none of a path under 8 characters), never the query string."
                             }
                           },
                           "required": [
+                            "awaitingConfirmation",
+                            "confirmationUrl",
                             "createdAt",
                             "enabled",
                             "formId",
@@ -69063,8 +69848,16 @@
                           "additionalProperties": false
                         },
                         "secret": {
-                          "type": "string",
-                          "pattern": "^whsec_[A-Za-z0-9_-]{43}$"
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "pattern": "^whsec_[A-Za-z0-9_-]{43}$"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ],
+                          "description": "The signing secret, shown only in this response. Null for management tokens: a person rotates the secret in the dashboard to see one."
                         }
                       },
                       "required": [
@@ -69308,6 +70101,7 @@
         "tags": [
           "Webhooks"
         ],
+        "description": "Management tokens need webhooks:edit. Changing the URL cancels the webhook's queued deliveries. A URL a token sets waits for a person to confirm it on formbrew.com; a URL a person sets is confirmed. Other changes, switching a webhook on included, don't confirm it.",
         "requestBody": {
           "required": true,
           "content": {
@@ -69377,6 +70171,22 @@
                     "data": {
                       "type": "object",
                       "properties": {
+                        "awaitingConfirmation": {
+                          "type": "boolean",
+                          "description": "True while the webhook waits for a person to confirm its URL on formbrew.com. A webhook a management token creates, or whose URL a token changes, receives nothing until then, and submissions that arrive meanwhile are never sent to it."
+                        },
+                        "confirmationUrl": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "format": "uri"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ],
+                          "description": "While the webhook waits: the formbrew.com page where a person with edit access confirms its URL. Null otherwise."
+                        },
                         "createdAt": {
                           "type": "string",
                           "format": "date-time",
@@ -69408,10 +70218,13 @@
                           "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
                         },
                         "url": {
-                          "type": "string"
+                          "type": "string",
+                          "description": "Where deliveries go. Responses to management tokens mask it, because many webhook URLs work as credentials: the scheme and host, then /…/ and the path's last 4 characters (none of a path under 8 characters), never the query string."
                         }
                       },
                       "required": [
+                        "awaitingConfirmation",
+                        "confirmationUrl",
                         "createdAt",
                         "enabled",
                         "formId",
@@ -69657,6 +70470,7 @@
         "tags": [
           "Webhooks"
         ],
+        "description": "Management tokens need webhooks:edit.",
         "parameters": [
           {
             "schema": {
@@ -69699,6 +70513,22 @@
                     "data": {
                       "type": "object",
                       "properties": {
+                        "awaitingConfirmation": {
+                          "type": "boolean",
+                          "description": "True while the webhook waits for a person to confirm its URL on formbrew.com. A webhook a management token creates, or whose URL a token changes, receives nothing until then, and submissions that arrive meanwhile are never sent to it."
+                        },
+                        "confirmationUrl": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "format": "uri"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ],
+                          "description": "While the webhook waits: the formbrew.com page where a person with edit access confirms its URL. Null otherwise."
+                        },
                         "createdAt": {
                           "type": "string",
                           "format": "date-time",
@@ -69730,10 +70560,13 @@
                           "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
                         },
                         "url": {
-                          "type": "string"
+                          "type": "string",
+                          "description": "Where deliveries go. Responses to management tokens mask it, because many webhook URLs work as credentials: the scheme and host, then /…/ and the path's last 4 characters (none of a path under 8 characters), never the query string."
                         }
                       },
                       "required": [
+                        "awaitingConfirmation",
+                        "confirmationUrl",
                         "createdAt",
                         "enabled",
                         "formId",
@@ -69837,6 +70670,372 @@
             }
           },
           "404": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "details": {},
+                    "error": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "requestId": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error",
+                    "message"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "details": {},
+                    "error": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "requestId": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error",
+                    "message"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "details": {},
+                    "error": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "requestId": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error",
+                    "message"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "details": {},
+                    "error": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "requestId": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error",
+                    "message"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/management/v1/forms/{formId}/webhooks/{webhookId}/confirm": {
+      "post": {
+        "operationId": "confirmWebhookEndpoint",
+        "summary": "Confirm a webhook's URL",
+        "tags": [
+          "Webhooks"
+        ],
+        "description": "A person with edit access confirms, on formbrew.com itself, the URL of a webhook a management token created or re-pointed. It applies only while the webhook still sends to the URL given; confirming a webhook that isn't waiting changes nothing. Delivery starts with the next submission: submissions that arrived while it waited are never sent. Not for management tokens, and not from Previews.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "url": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 2048,
+                    "description": "The webhook's full URL, exactly as the confirmation page showed it. If the webhook's URL has changed since, nothing is confirmed."
+                  }
+                },
+                "required": [
+                  "url"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "in": "path",
+            "name": "formId",
+            "required": true
+          },
+          {
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "in": "path",
+            "name": "webhookId",
+            "required": true
+          },
+          {
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Immutable workspace ID"
+            },
+            "in": "header",
+            "name": "x-workspace-id",
+            "required": true,
+            "description": "Immutable workspace ID"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "awaitingConfirmation": {
+                          "type": "boolean",
+                          "description": "True while the webhook waits for a person to confirm its URL on formbrew.com. A webhook a management token creates, or whose URL a token changes, receives nothing until then, and submissions that arrive meanwhile are never sent to it."
+                        },
+                        "confirmationUrl": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "format": "uri"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ],
+                          "description": "While the webhook waits: the formbrew.com page where a person with edit access confirms its URL. Null otherwise."
+                        },
+                        "createdAt": {
+                          "type": "string",
+                          "format": "date-time",
+                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                        },
+                        "enabled": {
+                          "type": "boolean"
+                        },
+                        "formId": {
+                          "type": "string"
+                        },
+                        "id": {
+                          "type": "string"
+                        },
+                        "name": {
+                          "type": "string"
+                        },
+                        "planPaused": {
+                          "type": "boolean"
+                        },
+                        "secretHint": {
+                          "type": "string",
+                          "minLength": 8,
+                          "maxLength": 8
+                        },
+                        "updatedAt": {
+                          "type": "string",
+                          "format": "date-time",
+                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                        },
+                        "url": {
+                          "type": "string",
+                          "description": "Where deliveries go. Responses to management tokens mask it, because many webhook URLs work as credentials: the scheme and host, then /…/ and the path's last 4 characters (none of a path under 8 characters), never the query string."
+                        }
+                      },
+                      "required": [
+                        "awaitingConfirmation",
+                        "confirmationUrl",
+                        "createdAt",
+                        "enabled",
+                        "formId",
+                        "id",
+                        "name",
+                        "planPaused",
+                        "secretHint",
+                        "updatedAt",
+                        "url"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "details": {},
+                    "error": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "requestId": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error",
+                    "message"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "details": {},
+                    "error": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "requestId": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error",
+                    "message"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "details": {},
+                    "error": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "requestId": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error",
+                    "message"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "details": {},
+                    "error": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "requestId": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error",
+                    "message"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "409": {
             "description": "Default Response",
             "content": {
               "application/json": {
@@ -70230,6 +71429,7 @@
         "tags": [
           "Webhooks"
         ],
+        "description": "Management tokens need webhooks:read.",
         "parameters": [
           {
             "schema": {
@@ -70483,6 +71683,400 @@
             }
           },
           "404": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "details": {},
+                    "error": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "requestId": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error",
+                    "message"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "details": {},
+                    "error": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "requestId": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error",
+                    "message"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "details": {},
+                    "error": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "requestId": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error",
+                    "message"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "details": {},
+                    "error": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "requestId": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error",
+                    "message"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/management/v1/forms/{formId}/webhook-deliveries/{deliveryId}/retry": {
+      "post": {
+        "operationId": "retryWebhookDelivery",
+        "summary": "Retry a webhook delivery",
+        "tags": [
+          "Webhooks"
+        ],
+        "description": "Management tokens need webhooks:edit. Sends a failed or abandoned delivery's stored payload again at once, to the URL it was meant for, while its webhook is switched on, confirmed and still points there. A delivery that used up all its attempts gets exactly one more.",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "in": "path",
+            "name": "deliveryId",
+            "required": true
+          },
+          {
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "in": "path",
+            "name": "formId",
+            "required": true
+          },
+          {
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Immutable workspace ID"
+            },
+            "in": "header",
+            "name": "x-workspace-id",
+            "required": true,
+            "description": "Immutable workspace ID"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "attempts": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 5
+                        },
+                        "completedAt": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "format": "date-time",
+                              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "createdAt": {
+                          "type": "string",
+                          "format": "date-time",
+                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                        },
+                        "eventType": {
+                          "type": "string",
+                          "const": "submission.created"
+                        },
+                        "formId": {
+                          "type": "string"
+                        },
+                        "id": {
+                          "type": "string"
+                        },
+                        "lastAttemptAt": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "format": "date-time",
+                              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "lastError": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "lastResponseCode": {
+                          "anyOf": [
+                            {
+                              "type": "integer",
+                              "minimum": 100,
+                              "maximum": 599
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "nextAttemptAt": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "format": "date-time",
+                              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "status": {
+                          "type": "string",
+                          "enum": [
+                            "PENDING",
+                            "PROCESSING",
+                            "FAILED",
+                            "SUCCEEDED",
+                            "ABANDONED",
+                            "CANCELED",
+                            "SUPPRESSED"
+                          ]
+                        },
+                        "submissionId": {
+                          "type": "string"
+                        },
+                        "updatedAt": {
+                          "type": "string",
+                          "format": "date-time",
+                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                        },
+                        "webhookEndpointId": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "attempts",
+                        "completedAt",
+                        "createdAt",
+                        "eventType",
+                        "formId",
+                        "id",
+                        "lastAttemptAt",
+                        "lastError",
+                        "lastResponseCode",
+                        "nextAttemptAt",
+                        "status",
+                        "submissionId",
+                        "updatedAt",
+                        "webhookEndpointId"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "details": {},
+                    "error": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "requestId": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error",
+                    "message"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "details": {},
+                    "error": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "requestId": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error",
+                    "message"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "details": {},
+                    "error": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "requestId": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error",
+                    "message"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "details": {},
+                    "error": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "requestId": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error",
+                    "message"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "409": {
             "description": "Default Response",
             "content": {
               "application/json": {

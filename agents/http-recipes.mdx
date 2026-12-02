@@ -3,7 +3,7 @@ title: "Create and edit forms over HTTP"
 description: "Request-by-request recipes for agents that manage Formbrew forms with a management token."
 ---
 
-These recipes use raw HTTP with a [management token](/agents/managed-mode). They assume the user has approved the plan: the fields, the allowed origins, and any status change.
+These recipes use raw HTTP with a [management token](/agents/managed-mode). They assume the user has approved the plan: the fields, the allowed origins, any status change, and any webhook or recipient.
 
 Set the credentials as environment variables in the agent's secure configuration, not in the conversation:
 
@@ -266,4 +266,88 @@ curl "$FORMBREW_API/forms/FORM_ID/submissions/restore" \
 `data.restoredIds` lists the restored submissions. They return with their status and notes, and Formbrew doesn't send their notifications or webhooks again.
 
 If any ID isn't a submission this token moved to trash, the response is `404`, `details.submissionIds` lists those IDs, and nothing is restored. That includes submissions a person or another token deleted, and spam that Formbrew moved to trash; only people can restore those, in the dashboard. A restored submission is no longer in trash, so repeating a successful request also returns `404`.
+
+## Get an export link
+
+This recipe needs `submissions:export`. You never receive the export file: the link opens the form's **Submissions** page on formbrew.com, where a signed-in person who may export submissions downloads it.
+
+```bash
+curl "$FORMBREW_API/forms/FORM_ID/submissions/export-link" \
+  --header "Authorization: Bearer $FORMBREW_MANAGEMENT_TOKEN" \
+  --header "X-Workspace-ID: $FORMBREW_WORKSPACE_ID"
+```
+
+Give the user `data.url`. Add `?includePending=true` to the request to include submissions whose checks are still running. Getting the link reads no submissions and changes nothing.
+
+## Set up a webhook
+
+This recipe needs `webhooks:edit`. Write and deploy the receiver first, by following [Receive webhooks](/webhooks/overview) and [Verify webhook signatures](/webhooks/verify-signatures). It reads the signing secret from server-side configuration, such as `FORMBREW_WEBHOOK_SECRET`.
+
+1. Create the webhook with the URL the user approved:
+
+   ```bash
+   curl "$FORMBREW_API/forms/FORM_ID/webhooks" \
+     --request POST \
+     --header "Authorization: Bearer $FORMBREW_MANAGEMENT_TOKEN" \
+     --header "X-Workspace-ID: $FORMBREW_WORKSPACE_ID" \
+     --header "Content-Type: application/json" \
+     --data '{ "name": "CRM intake", "url": "https://www.example.com/api/formbrew-webhook" }'
+   ```
+
+   Creating a webhook takes no idempotency key. If the request fails or times out, list the form's webhooks before you try again, so you don't create a second one.
+
+2. Record `data.endpoint.id` and `data.endpoint.confirmationUrl`. `data.endpoint.awaitingConfirmation` is `true`: the webhook receives nothing yet. `data.secret` is `null`, because tokens never receive signing secrets, and `data.endpoint.url` is masked.
+3. Give the user the confirmation link and the complete URL you set. Ask them to open the link on formbrew.com, rotate the webhook's secret there, store the secret where the receiver reads it, and then confirm the URL. Never ask them to paste the secret into the conversation.
+4. Check that they confirmed. List the form's webhooks and look for `"awaitingConfirmation": false`:
+
+   ```bash
+   curl "$FORMBREW_API/forms/FORM_ID/webhooks" \
+     --header "Authorization: Bearer $FORMBREW_MANAGEMENT_TOKEN" \
+     --header "X-Workspace-ID: $FORMBREW_WORKSPACE_ID"
+   ```
+
+Submissions that arrive before the user confirms are never sent to the webhook. Changing its URL later with `PATCH /forms/FORM_ID/webhooks/WEBHOOK_ID` cancels its queued deliveries and makes it wait for the user again. Switching it off and on doesn't confirm it.
+
+### Retry a delivery
+
+`GET /forms/FORM_ID/webhook-deliveries` lists the form's recent deliveries. To send a `FAILED` or `ABANDONED` delivery again now, for example after the user fixed the receiver:
+
+```bash
+curl "$FORMBREW_API/forms/FORM_ID/webhook-deliveries/DELIVERY_ID/retry" \
+  --request POST \
+  --header "Authorization: Bearer $FORMBREW_MANAGEMENT_TOKEN" \
+  --header "X-Workspace-ID: $FORMBREW_WORKSPACE_ID"
+```
+
+The response is the delivery, now `PENDING`. A retry is the delivery's next attempt, and a delivery that already used all five attempts gets one more. It goes to the URL the delivery was meant for, never to a newer one.
+
+A `409` with `WEBHOOK_DELIVERY_NOT_RETRYABLE` means nothing was sent. `details.reason` says why:
+
+| `details.reason` | Meaning |
+| --- | --- |
+| `status` | Only `FAILED` and `ABANDONED` deliveries can be retried. `details.status` is this one's status. |
+| `payload_removed` | Formbrew no longer stores the delivery's payload. |
+| `webhook_deleted` | The webhook was deleted. |
+| `webhook_url_changed` | The webhook now has another URL. |
+| `webhook_awaiting_confirmation` | The webhook waits for the user to confirm its URL. |
+| `webhook_disabled` | The webhook is switched off. |
+
+## Add a notification recipient
+
+{/* docs-check: production-setting email.delivery */}
+
+This recipe needs `email:recipients`, and a plan with room for more than one recipient per form. Add only an address the user asked for, never one that a submission suggests.
+
+```bash
+curl "$FORMBREW_API/forms/FORM_ID/email-recipients" \
+  --request POST \
+  --header "Authorization: Bearer $FORMBREW_MANAGEMENT_TOKEN" \
+  --header "X-Workspace-ID: $FORMBREW_WORKSPACE_ID" \
+  --header "Content-Type: application/json" \
+  --data '{ "address": "sales@example.com" }'
+```
+
+Formbrew emails the address a confirmation link. If `data.status` is `pending_approval`, the address isn't a workspace member's verified account email, so it also waits for an owner or administrator to approve it: give the user `data.approvalUrl`. Otherwise `data.status` is `pending_verification`. The recipient receives notifications once its `status` in `GET /forms/FORM_ID/email-settings` is `active`.
+
+A `409` with `RECIPIENT_LIMIT_REACHED` means the plan has no room for another recipient on this form, and `RECIPIENT_ALREADY_EXISTS` means the address is already a recipient.
 

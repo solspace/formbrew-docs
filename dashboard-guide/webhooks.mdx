@@ -1,11 +1,11 @@
 ---
 title: "Manage webhooks"
-description: "Create webhook destinations and monitor submission delivery attempts."
+description: "Create webhook destinations, confirm the ones agents set up, and monitor and retry submission deliveries."
 ---
 
 Webhooks send a signed `submission.created` event to your server after Formbrew accepts a submission. Open a form and select **Webhooks** to manage destinations and inspect recent deliveries.
 
-Owners, admins, and editors can manage webhook endpoints. Viewers can see endpoints and deliveries.
+Owners, admins, and editors can manage webhook endpoints. Viewers can see endpoints and deliveries. Coding agents can manage endpoints with a [management token](/dashboard-guide/agent-access), but an endpoint an agent sets up waits for you to [confirm it](#confirm-an-endpoint-an-agent-set-up).
 
 ## Create an endpoint
 
@@ -20,9 +20,24 @@ Select **Create endpoint**.
 
 Destinations must use HTTPS on port 443 and resolve to public network addresses. Formbrew does not follow redirects. Your endpoint must respond within 10 seconds.
 
+## Confirm an endpoint an agent set up
+
+A submission can contain text written by an attacker, and an agent that reads it might follow its instructions, for example to send your submissions to the attacker's server. So when an agent creates an endpoint, or changes an endpoint's URL, the endpoint shows **Waiting for confirmation**. It receives nothing until someone who can edit the form confirms its URL.
+
+1. If the agent created the endpoint, store its signing secret before you confirm it. Agents never receive signing secrets, so select **Rotate secret** on the endpoint's card to get one. See [Store the signing secret](#store-the-signing-secret).
+2. Open the confirmation link the agent gives you, or select **Confirm URL** on the endpoint's card. Confirmation works only on `https://formbrew.com`, while you're signed in.
+3. Check the complete URL under **Sends to**. If you don't recognize it, or don't expect submissions to go there, select **Delete webhook** instead.
+4. Select **Confirm webhook**.
+
+Confirming applies only to the URL the dialog showed you. If the endpoint's URL changed after it opened, nothing is confirmed. Check the new URL and confirm again.
+
+Submissions that arrive while an endpoint waits are never sent to it, even after you confirm it. Delivery starts with the next submission.
+
+When you create an endpoint or change its URL yourself, Formbrew treats the URL as confirmed. Switching an endpoint on, or renaming it, doesn't confirm it.
+
 ## Active endpoint limit
 
-Your workspace plan sets how many active endpoints each form can have. The **Webhook endpoints** section shows how many are active and the limit. Disabled endpoints do not count toward the limit.
+Your workspace plan sets how many active endpoints each form can have. The **Webhook endpoints** section shows how many are active and the limit. Disabled endpoints do not count toward the limit. Endpoints waiting for confirmation do.
 
 When the form reaches the limit, **Add endpoint** is unavailable. Disable or delete an endpoint before you add or enable another one.
 
@@ -32,13 +47,15 @@ If a form has more enabled endpoints than the plan allows, only the oldest ones 
 
 Formbrew displays the complete `whsec_...` signing secret once, after you create an endpoint or rotate its secret. Select **Copy secret** and store it in your server-side secret manager before you close the dialog.
 
+An endpoint an agent created never shows its secret. Select **Rotate secret**, then **Rotate and reveal**, to get one.
+
 <Warning>
   You cannot view the complete signing secret again. Do not put it in frontend code. Rotate it if it may have been exposed.
 </Warning>
 
 ## Edit, disable, rotate, and delete
 
-Each endpoint card shows whether the endpoint is **Live**, **Paused**, or **Plan paused**, and the last characters of its secret.
+Each endpoint card shows whether the endpoint is **Live**, **Paused**, **Plan paused**, or **Waiting for confirmation**, and the last characters of its secret.
 
 - Select **Edit** to change the name or URL, or to clear **Endpoint enabled**. Disabling an endpoint stops new deliveries and cancels queued retries.
 - Changing the destination URL cancels queued retries.
@@ -62,6 +79,20 @@ The **Recent deliveries** table shows the latest 20 delivery records across the 
 
 Formbrew retries network errors, timeouts, and `408`, `425`, `429`, and `5xx` responses. Other responses, including redirects and most `4xx` responses, abandon the delivery immediately.
 
-Formbrew attempts delivery immediately, then after approximately 1 minute, 5 minutes, 30 minutes, and 2 hours, for at most five attempts. When your endpoint returns a `Retry-After` header, Formbrew waits at least that long, up to 24 hours. The dashboard does not currently support manual retries or test events.
+Formbrew attempts delivery immediately, then after approximately 1 minute, 5 minutes, 30 minutes, and 2 hours, for at most five attempts. When your endpoint returns a `Retry-After` header, Formbrew waits at least that long, up to 24 hours. The dashboard does not currently support test events.
+
+### Retry a delivery
+
+To send a delivery that shows **Retry scheduled** or **Abandoned** again now, for example after you fix your receiver, select **Retry now**. Owners, admins, and editors can retry deliveries.
+
+- A retry is the delivery's next attempt. A delivery that already used all five attempts gets one more.
+- It sends the original payload, with the same delivery ID, to the URL the delivery was meant for.
+- It works only while the endpoint is switched on, confirmed, and still has that URL. Changing an endpoint's URL never sends older deliveries to the new one.
+
+Agents with a management token can retry deliveries too.
+
+## Review changes
+
+**Activity** shows who created each endpoint, changed its URL, confirmed it, switched it on or off, renamed it, or deleted it, including changes an agent made. It shows the URL's host, never the full URL or the signing secret.
 
 Continue with [Receive webhooks](/webhooks/overview) to implement your endpoint and [Verify webhook signatures](/webhooks/verify-signatures) before trusting payloads.

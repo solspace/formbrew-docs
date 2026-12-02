@@ -10,13 +10,13 @@ https://api.formbrew.com/management/v1
 ```
 
 <Note>
-  Your own code can call the form, form version, field, allowed origin, form status, public form token, email settings, and submission operations, and read the plan and usage, with a [management token](/agents/managed-mode). Each token belongs to one workspace and holds only the permissions a workspace owner or administrator grants. Every other operation works only from the Formbrew dashboard, while you're signed in. Formbrew doesn't offer OAuth apps.
+  Your own code can call the form, form version, field, allowed origin, form status, public form token, email settings, submission, and webhook operations, add notification recipients, and read the plan and usage, with a [management token](/agents/managed-mode). Each token belongs to one workspace and holds only the permissions a workspace owner or administrator grants. Every other operation works only from the Formbrew dashboard, while you're signed in, including rotating webhook secrets, confirming webhooks, approving recipients, and downloading exports. Formbrew doesn't offer OAuth apps.
 </Note>
 
 ## What you can do today
 
 - Manage forms, public form tokens, submissions, and webhooks in the [dashboard](https://formbrew.com).
-- Create, edit, activate, and deactivate forms, restore earlier versions, and work with submissions from your own code or a coding agent with a [management token](/agents/managed-mode), over [HTTP](/agents/http-recipes), or over [MCP](/agents/mcp) for the most common operations.
+- Create, edit, activate, and deactivate forms, restore earlier versions, work with submissions, and set up webhooks from your own code or a coding agent with a [management token](/agents/managed-mode), over [HTTP](/agents/http-recipes), or over [MCP](/agents/mcp) for the most common operations.
 - Fetch form definitions and create submissions with the [Public API](/api-reference/public-overview).
 - Receive new submissions on your server with [webhooks](/webhooks/overview).
 - Download the [Management API OpenAPI document](https://api.formbrew.com/management/v1/openapi.json) without credentials to review the resource contract.

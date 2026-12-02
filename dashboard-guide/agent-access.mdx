@@ -27,26 +27,48 @@ Under **Access**, start from a preset:
 | Preset | What the agent can do |
 | --- | --- |
 | **Form implementation** | The default. Create forms, then read, edit, activate, and deactivate the forms it creates, manage their allowed origins, and manage their public form tokens. It grants nothing on your existing forms. |
-| **Build forms** | The same actions on every form in the workspace, including forms created later, and creating forms. No submissions, email settings, spam protection, or archiving. |
-| **Build and manage** | Every action available today, on every form and on the forms it creates, including submissions, email settings, spam protection, archiving, and restoring. |
-| **Read-only** | Read forms, public form tokens, email settings, and submissions. It changes nothing. |
+| **Build forms** | The same actions on every form in the workspace, including forms created later, and creating forms. No submissions, email settings, spam protection, archiving, or webhooks. |
+| **Build and manage** | Every action available today, on every form and on the forms it creates, including submissions, export links, email settings, notification recipients, webhooks, spam protection, archiving, and restoring. |
+| **Read-only** | Read forms, public form tokens, email settings, submissions, and webhooks. It changes nothing. |
 | **Custom** | Only the actions you select. |
 
 A preset fills in the selections below it. Formbrew saves the actions the preset holds today, not the preset itself, so actions added to Formbrew later are never added to existing tokens. Changing any selection switches to **Custom**.
 
 To choose actions yourself, grant them on **All forms** or add forms under **Specific forms**. Under **New forms**, choose whether the token can create forms and which actions it receives on them. **All forms** also covers forms created later, so Formbrew warns you before you save it. Each selection has a **Select all** control that selects every action available today.
 
-Read access is always included when a selection grants any other action. Changing email settings also includes reading them, and changing submissions also includes reading them.
+Read access is always included when a selection grants any other action. Changing email settings or adding notification recipients also includes reading email settings. Changing submissions or getting export links also includes reading submissions. Changing webhooks also includes reading them.
 
-Formbrew warns you when you select actions that read, change, or delete submissions, or change spam protection: an agent that can read submissions can copy the personal data in them, and spam protection changes affect how forms resist abuse.
+Formbrew warns you when you select actions that read, change, or delete submissions, that send them out of Formbrew, or that change spam protection. An agent that can read submissions can copy the personal data in them. Webhooks, notification recipients, and exports send that data to other places. Spam protection changes affect how forms resist abuse.
 
 **Restore archived forms** lets the agent list archived forms and restore them. You can add a form under **Specific forms** only while it isn't archived, so to cover a form that's already archived, grant this action on **All forms**.
 
 **Restore submissions it moved to trash** lets the agent undo its own deletions. It can't restore submissions that a person or another token deleted, or spam that Formbrew moved to trash. Agents can't list the trash, and a submission search shows them only what they moved there. You can restore anything in it from the [**Trash** view](/dashboard-guide/submissions#restore-submissions).
 
-Whatever you select, tokens can't manage webhooks, billing, members, workspace settings, or other tokens. They can't export submissions, permanently delete them, list the trash, restore what someone else moved to trash, or add email recipients. Every token can read the workspace's plan, limits, and usage.
+**Read webhooks and deliveries** lets the agent list a form's webhooks and their recent deliveries. The agent sees only the host and the last few characters of each webhook's URL, because many webhook URLs work as passwords. It never sees a signing secret.
+
+The actions for webhooks, notification recipients, and export links never send submissions anywhere new on the agent's word alone. See [Confirm what an agent sets up](#confirm-what-an-agent-sets-up).
+
+Whatever you select, tokens can't:
+
+- Change billing, members, workspace settings, or other tokens.
+- See or rotate webhook signing secrets, or confirm a webhook's URL.
+- Approve, remove, or replace notification recipients, or send them a new confirmation link.
+- Download exports.
+- Permanently delete submissions, list the trash, or restore what someone else moved to trash.
+
+Every token can read the workspace's plan, limits, and usage.
 
 An agent never does more than the person it acts for can do in the dashboard. A token acts for the person who created it, and stops working while that person is no longer an owner or administrator.
+
+## Confirm what an agent sets up
+
+A submission can contain text written by an attacker, and an agent that reads it might follow its instructions, for example to send your submissions to the attacker. So whatever an agent sets up that would send submissions out of Formbrew waits for a person on formbrew.com:
+
+- **Webhooks:** a webhook the agent creates, or whose URL it changes, receives nothing until someone who can edit the form confirms its URL. See [Confirm an endpoint an agent set up](/dashboard-guide/webhooks#confirm-an-endpoint-an-agent-set-up).
+- **Notification recipients:** an address the agent adds must confirm through its emailed link, as every address does. Unless it's the verified account email of a workspace member, it also receives nothing until an owner or administrator approves it. See [Approve a recipient an agent added](/dashboard-guide/email-notifications#approve-a-recipient-an-agent-added).
+- **Exports:** the agent never receives the file. It gives you a link to the form's **Submissions** tab, where you download the export yourself. See [Export submissions](/dashboard-guide/submissions#export-submissions).
+
+The agent gives you a link to the page for each one. Check that the link opens on `https://formbrew.com`, read the URL or address the page shows, and confirm only what you expect.
 
 ## Change or revoke a token
 
@@ -58,6 +80,8 @@ The list shows when each token was last used.
 
 ## Review activity
 
-Open **Activity** in the sidebar to see recent changes to forms, fields, form versions, public form tokens, management tokens, and submissions. Each entry shows who made the change. Changes made with a token show the token's name and prefix and the person who created it, even after the token is revoked. Filter by token to see everything one agent changed.
+Open **Activity** in the sidebar to see recent changes to forms, fields, form versions, email settings, notification recipients, webhooks, public form tokens, management tokens, and submissions. Each entry shows who made the change. Changes made with a token show the token's name and prefix and the person who created it, even after the token is revoked. Filter by token to see everything one agent changed.
+
+Webhook entries show who created each webhook, changed its URL, confirmed it, switched it on or off, renamed it, or deleted it. They show the URL's host, never the full URL or the signing secret. Recipient entries show who added each recipient and who approved it.
 
 Each change to a form's fields, settings, or allowed origins also appears as a new form version. Select **Show changes** to see what changed. To undo a change, [restore an earlier version](/dashboard-guide/forms#restore-a-version).

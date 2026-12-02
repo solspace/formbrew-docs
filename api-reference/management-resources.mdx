@@ -6,7 +6,7 @@ description: "Catalog of Management API resources and their behavior."
 This page summarizes the Management API resources. For complete request and response schemas, see the endpoint pages in this section or the [Management API OpenAPI document](https://api.formbrew.com/management/v1/openapi.json).
 
 <Note>
-  The dashboard can call every operation here, subject to your role. [Management tokens](/agents/managed-mode) can call the form, form version, field, allowed origin, form status, public form token, email settings, and submission operations, and read usage and the plan, within their permissions. They can't view spam or trash, restore what someone else moved to trash, or export. See [Management API overview](/api-reference/management-overview#authentication).
+  The dashboard can call every operation here, subject to your role. [Management tokens](/agents/managed-mode) can call the form, form version, field, allowed origin, form status, public form token, email settings, submission, and webhook operations, add notification recipients, get export links, and read usage and the plan, within their permissions. They can't view spam or trash, restore what someone else moved to trash, download an export, read a webhook's signing secret or full URL, confirm a webhook, or approve a recipient. See [Management API overview](/api-reference/management-overview#authentication).
 </Note>
 
 Paths are relative to `https://api.formbrew.com/management/v1`. Unless noted, operations require the `X-Workspace-ID` header.
@@ -97,6 +97,7 @@ Token responses include the complete publishable `tokenValue`, status, expiratio
 | --- | --- | --- |
 | `GET` | `/forms/{formId}/submissions` | Lists submissions, newest first. Archived submissions appear only when you filter by `status`. Accepts `limit` and `before` for paging. |
 | `GET` | `/forms/{formId}/submissions/export` | Downloads non-archived submissions as a JSON file. |
+| `GET` | `/forms/{formId}/submissions/export-link` | Returns a link to the dashboard page where a person downloads the export. |
 | `GET` | `/forms/{formId}/submissions/{submissionId}` | Gets one submission, including an archived submission. |
 | `PATCH` | `/forms/{formId}/submissions/{submissionId}` | Updates the status, internal notes, or both. |
 | `POST` | `/forms/{formId}/submissions/trash` | Moves the listed submissions (1 to 100) to trash, or none of them if any ID is unknown. |
@@ -112,7 +113,7 @@ A management token with `submissions:restore` can restore only the submissions i
 
 Submissions with the `SPAM` status have a `spamMarkedAt` time. Formbrew moves them to trash 30 days after that, and the trash entry's `deletedBy.system` is `spam_retention`. Restoring spam returns it with `SPAM` status and a new `spamMarkedAt`. See [Spam](/dashboard-guide/submissions#spam).
 
-Exporting requires the owner, admin, or editor role, or the export capability on your membership.
+Exporting, and getting an export link, require the owner, admin, or editor role, or the export capability on your membership. Only people download exports. A management token with `submissions:export` gets an export link instead: `url` opens the form's **Submissions** page on formbrew.com, where a signed-in person allowed to export downloads the file. The link carries only the export's filters, such as `includePending`, never submission data, and getting it reads no submissions.
 
 {/* docs-check: production-setting ai-spam-check */}
 
@@ -167,15 +168,25 @@ Every member and every management token can read both. Tokens need no action for
 | Method | Path | Behavior |
 | --- | --- | --- |
 | `GET` | `/forms/{formId}/webhooks` | Lists webhook endpoints that haven't been deleted, newest first. |
-| `POST` | `/forms/{formId}/webhooks` | Creates an endpoint and returns its signing secret once. |
+| `POST` | `/forms/{formId}/webhooks` | Creates an endpoint. A person gets its signing secret once; a management token gets `null`. |
 | `PATCH` | `/forms/{formId}/webhooks/{webhookId}` | Updates the name, URL, enabled state, or a combination. |
 | `DELETE` | `/forms/{formId}/webhooks/{webhookId}` | Deletes and disables an endpoint. |
-| `POST` | `/forms/{formId}/webhooks/{webhookId}/rotate-secret` | Replaces the signing secret and returns the new secret once. |
+| `POST` | `/forms/{formId}/webhooks/{webhookId}/confirm` | Confirms the URL of an endpoint that's waiting for confirmation. Dashboard only. |
+| `POST` | `/forms/{formId}/webhooks/{webhookId}/rotate-secret` | Replaces the signing secret and returns the new secret once. Dashboard only. |
 | `GET` | `/forms/{formId}/webhook-deliveries` | Lists the most recent delivery records, up to `limit`. |
+| `POST` | `/forms/{formId}/webhook-deliveries/{deliveryId}/retry` | Sends a failed or abandoned delivery again now. |
 
-Your plan limits how many enabled endpoints each form can have; disabled endpoints don't count. Creating or enabling an endpoint beyond the limit returns `409` with `WEBHOOK_ENDPOINT_LIMIT_EXCEEDED`. Endpoint URLs must use HTTPS on port 443, contain no credentials or fragment, and point to public network addresses.
+Your plan limits how many enabled endpoints each form can have; disabled endpoints don't count, and endpoints waiting for confirmation do. Creating or enabling an endpoint beyond the limit returns `409` with `WEBHOOK_ENDPOINT_LIMIT_EXCEEDED`. Endpoint URLs must use HTTPS on port 443, contain no credentials or fragment, and point to public network addresses.
+
+An endpoint that a management token creates, or whose URL a token changes, waits for confirmation: `awaitingConfirmation` is `true`, and `confirmationUrl` links to the form's **Webhooks** page on formbrew.com. Formbrew sends it nothing until an owner, admin, or editor confirms the URL there, and never sends it the submissions that arrived while it waited. An endpoint a person creates, or whose URL a person changes, is confirmed at once. Renaming, enabling, or disabling an endpoint doesn't change whether it waits.
+
+The confirm operation takes the `url` the person was shown and works only from the dashboard on formbrew.com. If the endpoint's URL is no longer that one, it returns `409` with `WEBHOOK_URL_CHANGED` and confirms nothing. Confirming an endpoint that isn't waiting changes nothing.
+
+Responses to management tokens mask each endpoint's `url`, because many webhook URLs work as credentials. A masked URL keeps the scheme, the host, and at most the path's last 4 characters, such as `https://hooks.example.com/…/a1b2`, and never the query string. Tokens never receive a signing secret, and only a person can rotate one. `secretHint` shows the secret's last 8 characters to everyone.
 
 Disabling, deleting, changing the URL of, or rotating the secret of an endpoint cancels its pending and failed deliveries. Other delivery records are unaffected.
+
+Retrying sends a `FAILED` or `ABANDONED` delivery's stored payload again at once, with the same delivery ID, to the URL it was meant for. It keeps the attempts the delivery has left, and a delivery that used all five gets exactly one more. Otherwise it returns `409` with `WEBHOOK_DELIVERY_NOT_RETRYABLE`, and `details.reason` is `status` for another delivery status, `payload_removed`, `webhook_deleted`, `webhook_url_changed`, `webhook_awaiting_confirmation`, or `webhook_disabled`.
 
 Delivery statuses are `PENDING`, `PROCESSING`, `FAILED`, `SUCCEEDED`, `ABANDONED`, `CANCELED`, and `SUPPRESSED`. The only event type is `submission.created`. See [Receive webhooks](/webhooks/overview).
 
@@ -192,7 +203,21 @@ Delivery statuses are `PENDING`, `PROCESSING`, `FAILED`, `SUCCEEDED`, `ABANDONED
 
 {/* docs-check: production-setting email.delivery */}
 
-Tokens can read a form's recipients but can't add, remove, or change them; only the dashboard can. See [Email notifications](/dashboard-guide/email-notifications).
+The settings include the form's owner notification recipients. These operations manage them:
+
+| Method | Path | Behavior |
+| --- | --- | --- |
+| `POST` | `/forms/{formId}/email-recipients` | Adds a recipient and emails it a confirmation link. |
+| `PUT` | `/forms/{formId}/email-recipients/primary` | Changes the primary recipient. Dashboard only. |
+| `DELETE` | `/forms/{formId}/email-recipients/{recipientId}` | Removes a recipient. Dashboard only. |
+| `POST` | `/forms/{formId}/email-recipients/{recipientId}/resend-verification` | Emails a new confirmation link. Dashboard only. |
+| `POST` | `/forms/{formId}/email-recipients/{recipientId}/approve` | Approves a recipient a management token added. Dashboard only. |
+
+Owners and admins manage recipients. A management token with `email:recipients` can only add them. A new address receives nothing until it confirms through its link. An address a token adds that isn't the verified account email of an active workspace member also waits for approval: its `status` is `pending_approval`, and `approvalUrl` links to the form's **Emails** page on formbrew.com, where an owner or admin approves it. The two can happen in either order.
+
+The approve operation takes the `address` the person was shown and works only from the dashboard on formbrew.com. If the recipient's address is no longer that one, it returns `409` with `RECIPIENT_ADDRESS_MISMATCH`. Approving a recipient that isn't waiting returns it unchanged. A recipient approved after it confirmed counts as confirmed at the time of approval, so it's the last in line when the plan allows fewer recipients than the form has.
+
+Adding an address the form already has returns `409` with `RECIPIENT_ALREADY_EXISTS`. Adding one beyond the plan's recipient limit, counting recipients that wait for confirmation or approval, returns `409` with `RECIPIENT_LIMIT_REACHED`. See [Email notifications](/dashboard-guide/email-notifications).
 
 ## Agent access and activity
 
@@ -203,7 +228,7 @@ Tokens can read a form's recipients but can't add, remove, or change them; only 
 | `PATCH` | `/workspace/management-tokens/{tokenId}` | Renames a token or replaces its access. |
 | `POST` | `/workspace/management-tokens/{tokenId}/revoke` | Revokes a token permanently. |
 | `GET` | `/management-tokens/current` | Describes the management token that makes the request. |
-| `GET` | `/workspace/activity` | Lists recent changes to forms, fields, form versions, email settings, public form tokens, management tokens, and submissions. |
+| `GET` | `/workspace/activity` | Lists recent changes to forms, fields, form versions, email settings and recipients, public form tokens, management tokens, submissions, and webhooks. |
 
 Only owners and administrators can manage tokens and read activity, and only from the dashboard. `GET /management-tokens/current` works only with a management token and doesn't use `X-Workspace-ID`. Filter activity to one token with `managementTokenId`. See [Agent access](/dashboard-guide/agent-access).
 

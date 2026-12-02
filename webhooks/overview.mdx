@@ -31,15 +31,17 @@ Follow [process a delivery](#process-a-delivery) for the receiver logic, and [ve
 
 The number of active endpoints per form depends on your workspace plan. The **Webhooks** page tells you when the form has reached its capacity.
 
+A coding agent with a [management token](/agents/managed-mode#webhooks) can create the endpoint for you. The endpoint then receives nothing until you confirm its URL on the form's **Webhooks** page, and the agent never receives its signing secret: rotate the secret there to get one. See [Confirm an endpoint an agent set up](/dashboard-guide/webhooks#confirm-an-endpoint-an-agent-set-up).
+
 ## Store the signing secret
 
-Formbrew displays the complete signing secret only once, when you create the endpoint or rotate its secret. Afterward the dashboard shows only its last eight characters.
+Formbrew displays the complete signing secret only once, when you create the endpoint in the dashboard or rotate its secret. Afterward the dashboard shows only its last eight characters.
 
 Store the complete `whsec_...` value in server-side secret storage, such as your hosting platform's secret manager, and give only the receiver access to it. Do not put it in client-side code, browser-exposed configuration, source control, URLs, analytics, or application logs.
 
 If you lose the secret or it may have been exposed, rotate it. See [secret rotation](/webhooks/verify-signatures#secret-rotation).
 
-Changing an endpoint URL, disabling or deleting an endpoint, or rotating its secret cancels deliveries that are queued or waiting to retry. Check delivery status before making these changes. New submissions received while an endpoint is disabled do not create deliveries for it.
+Changing an endpoint URL, disabling or deleting an endpoint, or rotating its secret cancels deliveries that are queued or waiting to retry. Check delivery status before making these changes. New submissions received while an endpoint is disabled, or waiting for you to confirm it, do not create deliveries for it.
 
 ## Request headers
 
@@ -109,7 +111,7 @@ Do not perform slow downstream work before responding. Store or enqueue the veri
 
 Delivery is **at least once**. The same delivery ID can arrive more than once if a connection fails or a worker stops after your endpoint succeeds but before Formbrew records the result. Expect duplicate requests, and make sure they do not repeat side effects.
 
-Formbrew attempts a delivery up to five times: immediately, then after approximately 1 minute, 5 minutes, 30 minutes, and 2 hours. Each retry delay varies randomly by up to 20 percent.
+Formbrew attempts a delivery up to five times on its own: immediately, then after approximately 1 minute, 5 minutes, 30 minutes, and 2 hours. Each retry delay varies randomly by up to 20 percent.
 
 | Your response | Formbrew behavior |
 | --- | --- |
@@ -125,7 +127,7 @@ If the endpoint hostname resolves to a non-public IP address at delivery time, t
 
 Return `401` for an invalid or stale signature. Return `400` for a signed request with an unsupported or malformed event. These permanent responses help surface configuration and contract errors instead of retrying requests that cannot succeed.
 
-Check **Recent deliveries** on the form's **Webhooks** page for each delivery's status, attempts, and response code.
+Check **Recent deliveries** on the form's **Webhooks** page for each delivery's status, attempts, and response code. After you fix a problem, you can [retry](/dashboard-guide/webhooks#retry-a-delivery) a delivery that shows **Retry scheduled** or **Abandoned**. A retry has the same delivery ID and body, so your receiver's deduplication treats it as the same event.
 
 ## Test your receiver
 

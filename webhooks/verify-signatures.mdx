@@ -204,7 +204,7 @@ For a planned rotation:
 4. Send a new test submission and confirm it validates with the new secret.
 5. Remove the previous secret after all requests that were already in progress have finished.
 
-This cutover is not atomic. A new delivery created after rotation but before every receiver has the new secret can receive a permanent `401`. Formbrew does not provide an overlapping-secret grace period, so do not rotate during active traffic if that loss is unacceptable. Retaining the previous secret only protects requests that were already in progress.
+This cutover is not atomic. A new delivery created after rotation but before every receiver has the new secret can receive a permanent `401`. Formbrew does not provide an overlapping-secret grace period, so do not rotate during active traffic if that loss is unacceptable. Retaining the previous secret only protects requests that were already in progress. Once every receiver has the new secret, you can [retry](/dashboard-guide/webhooks#retry-a-delivery) the deliveries that a `401` abandoned.
 
 Disabling the endpoint does not preserve queued deliveries. Disabling and rotation both cancel pending work, and submissions accepted while the endpoint is disabled do not create deliveries for it.
 
@@ -219,4 +219,4 @@ Never identify a secret by storing its full value in logs. The dashboard shows t
 | Timestamp is always stale | Server clock is incorrect, or too much processing happens before validation |
 | Valid events cause duplicate work | Your receiver does not store delivery IDs with a durable unique constraint |
 | Formbrew does not retry | Receiver returned a permanent `4xx` or `3xx` response |
-| Deliveries never arrive | The endpoint is disabled, the URL is not reachable over public HTTPS, or the form has more enabled endpoints than the plan allows |
+| Deliveries never arrive | The endpoint is disabled or waiting for confirmation, the URL is not reachable over public HTTPS, or the form has more enabled endpoints than the plan allows |

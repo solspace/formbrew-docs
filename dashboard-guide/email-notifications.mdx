@@ -9,7 +9,7 @@ Formbrew can email you every time a form receives a submission. Open a form and 
 
 ## Recipients
 
-Every form has a primary recipient. It starts as the workspace owner's account email and follows that email if it changes. Owners and admins can change or add recipients. Editors and viewers can see recipients but cannot change them.
+Every form has a primary recipient. It starts as the workspace owner's account email and follows that email if it changes. Owners and admins can change or add recipients. Editors and viewers can see recipients but cannot change them. Coding agents can add recipients with a [management token](/dashboard-guide/agent-access), which an owner or admin may need to [approve](#approve-a-recipient-an-agent-added).
 
 ### Change the primary recipient
 
@@ -37,6 +37,16 @@ If the link expires or the email doesn't arrive, select **Resend link**. Sending
 
 To stop sending notifications to a recipient, select **Remove**. Notifications that have not been sent yet are canceled.
 
+### Approve a recipient an agent added
+
+A submission can contain text written by an attacker, and an agent that reads it might follow its instructions, for example to add the attacker's address. The attacker could then confirm that address themselves. So when an agent adds an address that isn't the verified account email of a workspace member, the recipient shows **Awaiting approval**. It receives nothing until an owner or admin approves it.
+
+1. Open the approval link the agent gives you, or select **Approve** next to the recipient on the form's **Emails** page. Approval works only on `https://formbrew.com`, while you're signed in.
+2. Check the **Address**. If you don't know who it belongs to, or don't expect them to receive this form's submissions, select **Remove recipient** instead.
+3. Select **Approve recipient**.
+
+Approval applies only to the address the dialog showed you. Formbrew still emails the address a confirmation link, and the recipient receives notifications only after it has confirmed and you have approved it, in either order. If it confirms first, the confirmation page tells it that it's waiting for approval. Approvals appear in **Activity**.
+
 ### Confirmation email limits
 
 Each form can send 3 confirmation emails per hour and 10 per day. A workspace can send 20 per day across all of its forms, and 5 per day to the same address. Requests that fail, such as adding an address that is already a recipient, don't count.
@@ -46,6 +56,7 @@ Each form can send 3 confirmation emails per hour and 10 per day. A workspace ca
 | Status | Meaning |
 | --- | --- |
 | **Active** | Receives a notification for every new submission. |
+| **Awaiting approval** | An agent added the address, and an owner or admin hasn't approved it yet. It may also still need to confirm. |
 | **Awaiting confirmation** | Formbrew sent a confirmation link that has not been used yet. |
 | **Link expired** | The confirmation link expired. Resend it to continue. |
 | **Paused (plan limit)** | Confirmed, but over your plan's recipient limit. |
@@ -54,7 +65,7 @@ Each form can send 3 confirmation emails per hour and 10 per day. A workspace ca
 
 ### Recipient limits
 
-Your workspace plan sets how many recipients each form can have. The limit includes the primary recipient and recipients awaiting confirmation. A pending change of the primary recipient doesn't count.
+Your workspace plan sets how many recipients each form can have. The limit includes the primary recipient and recipients awaiting confirmation or approval. A pending change of the primary recipient doesn't count.
 
 | Plan | Recipients per form |
 | --- | --- |
@@ -63,7 +74,7 @@ Your workspace plan sets how many recipients each form can have. The limit inclu
 | Pro | 3 |
 | Scale | 10 |
 
-If your plan's limit drops below the number of confirmed recipients, the most recently confirmed recipients are paused. Paused recipients resume automatically after an upgrade. Notifications already queued before the change are still sent.
+If your plan's limit drops below the number of confirmed recipients, the most recently confirmed recipients are paused. A recipient you approve after it confirmed counts as confirmed when you approve it. Paused recipients resume automatically after an upgrade. Notifications already queued before the change are still sent.
 
 ## Delivery problems
 
@@ -86,8 +97,8 @@ If your workspace moves to the Free plan, saved values are kept but notification
 
 ## Management API
 
-`GET /forms/{formId}/email-settings` returns `recipients`, `recipientLimit`, and an `ownerNotification` object with `subject`, `fromName`, and `customizationAvailable`. Each recipient includes `primary`, `followsOwner`, `replacesPrimary`, and `status`.
+`GET /forms/{formId}/email-settings` returns `recipients`, `recipientLimit`, and an `ownerNotification` object with `subject`, `fromName`, and `customizationAvailable`. Each recipient includes `primary`, `followsOwner`, `replacesPrimary`, `status`, and `approvalUrl`.
 
 `PATCH /forms/{formId}/email-settings` accepts `ownerNotification: { subject, fromName }`. Send `null` to restore a default. Setting a value on a plan without customization returns `403` with `FEATURE_NOT_AVAILABLE`.
 
-Recipients can only be added, removed, changed, or sent a new link from the dashboard. Management tokens and agents can read recipients but cannot change them.
+A management token with the `email:recipients` permission can add a recipient with `POST /forms/{formId}/email-recipients`. When the address needs approval, the recipient's `status` is `pending_approval`, and `approvalUrl` links to the page where an owner or admin approves it. Recipients can only be removed, changed, approved, or sent a new link from the dashboard.
