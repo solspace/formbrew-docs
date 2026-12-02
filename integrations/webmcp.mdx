@@ -63,5 +63,6 @@ When the browser reports that an agent filled in the form, Formbrew marks the su
 
 - The dashboard shows **Filled in by: An AI agent, as reported by the browser**.
 - The Management API returns `agentInvoked: true`, and the submission's metadata holds `webmcp_agent_invoked: true`.
+- [Submission search and counts](/api-reference/management-resources#search-and-count-submissions) can filter on it with `agentInvoked=true`.
 
 Formbrew can't check this report: a page's own scripts can make it too. Use it to understand your submissions, never to trust or reject one.

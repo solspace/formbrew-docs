@@ -1,6 +1,6 @@
 ---
 title: "Manage forms"
-description: "Create, configure, deactivate, archive, and restore forms in the Formbrew dashboard."
+description: "Create, configure, deactivate, archive, and restore forms, and undo changes from their history, in the Formbrew dashboard."
 ---
 
 The **Forms** page lists every active and deactivated form in the current workspace, newest first. Each row shows the form name, an **Active** or **Deactivated** status, the field count, and when the form was last updated.
@@ -49,6 +49,32 @@ The honeypot name must start with `_` and contain 4 to 80 letters, numbers, unde
 
 When the workspace has the [AI spam check](/dashboard-guide/ai-spam-check) on, every form is checked unless it opts out. To opt a form out, clear **Check this form's submissions** under **AI spam check** in its settings.
 
+## Form history
+
+Every saved change to a form's fields, settings, or allowed origins creates a numbered version. Open a form and select **History** to see its versions, newest first, with who saved each one and when. Changes made by an agent show the token's name and the person who created it. Select **Show changes** to see what changed from the version before.
+
+A version records:
+
+- Each field's key, label, type, required setting, placeholder, help text, position, settings, and validation.
+- The form's name, slug, submit button, success message, success redirect URL, and honeypot input name.
+- The form's allowed origins.
+
+Versions don't record the form's status, email settings, AI spam check setting, public form tokens, or webhooks. A save that changes nothing a version records creates no version.
+
+Formbrew keeps every version from the last 30 days, and always at least the latest 50. A form created before Formbrew kept versions starts its history at its next change, with a **Version history started** entry that shows the form as it was before.
+
+### Restore a version
+
+1. Open the form and select **History**.
+2. Select **Restore** next to the version you want back.
+3. Confirm with **Restore**.
+
+Restoring saves the version's fields, settings, and allowed origins as a new version, so you can undo a restore too. It doesn't change the form's status, and it never changes submissions. Fields you removed come back with their original keys. Submissions store answers by field key, so earlier answers match the restored fields again.
+
+Restoring checks the version the same way as any save: your plan's features and limits apply, and a success redirect URL must be on one of the restored allowed origins. If someone changed the form after you opened **History**, reload the page and try again. Restoring a version that matches the form creates no version.
+
+Owners, admins, and editors can restore versions. Viewers can see the history but can't restore it.
+
 ## Form statuses
 
 Every form has one of three statuses. The form header shows whether the form is **Active** or **Deactivated**.
@@ -95,5 +121,5 @@ The form returns to **Forms** with the status **Deactivated**, so it doesn't go 
 Owners, admins, and editors can restore forms. Viewers can see archived forms but can't restore them.
 
 <Note>
-  You can restore archived forms only in the dashboard. Management tokens and agents can archive forms but can't list or restore them.
+  An agent can also list and restore archived forms through the Management API when its token has **Restore archived forms**. See [Agent access](/dashboard-guide/agent-access#choose-permissions).
 </Note>

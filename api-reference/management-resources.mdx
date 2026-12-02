@@ -6,7 +6,7 @@ description: "Catalog of Management API resources and their behavior."
 This page summarizes the Management API resources. For complete request and response schemas, see the endpoint pages in this section or the [Management API OpenAPI document](https://api.formbrew.com/management/v1/openapi.json).
 
 <Note>
-  The dashboard can call every operation here, subject to your role. [Management tokens](/agents/managed-mode) can call the form, field, allowed origin, form status, public form token, email settings, and submission operations, except viewing spam, viewing and restoring trash, and exporting, within their permissions. See [Management API overview](/api-reference/management-overview#authentication).
+  The dashboard can call every operation here, subject to your role. [Management tokens](/agents/managed-mode) can call the form, form version, field, allowed origin, form status, public form token, email settings, and submission operations, and read usage and the plan, within their permissions. They can't view spam or trash, restore what someone else moved to trash, or export. See [Management API overview](/api-reference/management-overview#authentication).
 </Note>
 
 Paths are relative to `https://api.formbrew.com/management/v1`. Unless noted, operations require the `X-Workspace-ID` header.
@@ -35,6 +35,8 @@ Paths are relative to `https://api.formbrew.com/management/v1`. Unless noted, op
 | `PUT` | `/forms/{formId}/definition` | Replaces the form settings and complete field list in one request. |
 | `PUT` | `/forms/{formId}/origins` | Replaces the complete allowed-origin list. |
 | `DELETE` | `/forms/{formId}` | Archives a form. |
+| `GET` | `/forms/archived` | Lists archived forms, most recently archived first. |
+| `POST` | `/forms/{formId}/restore` | Restores an archived form as `DEACTIVATED`. |
 
 Creating a form requires `name`; slug, submit-button label, and success message are optional. Formbrew normalizes slugs and makes them unique within the workspace.
 
@@ -46,7 +48,9 @@ The definition operation requires `expectedSchemaVersion` and `expectedStatus`. 
 
 An existing field keeps its key when you leave `key` out. A new field without a `key` gets one from its label. An empty `key` creates one from the label for any field, so it can rename an existing field. When another field already uses a key, Formbrew adds a suffix such as `_1` to the new or changed key. Changing a key changes what submissions and webhooks use, so see [Field keys](/dashboard-guide/form-builder#field-keys) first.
 
-Archiving, with `DELETE` or by setting `status` to `ARCHIVED`, removes a form from list and retrieval operations. Every operation on an archived form returns `404`, including its submission operations. Formbrew keeps the submissions. People can [restore an archived form](/dashboard-guide/forms#restore-an-archived-form) in the dashboard, and it returns as `DEACTIVATED`.
+Archiving, with `DELETE` or by setting `status` to `ARCHIVED`, removes a form from list and retrieval operations. Every other operation on an archived form returns `404`, including its submission operations, except reading its [versions](#form-versions). Formbrew keeps the submissions. Restoring an archived form returns it as `DEACTIVATED`, so it doesn't go live by accident. See [Restore an archived form](/dashboard-guide/forms#restore-an-archived-form).
+
+A management token needs `forms:restore` on a form to restore it, and the archived list shows a token only the forms it holds `forms:restore` on. Specific forms can be added to a token only while they aren't archived, so that action comes from all forms, or from a grant made before the form was archived.
 
 ## Form fields
 
@@ -60,6 +64,22 @@ Archiving, with `DELETE` or by setting `status` to `ARCHIVED`, removes a form fr
 Each successful field operation increments the form's `schemaVersion` once. Create and update bodies use field-type-specific `configJson` and `validationJson`. The layout body lists unique field IDs and can include a subset of the form's fields.
 
 See [Fields](/dashboard-guide/fields) for type behavior and validation limits, and the [field reference](/integrations/field-reference) for each type's JSON settings.
+
+## Form versions
+
+| Method | Path | Behavior |
+| --- | --- | --- |
+| `GET` | `/forms/{formId}/versions` | Lists the form's versions, newest first. Accepts `limit` and `before` for paging. |
+| `GET` | `/forms/{formId}/versions/{number}` | Gets one version, with the fields, settings, and allowed origins it saved. |
+| `POST` | `/forms/{formId}/versions/{number}/restore` | Saves the version again as the form's newest version. |
+
+Every change to a form's fields, settings, or allowed origins saves a numbered version in the same transaction, from the dashboard or a management token. A version holds each field's key, label, type, required setting, placeholder, help text, position, `configJson`, and `validationJson`; the form's name, slug, submit-button label, success message, success redirect URL, and honeypot field name; and its allowed origins. Status, email settings, the AI spam check setting, public form tokens, and webhooks aren't versioned. A change that leaves all of these as they were saves no version.
+
+Each version has a `number` and a `reason`: `created` for a new form's first version, `changed`, `restored` (with `restoredFrom`, the version it brought back), or `baseline`. A form created before versions existed gets a `baseline` version, which shows how the form was, the first time it changes. `actor` is the person who saved the version, or the management token and the person who issued it; a `baseline` has a `system` actor. `changes` lists the fields added, changed, and removed, the settings with their values before and after, and the allowed origins added and removed since the version before; it's `null` when there's no earlier version to compare with. Formbrew keeps every version from the last 30 days, and always at least the latest 50.
+
+Restoring requires `expectedSchemaVersion`, the form's `schemaVersion` as you read it, and returns `409` with `SCHEMA_VERSION_CONFLICT` if the form changed since. It saves the version the same way as the definition operation, with the same validation, plan checks, and `warnings`, and also replaces the allowed origins. Fields that still exist keep their IDs. Removed fields come back with new IDs and their original keys, so submissions' stored answers match them again. Submissions never change, and neither does the form's status. The response holds the `form` and the new `version` number, which is `null` when the form already matched the version. A version that holds settings Formbrew no longer accepts returns `400` with `FORM_VERSION_NOT_RESTORABLE`.
+
+Any member can read versions, including an archived form's. Restoring requires the owner, admin, or editor role, and the form can't be archived. Management tokens need `forms:read` to read versions. To restore, they need `forms:edit`, plus `forms:origins` when the version's allowed origins differ from the current ones, and `security:edit` when its honeypot field name differs.
 
 ## Public form tokens
 
@@ -82,11 +102,13 @@ Token responses include the complete publishable `tokenValue`, status, expiratio
 | `POST` | `/forms/{formId}/submissions/trash` | Moves the listed submissions (1 to 100) to trash, or none of them if any ID is unknown. |
 | `GET` | `/forms/{formId}/submissions/spam` | Lists up to 500 submissions marked as spam that aren't in trash, most recently marked first, with who marked them and when they move to trash. |
 | `GET` | `/forms/{formId}/submissions/trash` | Lists trashed submissions with who deleted them and when they will be permanently deleted. |
-| `POST` | `/forms/{formId}/submissions/restore` | Restores the listed trashed submissions with their status and notes. |
+| `POST` | `/forms/{formId}/submissions/restore` | Restores the listed trashed submissions (1 to 100) with their status and notes, or none of them if any ID isn't in trash. |
 
 You can't change submitted values, metadata, request origin, user agent, or form schema version. Status accepts `NEW`, `REVIEWED`, `SPAM`, or `ARCHIVED`. Archiving hides a submission from the list and export but doesn't prevent direct retrieval.
 
-Trashed submissions are excluded from every list, read, and export, and are permanently deleted 30 days after they were trashed unless restored. See [Submissions](/dashboard-guide/submissions#delete-submissions).
+Trashed submissions are excluded from every list, read, and export, and from [search](#search-and-count-submissions) unless you ask for them. They're permanently deleted 30 days after they were trashed unless restored. See [Submissions](/dashboard-guide/submissions#delete-submissions).
+
+A management token with `submissions:restore` can restore only the submissions it moved to trash itself. If the list includes any other submission, such as one a person or another token deleted, or spam that Formbrew moved to trash, the request returns `404` with `NOT_FOUND`, `details.submissionIds` lists those IDs, and nothing is restored. Tokens can't list the trash or spam views; only the dashboard can.
 
 Submissions with the `SPAM` status have a `spamMarkedAt` time. Formbrew moves them to trash 30 days after that, and the trash entry's `deletedBy.system` is `spam_retention`. Restoring spam returns it with `SPAM` status and a new `spamMarkedAt`. See [Spam](/dashboard-guide/submissions#spam).
 
@@ -95,6 +117,28 @@ Exporting requires the owner, admin, or editor role, or the export capability on
 {/* docs-check: production-setting ai-spam-check */}
 
 While the [AI spam check](/dashboard-guide/ai-spam-check) runs, a submission's `processingState` is `pending`. Lists and exports leave it out unless you pass `includePending=true`, and changing its status, notes, or trash state returns `409` with `SUBMISSION_PENDING_CHECKS`. Every submission includes `aiSpamCheck`, which is `null` when it wasn't checked.
+
+## Search and count submissions
+
+| Method | Path | Behavior |
+| --- | --- | --- |
+| `GET` | `/submissions/search` | Searches submissions across the workspace's forms, newest first. Accepts `limit` and `cursor` for paging. |
+| `GET` | `/submissions/count` | Counts submissions with the same filters, in total or per form, day, or status. |
+
+Both cover the workspace's non-archived forms on which you can read submissions, and skip the others. A management token needs `forms:read` and `submissions:read` on a form. Both accept these filters:
+
+| Parameter | Filter |
+| --- | --- |
+| `formId` | Only this form's submissions. A form the token can't read submissions on returns `403` with `MANAGEMENT_TOKEN_PERMISSION_DENIED` and `details.missingActions`. A form that doesn't exist, is archived, or that the token can't read returns `404`. |
+| `q` | Submitted values that contain this text, ignoring case. 1 to 200 characters. |
+| `status` | Only `NEW`, `REVIEWED`, `SPAM`, or `ARCHIVED` submissions. `SPAM` includes spam without `includeSpam`. |
+| `from`, `to` | Submissions received at or after `from`, and before `to`. |
+| `agentInvoked` | `true` for submissions the visitor's browser reported an AI agent filled in through [WebMCP](/integrations/webmcp), `false` for the others. Browsers and page scripts can make this claim. |
+| `includeSpam`, `includePending`, `includeTrash` | `true` to include spam, submissions whose checks are still running, or trashed submissions. Each is left out by default. With `includeTrash`, a management token finds only the submissions it moved to trash itself. |
+
+Search returns `submissions` and a `nextCursor` to pass as `cursor`, which is `null` on the last page. Each submission has the same fields as in the submission list, plus `deletedAt`, the time it was moved to trash or `null`. `limit` is 1 to 100, default 25.
+
+Count returns `total`. With `groupBy` set to `form`, `day`, or `status`, `groups` lists each form ID, day (`YYYY-MM-DD`, in UTC), or status with its count, and leaves out groups with no submissions. Days cover the latest 366 that have submissions, while `total` still counts every match. Without `groupBy`, `groups` is `null`.
 
 ## AI spam check
 
@@ -115,6 +159,8 @@ While the [AI spam check](/dashboard-guide/ai-spam-check) runs, a submission's `
 | `GET` | `/entitlements` | Returns the workspace plan and limits, without financial details. |
 
 The usage response includes the period start (inclusive) and end (exclusive), the accepted submission count, the included and grace allowances, the hard limit, and a usage state. See [Usage](/dashboard-guide/usage).
+
+Every member and every management token can read both. Tokens need no action for them.
 
 ## Webhooks
 
@@ -157,7 +203,7 @@ Tokens can read a form's recipients but can't add, remove, or change them; only 
 | `PATCH` | `/workspace/management-tokens/{tokenId}` | Renames a token or replaces its access. |
 | `POST` | `/workspace/management-tokens/{tokenId}/revoke` | Revokes a token permanently. |
 | `GET` | `/management-tokens/current` | Describes the management token that makes the request. |
-| `GET` | `/workspace/activity` | Lists recent changes to forms, fields, email settings, public form tokens, management tokens, and submissions. |
+| `GET` | `/workspace/activity` | Lists recent changes to forms, fields, form versions, email settings, public form tokens, management tokens, and submissions. |
 
 Only owners and administrators can manage tokens and read activity, and only from the dashboard. `GET /management-tokens/current` works only with a management token and doesn't use `X-Workspace-ID`. Filter activity to one token with `managementTokenId`. See [Agent access](/dashboard-guide/agent-access).
 
