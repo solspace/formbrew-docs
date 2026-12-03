@@ -3,7 +3,7 @@ title: "Create and edit forms over HTTP"
 description: "Request-by-request recipes for agents that manage Formbrew forms with a management token."
 ---
 
-These recipes use raw HTTP with a [management token](/agents/managed-mode). They assume the user has approved the plan: the fields, the allowed origins, any status change, and any webhook or recipient.
+These recipes use raw HTTP with a [management token](/agents/managed-mode). They assume the user asked for the change, and agreed to any part that [needs asking first](/agents/managed-mode#how-agents-must-work), such as removing fields, deactivating a form, or adding a webhook or recipient.
 
 Set the credentials as environment variables in the agent's secure configuration, not in the conversation:
 
@@ -41,7 +41,7 @@ Record `data.id`, `data.schemaVersion`, and `data.status` from the `201` respons
 
 ### 2. Add the fields
 
-Replace the definition with the approved fields. New fields use `"fieldId": null` and a `clientId` you choose; the response maps each `clientId` to its new field ID. The [field reference](/integrations/field-reference) lists every type's `configJson` and `validationJson`.
+Replace the definition with the fields the user asked for. New fields use `"fieldId": null` and a `clientId` you choose; the response maps each `clientId` to its new field ID. The [field reference](/integrations/field-reference) lists every type's `configJson` and `validationJson`.
 
 ```bash
 curl "$FORMBREW_API/forms/FORM_ID/definition" \
@@ -107,7 +107,7 @@ Don't submit test data. Report which checks you ran and which you didn't: curl p
 
 1. Find the form with `GET /forms`, or read it with `GET /forms/FORM_ID`. Record `schemaVersion`, `status`, and the `fields` array.
 2. Build the complete desired field list. Keep each existing field's `id` as its `fieldId`, use `"fieldId": null` for new fields, and leave out fields you remove.
-3. Describe the change to the user, including removed fields, and get approval.
+3. If the change removes or retypes fields, tell the user which, and wait for their answer.
 4. Save it with `PUT /forms/FORM_ID/definition`, sending the recorded `schemaVersion` as `expectedSchemaVersion` and `status` as `expectedStatus`.
 
 ```bash
@@ -176,7 +176,7 @@ Every change to a form's fields, settings, or allowed origins saves a numbered v
      --header "X-Workspace-ID: $FORMBREW_WORKSPACE_ID"
    ```
 
-3. Read the form with `GET /forms/FORM_ID` and record its `schemaVersion`, a counter separate from version numbers. Describe to the user what the restore changes, including fields it removes and allowed origins it changes, and get approval.
+3. Read the form with `GET /forms/FORM_ID` and record its `schemaVersion`, a counter separate from version numbers. If the restore removes or retypes fields or drops allowed origins, tell the user what it changes, and wait for their answer.
 4. Restore the version:
 
    ```bash

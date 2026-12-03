@@ -3,7 +3,7 @@ title: "Field reference"
 description: "Every field type and its JSON settings, for the Management API, the MCP server, and custom rendering."
 ---
 
-A field's JSON has the same shape in the [Management API](/api-reference/management-resources#form-fields), the [MCP server](/agents/mcp), and public form definitions. Its `type` decides which `configJson` and `validationJson` it takes. [Fields](/dashboard-guide/fields) describes the same settings as the dashboard shows them.
+A field's JSON has the same shape in the [Management API](/api-reference/management-resources#form-fields) and public form definitions. Its `type` decides which `configJson` and `validationJson` it takes. The [MCP server's field tools](/agents/mcp#fields) take the same types and settings, with the settings on the field itself. [Fields](/dashboard-guide/fields) describes the same settings as the dashboard shows them.
 
 ## Common properties
 
@@ -12,13 +12,13 @@ A field's JSON has the same shape in the [Management API](/api-reference/managem
 | `type` | string | One of the types below, in uppercase. |
 | `label` | string | Required. The question or name people see. Formbrew trims it. |
 | `key` | string | The answer's name in submissions and webhooks. Made from the label when you leave it out. Changing it renames the answer in new submissions. |
-| `required` | boolean | Whether an answer is required. Hidden, Confirm, and Content fields are never required. |
+| `required` | boolean | Whether an answer is required. Hidden, Confirm, and Content fields are never required, and `true` is refused for them. |
 | `placeholder` | string | Example text in an empty input. |
 | `helpText` | string | A hint shown with the field. |
 | `configJson` | object or `null` | The type's settings, or `null` for a type without any. You can leave it out on create unless the type needs it. |
 | `validationJson` | object or `null` | The type's rules, or `null` for none. |
 
-In a full definition save (`PUT /forms/{formId}/definition`, or the MCP tool `save_form_definition`), each entry wraps one field and places it: `rowIndex` and `columnIndex` on the entry, up to 5 fields in a row, and a row of its own for each Hidden field. Existing fields keep their `fieldId`; new ones send `null`.
+In a full definition save (`PUT /forms/{formId}/definition`), each entry wraps one field and places it: `rowIndex` and `columnIndex` on the entry, up to 5 fields in a row, and a row of its own for each Hidden field. Existing fields keep their `fieldId`; new ones send `null`.
 
 ## Text
 
@@ -261,4 +261,4 @@ A field that doesn't fit its type fails the whole request with `400 VALIDATION_E
 }
 ```
 
-A `type` that isn't one of the types above names the one to use: `TEXTAREA` gets `TEXT` with `{"multiline": true}`, and `DROPDOWN` gets `SELECT`. The MCP server reports the same problems, each starting with the field's position, label, and type, such as `Field 2 "Size" (SELECT)`.
+A `type` that isn't one of the types above names the one to use: `TEXTAREA` gets `TEXT` with `{"multiline": true}`, and `DROPDOWN` gets `SELECT`. The MCP server's field tools accept these names and others, such as `DATE` and `CHECKBOXES`, and start each problem with the field's place in the request, its label, and its type, such as `Row 1, field 2 "Size" (SELECT)`.
