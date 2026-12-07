@@ -123,7 +123,7 @@ Errors use the [standard envelope](/api-reference/management-overview#errors). `
 
 A request that requires several actions, such as renaming and deactivating in one `PATCH`, fails as a whole when any action is missing. Nothing changes. Changing `honeypotFieldName` requires `security:edit`; sending its current value unchanged is allowed.
 
-Report permission errors to the user with the missing actions. Never try another route to make the same change.
+Report permission errors to the user with the missing actions, and tell them where to change your access: an owner or administrator edits the token under **Agent access** in the workspace's settings. Over MCP, `whoami` returns that link as `connection.manageUrl`. Never try another route to make the same change, and never ask the user to paste a token into the conversation.
 
 ## Review activity
 

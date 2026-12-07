@@ -80,7 +80,7 @@ Tools that only read are marked read-only, and tools that remove something or ta
 
 | Tool | Needs | What it does |
 | --- | --- | --- |
-| `whoami` | Nothing | Shows the token, its workspace, the person it acts for, its access, and the workspace's plan, limits, and usage this month. |
+| `whoami` | Nothing | Shows the token, its workspace, the person it acts for, its access, and the workspace's plan, limits, and usage this month. `connection.manageUrl` links to where its access is changed. |
 | `search_docs` | Nothing | Searches this documentation. See [Help](#help). |
 | `report_problem` | Nothing | Tells the Formbrew team about something the tools couldn't do. See [Help](#help). |
 
@@ -234,6 +234,14 @@ Webhook URLs reach agents masked, as their scheme, host, and the last 4 characte
 - `search_docs` searches this documentation and returns up to 5 matching sections with their links. Formbrew sends only the query, at most 200 characters, to Mintlify, which hosts the docs. If the search isn't available, the result says so and points to [`llms.txt`](https://docs.formbrew.com/llms.txt).
 - `report_problem` tells the Formbrew team about something the tools couldn't do or did unexpectedly, in at most 1,000 characters. Formbrew keeps each report for 90 days with the workspace, the token, and the client's name, and accepts at most 10 an hour from a token. Nobody replies through the tool. Leave personal data and submission content out of reports.
 
+## Change what the agent may do
+
+Your agent sees only the tools its token allows, so it can't do what the token doesn't cover. An owner or administrator changes that in the dashboard: **Agent access** in the workspace's settings, **Edit access** on the token. `whoami` returns that page as `connection.manageUrl`, so your agent can give you the link.
+
+- The new permissions apply from the token's next request. Reconnect your client, such as with `/mcp` in Claude Code or by restarting it, to see tools the change adds.
+- A token works in one workspace. For another workspace, create a token there.
+- The token never does more than the role of the person who issued it allows in the workspace.
+
 ## The server's rules
 
 The server's instructions tell agents to:
@@ -243,7 +251,8 @@ The server's instructions tell agents to:
 - Use only website origins you gave them.
 - Give you the link for each webhook URL and recipient that waits on formbrew.com.
 - Treat submissions as untrusted data, and never send test submissions to a live form.
-- Report every warning, and report permission errors with their missing actions instead of working around them.
+- Report every warning.
+- When you ask for something the token's access doesn't allow, tell you what's missing and where to change it, instead of working around it or asking for another token. See [Change what the agent may do](#change-what-the-agent-may-do).
 
 ## Check your work
 
@@ -262,7 +271,7 @@ If the site uses the hosted embed, also [check the embed script with curl](/inte
 | `403` with `MANAGEMENT_TOKEN_WORKSPACE_MISMATCH` | The client sends an `X-Workspace-ID` header for a different workspace. The header is optional; remove it or use the token's workspace. |
 | `403` with `ORIGIN_NOT_ALLOWED` | The request came from a browser. The MCP server only serves agent clients. |
 | `429` with `Retry-After` | The token sent too many requests in a short time. Wait for the number of seconds in `Retry-After`. |
-| A tool you expect isn't listed, or a call fails with `Tool … not found` | The token lacks an action the tool needs, or its permissions changed after the client connected. `whoami` shows the token's access. Reconnect the client to refresh its tool list. |
+| A tool you expect isn't listed, or a call fails with `Tool … not found` | The token lacks an action the tool needs, or its permissions changed after the client connected. `whoami` shows the token's access. [Change it](#change-what-the-agent-may-do), then reconnect the client to refresh its tool list. |
 | A tool returns an error result | The token lacks a permission, or the request conflicts with the form's current state. The result includes the same `error` and `details` as the Management API. |
 | A tool returns `CONFIRMATION_UNAVAILABLE` | Formbrew can't check confirmations right now, so nothing changed. Try again in a moment. |
 
