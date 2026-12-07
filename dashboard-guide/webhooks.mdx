@@ -5,7 +5,7 @@ description: "Create webhook destinations, confirm the ones agents set up, and m
 
 Webhooks send a signed `submission.created` event to your server after Formbrew accepts a submission. Open a form and select **Webhooks** to manage destinations and inspect recent deliveries.
 
-Owners, admins, and editors can manage webhook endpoints. Viewers can see endpoints and deliveries. Coding agents can manage endpoints with a [management token](/dashboard-guide/agent-access), but an endpoint an agent sets up waits for you to [confirm it](#confirm-an-endpoint-an-agent-set-up).
+Owners, admins, and editors can manage webhook endpoints. Viewers can see endpoints and deliveries. Coding agents you [connected](/agents/mcp), or with a [management token](/dashboard-guide/agent-access), can manage endpoints, but an endpoint an agent sets up waits for you to [confirm it](#confirm-an-endpoint-an-agent-set-up).
 
 ## Create an endpoint
 
@@ -89,7 +89,7 @@ To send a delivery that shows **Retry scheduled** or **Abandoned** again now, fo
 - It sends the original payload, with the same delivery ID, to the URL the delivery was meant for.
 - It works only while the endpoint is switched on, confirmed, and still has that URL. Changing an endpoint's URL never sends older deliveries to the new one.
 
-Agents with a management token can retry deliveries too.
+Agents can retry deliveries too.
 
 ## Review changes
 

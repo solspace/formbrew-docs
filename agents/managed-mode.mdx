@@ -3,9 +3,11 @@ title: "Managed mode for coding agents"
 description: "Let an authorized agent create and configure Formbrew forms for you."
 ---
 
-In managed mode, an agent uses a management token to create or update forms in one workspace and then integrates them into the website. Without a management token, agents use [integration-only mode](/agents) and the user makes changes in the dashboard.
+In managed mode, an agent creates or updates forms and then integrates them into the website. It works through an MCP connection the user approved, or with a management token for one workspace. Without either, agents use [integration-only mode](/agents) and the user makes changes in the dashboard.
 
 ## Get a management token
+
+If your client supports remote MCP servers, the user can [connect you](/agents/mcp#connect-your-agent) instead: they sign in, choose the workspaces you may work in and what you may do there, and approve, so there's no token to handle. The Management API's HTTP endpoints on this page always need a management token.
 
 A workspace owner or administrator creates the token in the dashboard by following [Agent access](/dashboard-guide/agent-access). The token is shown only once, together with the workspace ID that requests need. Formbrew stores only a hash of the token.
 
@@ -199,4 +201,4 @@ Get the user's approval before you create, re-point, or delete a webhook. See [S
 
 ## Connect through MCP
 
-Agents that support remote MCP servers can use the same token through Formbrew's hosted MCP server instead of raw HTTP. Its tools apply the same permissions and checks. Over MCP, revoking a public form token, deleting a webhook, and trashing submissions also need a confirmation on each call. See [Connect agents through MCP](/agents/mcp).
+Agents that support remote MCP servers can work through Formbrew's hosted MCP server instead of raw HTTP. The user connects the agent by signing in and approving it, or gives it a management token. The tools apply the same permissions and checks, and a connection never does more than the user's role allows in each workspace. Over MCP, revoking a public form token, deleting a webhook, and trashing submissions also need a confirmation on each call. See [Connect agents through MCP](/agents/mcp).

@@ -14,11 +14,11 @@ This page is the entry point for AI coding agents working in a website repositor
 Agents work in one of two modes:
 
 - **Integration-only mode** is the default. You integrate an existing Formbrew form into the user's website by using its public form token. The user creates and changes forms, allowed origins, and public form tokens in the [Formbrew dashboard](https://formbrew.com).
-- **Managed mode** applies when the user gives you a management token. You can also create, edit, activate, and deactivate forms, set allowed origins, create public form tokens, undo a form change by restoring an earlier version, read or search submissions, set up webhooks, add notification recipients, and get export links, within the permissions the token grants. The user's request is your approval: ask again only before a change that [loses something or reaches outside Formbrew](/agents/managed-mode#how-agents-must-work). Follow [Managed mode](/agents/managed-mode), and [connect through MCP](/agents/mcp) if your client supports remote MCP servers.
+- **Managed mode** applies when the user connects you to Formbrew through MCP or gives you a management token. You can also create, edit, activate, and deactivate forms, set allowed origins, create public form tokens, undo a form change by restoring an earlier version, read or search submissions, set up webhooks, add notification recipients, and get export links, within the access the user gave you. The user's request is your approval: ask again only before a change that [loses something or reaches outside Formbrew](/agents/managed-mode#how-agents-must-work). Follow [Managed mode](/agents/managed-mode). If your client supports remote MCP servers, ask the user to [connect you](/agents/mcp#connect-your-agent): they sign in and approve in their browser, and nobody copies a token.
 
 ## Without an account
 
-Formbrew is invite-only for now: there's no public sign-up. If the user has no Formbrew account, send them to [Request an invitation](https://formbrew.com/request-invitation). Until they have one, there's no form to integrate and no token to connect with.
+Formbrew is invite-only for now: there's no public sign-up. If the user has no Formbrew account, send them to [Request an invitation](https://formbrew.com/request-invitation). Until they have one, there's no form to integrate and nothing to connect you to.
 
 ## Before you edit code
 

@@ -1,9 +1,34 @@
 ---
 title: "Agent access"
-description: "Give a coding agent scoped access to your forms with a management token, and review what it changed."
+description: "See and control the agents you connected, choose who can connect them, give an agent scoped access with a management token, and review what it changed."
 ---
 
+Most agents connect by signing in to Formbrew: you approve each one in your browser and choose the workspaces and access it gets. See [Connect agents through MCP](/agents/mcp). This page covers the agents you connected, who can connect them, and management tokens, which stay for CI and for clients that can't sign in.
+
 A management token lets a coding agent create and edit forms in one workspace without your dashboard sign-in. You decide exactly what each token can do, and you can revoke it at any time. Only workspace owners and administrators manage tokens.
+
+## Agent connections
+
+{/* docs-check: production-setting dashboard.agent-connections */}
+
+**Agent connections**, in the menu with your name, lists the agents you connected. For each, it shows when you connected it, when it was last used, when it expires, and its access in each workspace.
+
+- **Change access** replaces what the agent may do in one workspace, from its next request. It asks you to [confirm it's you](/dashboard-guide/account#confirm-its-you) and emails you, like approving.
+- **Revoke** ends its access to one workspace. Its other workspaces keep working. A revoked workspace doesn't come back, even with **All workspaces**: connect the app again to choose it.
+- **Rename** gives the connection your own name, such as the computer the app runs on.
+- **Disconnect** signs the app out everywhere and ends its access to every workspace.
+
+Expired and disconnected connections are hidden; **Show expired and disconnected** lists them.
+
+{/* docs-check: production-setting dashboard.agent-connections */}
+
+Workspace owners and administrators also see every connection to their workspace under **Agent connections** in its settings, with the person each one acts for, and can revoke any of them there. Removing a member revokes their connections' access to the workspace.
+
+## Who can connect
+
+{/* docs-check: production-setting dashboard.agent-connections */}
+
+Owners and administrators can always connect agents to their workspace. Editors and viewers can while **Members can connect AI agents** is on, which it is by default. Turn it off under **Agent connections** in the workspace's settings. The agents that editors and viewers connected lose access to the workspace at their next request. Turning it on again doesn't bring them back: they connect again.
 
 ## Create a token
 
