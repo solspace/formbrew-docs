@@ -93,7 +93,7 @@ An accepted request returns `201`. The `message` value is the form's success mes
 
 Formbrew stores an accepted submission, counts it toward your workspace's monthly usage, and queues the form's [email notifications](/dashboard-guide/email-notifications) and a delivery for each active [webhook](/webhooks/overview) endpoint. Delivery happens after the response, so a delivery failure never changes an accepted submission.
 
-A test submission is stored too, but it isn't counted, and Formbrew sends no emails or webhooks for it.
+A test submission is stored too, but it isn't counted, and Formbrew sends no emails or webhooks for it unless the form's [test deliveries](/integrations/public-access#test-deliveries) are on. Autoresponders never answer one.
 
 {/* docs-check: production-setting ai-spam-check */}
 

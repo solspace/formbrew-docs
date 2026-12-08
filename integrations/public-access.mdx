@@ -63,7 +63,7 @@ You don't need to list your development server. An active form loads and takes s
 Submissions from an unlisted local origin are **test submissions**:
 
 - They don't count toward your plan's submissions.
-- They send no notification or autoresponder emails, and no webhooks.
+- They go to the form's webhooks and owner notifications only while [test deliveries](#test-deliveries) are on. Autoresponders never answer them.
 - The AI spam check doesn't run on them.
 - They stay out of the inbox, search, counts, and exports. The form's **Submissions** tab shows them under **Test**, with the origin each came from.
 - You can't change their status, add notes, or move them to trash.
@@ -78,6 +78,65 @@ A workspace that has used up its plan's submissions refuses test submissions as 
 Add a local origin to the allowed origins only when your site runs there in production, for example in a desktop app. Submissions from a listed origin are always real.
 
 Other local addresses, such as `192.168.1.10` or a hostname ending in `.local`, aren't treated as local development. Add them as allowed origins, and their submissions are real.
+
+Agents connected through MCP can send a test submission without a browser or a local origin. See [`send_test_submission`](/agents/mcp#test-a-form).
+
+### Test deliveries
+
+To check a form's webhooks and email notifications from local development, turn on **Send test submissions to webhooks and owner notifications** under **Test** in the form's **Submissions** tab. While it's on, the form's test submissions go to its switched-on webhooks and its owner notification recipients:
+
+- It turns itself off after 24 hours. Turn it off sooner when you're done.
+- An owner notification for a test submission has a subject that starts with `[Test]` and says which origin sent it.
+- A webhook payload has `data.submission.test` set to `true`. See the [event payload](/webhooks/overview#event-payload).
+- Autoresponders never answer a test submission, so an address typed into a test never receives email.
+- Each form delivers at most 50 test submissions in 24 hours, counted from the first one it delivered. Past that, test submissions are still kept but send nothing until the 24 hours end.
+
+Turning test deliveries on or off takes edit access to the form. With the [Management API](/api-reference/management-overview), `PUT /forms/{formId}/test-deliveries` sets them and `GET` reads them with the daily cap's use. A management token needs `webhooks:edit` and `email:edit` to turn them on, and either one to turn them off.
+
+### Fixed test outcomes
+
+To check how your site handles a refused submission, a test submission can ask for the answer a refusal gets. Add `testOutcome` to the submit URL's query string:
+
+| `testOutcome` | Answer |
+| --- | --- |
+| `deactivated` | `403` with `FORM_DEACTIVATED` |
+| `rate_limited` | `429` with `RATE_LIMIT_EXCEEDED` |
+| `plan_limit` | `402` with `PLAN_LIMIT_REACHED` |
+| `invalid` | `400` with `VALIDATION_ERROR`, naming the form's first input field as required |
+| `spam` | `400` with `VALIDATION_ERROR` and `Submission rejected.`, as for a filled-in honeypot |
+
+The answer comes only after every real check passed, so a real refusal still answers first. It has the real status, code, and message, plus `details.testOutcome`, and Formbrew stores nothing. The request still counts toward the [request limits](/integrations/submissions-and-errors#request-limits), and an unknown value returns `400`. Submissions from allowed origins ignore `testOutcome`, so a parameter left in your site's code changes nothing in production.
+
+<CodeGroup>
+
+```bash curl
+curl 'https://api.formbrew.com/v1/forms/YOUR_PUBLIC_FORM_TOKEN/submit?testOutcome=invalid' \
+  --header 'Origin: http://localhost:3000' \
+  --header 'Content-Type: application/json' \
+  --data '{"values":{"email":"ada@example.com"}}'
+```
+
+```js fetch
+const response = await fetch(
+  "https://api.formbrew.com/v1/forms/YOUR_PUBLIC_FORM_TOKEN/submit?testOutcome=plan_limit",
+  {
+    body: JSON.stringify({ values: { email: "ada@example.com" } }),
+    headers: { "Content-Type": "application/json" },
+    method: "POST",
+  },
+);
+```
+
+```html Native form
+<form
+  action="https://api.formbrew.com/v1/forms/YOUR_PUBLIC_FORM_TOKEN/submit?testOutcome=deactivated"
+  method="post"
+>
+```
+
+</CodeGroup>
+
+A native form post gets the hosted error page for the outcome. The JavaScript SDK, the React SDK, and the hosted embed don't send `testOutcome`.
 
 ## How requests are checked
 
@@ -126,7 +185,7 @@ curl https://api.formbrew.com/v1/forms/YOUR_PUBLIC_FORM_TOKEN \
 | --- | --- |
 | Production works but a preview or second environment fails | Add that environment's origin separately |
 | Local requests fail | Use `localhost`, `127.0.0.1`, or `[::1]`, or add the exact origin you use |
-| Local submissions don't reach the inbox, emails, or webhooks | They're [test submissions](#local-development-and-test-submissions). Find them under **Test** in the form's **Submissions** tab. |
+| Local submissions don't reach the inbox, emails, or webhooks | They're [test submissions](#local-development-and-test-submissions). Find them under **Test** in the form's **Submissions** tab, and turn on [test deliveries](#test-deliveries) to send them to webhooks and owner notifications. |
 | `www` fails | Add both apex and `www` origins if both serve the form |
 | Request sends `Origin: null` | Serve the page over HTTP(S), not from a local file or sandboxed frame. For native HTML forms, check your `Referrer-Policy`. |
 | Server request fails | Set `origin` in the SDK or `Origin` in raw HTTP |

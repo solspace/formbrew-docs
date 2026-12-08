@@ -75,6 +75,7 @@ The current event type is `submission.created`, version 1:
         "campaign": "launch"
       },
       "origin": "https://example.com",
+      "test": false,
       "userAgent": "Mozilla/5.0 ...",
       "values": {
         "email": "hello@example.com",
@@ -89,6 +90,8 @@ The current event type is `submission.created`, version 1:
 ```
 
 The top-level `id` is the delivery ID and matches `Formbrew-Delivery-Id`. The nested submission `id` identifies the submission. `metadata`, `origin`, and `userAgent` are always present but may be `null`.
+
+`test` is `true` for a [test submission](/integrations/public-access#local-development-and-test-submissions), which reaches webhooks only while the form's [test deliveries](/integrations/public-access#test-deliveries) are on or when an agent's `send_test_submission` asks. A test submission isn't in the inbox and Formbrew deletes it after 7 days, so skip it in anything that must last, such as a CRM import. Its `origin` is `null` when an agent sent it.
 
 `values` uses field keys and contains the accepted, normalized values. It includes Hidden values but never Confirm or Content fields. Values and metadata come from website visitors, so treat them as untrusted input.
 
@@ -131,6 +134,6 @@ Check **Recent deliveries** on the form's **Webhooks** page for each delivery's 
 
 ## Test your receiver
 
-Formbrew can deliver only to a public HTTPS URL. To test a receiver that runs on your computer, expose it through an HTTPS tunnel with a public hostname, create an endpoint for the tunnel URL, and submit the form from one of its allowed origins. That submission is real: it appears in the inbox and counts toward your plan. A [test submission](/integrations/public-access#local-development-and-test-submissions), sent from a local development origin the form doesn't list, sends no webhooks.
+Formbrew can deliver only to a public HTTPS URL. To test a receiver that runs on your computer, expose it through an HTTPS tunnel with a public hostname and create an endpoint for the tunnel URL. Then turn on the form's [test deliveries](/integrations/public-access#test-deliveries) and submit the form from your local development server: the [test submission](/integrations/public-access#local-development-and-test-submissions) reaches the endpoint with `test` set to `true`, and doesn't appear in the inbox or count toward your plan. A submission from one of the form's allowed origins is real and always delivered.
 
 Continue with [verify webhook signatures](/webhooks/verify-signatures) for receiver code.

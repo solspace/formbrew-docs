@@ -74,9 +74,15 @@ After 30 days, Formbrew permanently deletes the submission with its delivery his
 
 ## Test submissions
 
-Submissions from a local development origin that the form doesn't list, such as `http://localhost:5173`, are [test submissions](/integrations/public-access#local-development-and-test-submissions). They don't count toward your plan and send no emails or webhooks.
+Submissions from a local development origin that the form doesn't list, such as `http://localhost:5173`, are [test submissions](/integrations/public-access#local-development-and-test-submissions), and so are the ones an agent sends with [`send_test_submission`](/agents/mcp#test-a-form). They don't count toward your plan, and they send no emails or webhooks unless test deliveries are on.
 
-When a form has test submissions, the inbox shows a notice with the origins they came from. Select **Show test submissions**, or switch to **Test**, to see each one with all its values, its origin, and when it will be deleted. Test submissions are read-only: you can't change their status, add notes, or move them to trash. Formbrew keeps the newest 100 per form and deletes each after 7 days. Those deletions don't appear in **Activity**.
+When a form has test submissions from a local origin, the inbox shows a notice with the origins they came from. Select **Show test submissions**, or switch to **Test**, to see each one with all its values, where it came from, and when it will be deleted. Test submissions are read-only: you can't change their status, add notes, or move them to trash. Formbrew keeps the newest 100 per form and deletes each after 7 days. Those deletions don't appear in **Activity**.
+
+### Test deliveries
+
+To try the form's webhooks and email notifications from local development, turn on **Send test submissions to webhooks and owner notifications** at the top of **Test**. You need edit access to the form. While it's on, test submissions go to the form's switched-on webhooks and its owner notification recipients, with `[Test]` at the start of the email subject. Autoresponders never answer them.
+
+It turns itself off after 24 hours. The form delivers at most 50 test submissions in 24 hours, and **Test** shows how many it used. Past that, test submissions are kept but send nothing. **Activity** shows who turned test deliveries on or off. See [Test deliveries](/integrations/public-access#test-deliveries).
 
 To make submissions from an origin real, add it to the form's allowed origins in **Public access**.
 

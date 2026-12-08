@@ -51,7 +51,7 @@ Follow the repository's existing conventions for components, styling, and config
 
 ## Check your work honestly
 
-Submit only from local development. A submission from `localhost`, `127.0.0.1`, or `[::1]` to a form that doesn't list that origin is a [test submission](/integrations/public-access#local-development-and-test-submissions): it isn't counted, sends no emails or webhooks, and stays out of the inbox. Never submit with the website's real origin: those submissions count toward usage, appear in the user's dashboard, and trigger emails and webhooks.
+Submit only from local development. A submission from `localhost`, `127.0.0.1`, or `[::1]` to a form that doesn't list that origin is a [test submission](/integrations/public-access#local-development-and-test-submissions): it isn't counted, sends no emails or webhooks unless the user turned on the form's test deliveries, and stays out of the inbox. With MCP, [`send_test_submission`](/agents/mcp#test-a-form) tests a form without a browser. Never submit with the website's real origin: those submissions count toward usage, appear in the user's dashboard, and trigger emails and webhooks.
 
 1. Run the website's own checks when the repository has them, such as its build, typecheck, linter, and tests.
 2. [Check the public definition with curl](/integrations/troubleshooting#check-the-definition-with-curl) by using an allowed origin, or with the MCP tool `check_form`. If the site uses the hosted embed, also check that its script URL returns `200`.

@@ -2378,6 +2378,15 @@
         "parameters": [
           {
             "schema": {
+              "description": "A test submission answers as if this happened, once every real check passed, and isn't stored: deactivated, rate_limited, plan_limit, invalid, spam. The answer is the real one, with details.testOutcome. Real submissions ignore it.",
+              "type": "string"
+            },
+            "in": "query",
+            "name": "testOutcome",
+            "description": "A test submission answers as if this happened, once every real check passed, and isn't stored: deactivated, rate_limited, plan_limit, invalid, spam. The answer is the real one, with details.testOutcome. Real submissions ignore it."
+          },
+          {
+            "schema": {
               "type": "string",
               "minLength": 1
             },
@@ -2405,7 +2414,7 @@
                         },
                         "test": {
                           "type": "boolean",
-                          "description": "True for a test submission: one from a local development origin (localhost, *.localhost, 127.0.0.1 or [::1]) that the form doesn't list. It isn't counted, isn't checked by AI, sends no email or webhook, is left out of the inbox, and is deleted after 7 days. List the origin on the form to make its submissions real."
+                          "description": "True for a test submission: one from a local development origin (localhost, *.localhost, 127.0.0.1 or [::1]) that the form doesn't list, or one send_test_submission made. It isn't counted, isn't checked by AI, is left out of the inbox, and is deleted after 7 days. It goes to webhooks and owner notifications only while the form's test deliveries are on, or when send_test_submission asks, and never to an autoresponder. List the origin on the form to make its submissions real."
                         }
                       },
                       "required": [

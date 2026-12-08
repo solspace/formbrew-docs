@@ -34,7 +34,7 @@ A `200` response with a `data` object means the token is usable, the form is act
 
 {/* docs-check: production-setting email.delivery */}
 
-Definition requests count toward the [request limits](/integrations/submissions-and-errors#request-limits). Do not use curl to post submissions to a live form with your website's origin: Formbrew stores each accepted submission, which triggers the form's notifications and webhooks. To try a submission, send a local origin that the form doesn't list, such as `Origin: http://localhost:3000`. Formbrew keeps it as a [test submission](/integrations/public-access#local-development-and-test-submissions), which sends nothing.
+Definition requests count toward the [request limits](/integrations/submissions-and-errors#request-limits). Do not use curl to post submissions to a live form with your website's origin: Formbrew stores each accepted submission, which triggers the form's notifications and webhooks. To try a submission, send a local origin that the form doesn't list, such as `Origin: http://localhost:3000`. Formbrew keeps it as a [test submission](/integrations/public-access#local-development-and-test-submissions), which sends nothing unless the form's [test deliveries](/integrations/public-access#test-deliveries) are on.
 
 To check the hosted embed file and its integrity value:
 
