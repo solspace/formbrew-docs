@@ -32,7 +32,7 @@ bun add @formbrew/js
 ```
 </CodeGroup>
 
-The current version is `0.7.0`. Server-side use requires Node.js 20 or later.
+The current version is `0.8.0`. Server-side use requires Node.js 20 or later.
 
 ## Managed DOM form
 
@@ -145,6 +145,8 @@ export async function submitContactRequest(email: string): Promise<string> {
 ```
 
 `submit()` takes field values directly and creates the `{ values, metadata }` request envelope for you. It does not fetch the definition first.
+
+The result has the submission's `id` and the form's success `message`. `test` is `true` for a [test submission](/integrations/public-access#local-development-and-test-submissions), one sent from a local development origin the form doesn't list, and the client then logs a notice in the browser console.
 
 ## Client configuration
 
