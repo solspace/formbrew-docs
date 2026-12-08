@@ -32,17 +32,17 @@ The embed fetches the current definition, renders the fields, includes the honey
 
 ## Verify the integration
 
-Test from the actual website or local development origin you added in the dashboard.
+Test from your website, or from your development server on `localhost`.
 
 1. Open the browser developer tools and reload the page.
 2. Confirm `GET /v1/forms/YOUR_PUBLIC_FORM_TOKEN` returns `200`.
 3. Submit valid values.
 4. Confirm `POST /v1/forms/YOUR_PUBLIC_FORM_TOKEN/submit` returns `201`.
-5. Open **Submissions** in the dashboard and confirm the entry appears.
+5. Open **Submissions** in the dashboard and confirm the entry appears. Submissions from your website arrive in **Inbox**, and those from a local origin you haven't added appear under **Test**.
 
 {/* docs-check: production-setting email.delivery */}
 
-Formbrew stores each test submission, which triggers any email notifications and webhooks configured for the form.
+A submission from an allowed origin is real: it triggers any email notifications and webhooks configured for the form. A submission from an unlisted local origin is a [test submission](/integrations/public-access#local-development-and-test-submissions) and sends nothing.
 
 ## Common first-run errors
 
@@ -58,5 +58,5 @@ Formbrew stores each test submission, which triggers any email notifications and
 See [troubleshooting](/integrations/troubleshooting) for diagnosis steps and the complete list of error codes.
 
 <Tip>
-  For local development, add your exact dev-server origin, such as `http://localhost:5173`. `localhost` with another port is a different origin.
+  During local development on `localhost`, `127.0.0.1`, or `[::1]`, the form works without an allowed origin. Its submissions are [test submissions](/integrations/public-access#local-development-and-test-submissions): they aren't counted, sent by email or webhook, or shown in the inbox. Add your production origin before you go live.
 </Tip>

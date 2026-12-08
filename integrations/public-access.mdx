@@ -50,7 +50,34 @@ Formbrew compares origins exactly after normalization:
 - `https://example.com`, `https://www.example.com`, `http://example.com`, and `http://localhost:3000` are four different origins.
 - Wildcards are not supported. Add each origin separately, including preview deployments and other environments of your website.
 
-A form with no allowed origins can't load on any website. You can add or remove origins at any time, including the last origin of an active form.
+A form with no allowed origins can't load on any website, except from local development. You can add or remove origins at any time, including the last origin of an active form.
+
+## Local development and test submissions
+
+You don't need to list your development server. An active form loads and takes submissions on these origins, with any port, even when they aren't allowed origins:
+
+- `localhost` and its subdomains, such as `http://localhost:5173` or `http://app.localhost:3000`
+- `127.0.0.1`
+- `[::1]`
+
+Submissions from an unlisted local origin are **test submissions**:
+
+- They don't count toward your plan's submissions.
+- They send no notification or autoresponder emails, and no webhooks.
+- The AI spam check doesn't run on them.
+- They stay out of the inbox, search, counts, and exports. The form's **Submissions** tab shows them under **Test**, with the origin each came from.
+- You can't change their status, add notes, or move them to trash.
+- Formbrew keeps the newest 100 per form and deletes each one after 7 days, with its files.
+
+The submit response includes `"test": true` for a test submission, and the JavaScript SDK logs a notice in the browser console. Rate limits still apply: each form takes up to 60 test submissions an hour.
+
+{/* docs-check: production-setting billing.quota-enforcement */}
+
+A workspace that has used up its plan's submissions refuses test submissions as it refuses real ones.
+
+Add a local origin to the allowed origins only when your site runs there in production, for example in a desktop app. Submissions from a listed origin are always real.
+
+Other local addresses, such as `192.168.1.10` or a hostname ending in `.local`, aren't treated as local development. Add them as allowed origins, and their submissions are real.
 
 ## How requests are checked
 
@@ -61,7 +88,7 @@ The API applies the same checks to `GET` definition requests and `POST` submissi
 1. **Request format.** For submissions only, a malformed or oversized body returns `400` or `413` before any other check.
 2. **Token.** Unknown tokens return `404`; revoked or expired tokens return `401`.
 3. **Status.** A deactivated form returns `403` with `FORM_DEACTIVATED`. An archived form returns `404`.
-4. **Origin.** An origin missing from the allowed origins returns `403`.
+4. **Origin.** An origin missing from the allowed origins returns `403`, unless it's a [local development origin](#local-development-and-test-submissions).
 5. **Rate limit.** Too many requests return `429`.
 6. **Submission checks.** For submissions only: honeypot, field validation, and plan limits.
 
@@ -98,7 +125,8 @@ curl https://api.formbrew.com/v1/forms/YOUR_PUBLIC_FORM_TOKEN \
 | Problem | Check |
 | --- | --- |
 | Production works but a preview or second environment fails | Add that environment's origin separately |
-| Local requests fail | Add the exact localhost scheme and port |
+| Local requests fail | Use `localhost`, `127.0.0.1`, or `[::1]`, or add the exact origin you use |
+| Local submissions don't reach the inbox, emails, or webhooks | They're [test submissions](#local-development-and-test-submissions). Find them under **Test** in the form's **Submissions** tab. |
 | `www` fails | Add both apex and `www` origins if both serve the form |
 | Request sends `Origin: null` | Serve the page over HTTP(S), not from a local file or sandboxed frame. For native HTML forms, check your `Referrer-Policy`. |
 | Server request fails | Set `origin` in the SDK or `Origin` in raw HTTP |

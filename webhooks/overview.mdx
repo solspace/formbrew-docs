@@ -131,6 +131,6 @@ Check **Recent deliveries** on the form's **Webhooks** page for each delivery's 
 
 ## Test your receiver
 
-Formbrew can deliver only to a public HTTPS URL. To test a receiver that runs on your computer, expose it through an HTTPS tunnel with a public hostname, create an endpoint for the tunnel URL, and submit the form from an allowed origin. Formbrew stores each test submission like any other submission.
+Formbrew can deliver only to a public HTTPS URL. To test a receiver that runs on your computer, expose it through an HTTPS tunnel with a public hostname, create an endpoint for the tunnel URL, and submit the form from one of its allowed origins. That submission is real: it appears in the inbox and counts toward your plan. A [test submission](/integrations/public-access#local-development-and-test-submissions), sent from a local development origin the form doesn't list, sends no webhooks.
 
 Continue with [verify webhook signatures](/webhooks/verify-signatures) for receiver code.

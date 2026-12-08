@@ -51,11 +51,12 @@ Follow the repository's existing conventions for components, styling, and config
 
 ## Check your work honestly
 
-Do not submit test data. Submissions count toward usage, appear in the user's dashboard, and can trigger webhooks.
+Submit only from local development. A submission from `localhost`, `127.0.0.1`, or `[::1]` to a form that doesn't list that origin is a [test submission](/integrations/public-access#local-development-and-test-submissions): it isn't counted, sends no emails or webhooks, and stays out of the inbox. Never submit with the website's real origin: those submissions count toward usage, appear in the user's dashboard, and trigger emails and webhooks.
 
 1. Run the website's own checks when the repository has them, such as its build, typecheck, linter, and tests.
 2. [Check the public definition with curl](/integrations/troubleshooting#check-the-definition-with-curl) by using an allowed origin, or with the MCP tool `check_form`. If the site uses the hosted embed, also check that its script URL returns `200`.
-3. Report every check you ran and every check you did not run. A curl request does not prove that the form renders in a browser, that the Content Security Policy allows it, or that submissions work.
+3. To check that submissions work, submit once from the site running on its local development server. The response has `"test": true`, and the submission appears under **Test** in the form's **Submissions** tab.
+4. Report every check you ran and every check you did not run. A curl request does not prove that the form renders in a browser, that the Content Security Policy allows it, or that submissions work. A test submission doesn't prove that emails or webhooks deliver.
 
 Ask the user to open the page in a browser and send a real submission when they are ready.
 

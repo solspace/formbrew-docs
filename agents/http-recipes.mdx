@@ -68,7 +68,7 @@ Keep `form.status` out of the request, or set it to `expectedStatus`, unless you
 
 ### 3. Set the allowed origins
 
-Use the exact origins the user confirmed, including local development when they want it:
+Use the exact origins the user confirmed. Local development on `localhost`, `127.0.0.1`, or `[::1]` doesn't need one: its submissions are [test submissions](/integrations/public-access#local-development-and-test-submissions), which send nothing. List a local origin only when the site runs there in production.
 
 ```bash
 curl "$FORMBREW_API/forms/FORM_ID/origins" \
@@ -76,7 +76,7 @@ curl "$FORMBREW_API/forms/FORM_ID/origins" \
   --header "Authorization: Bearer $FORMBREW_MANAGEMENT_TOKEN" \
   --header "X-Workspace-ID: $FORMBREW_WORKSPACE_ID" \
   --header "Content-Type: application/json" \
-  --data '{ "allowedOrigins": ["https://www.example.com", "http://localhost:3000"] }'
+  --data '{ "allowedOrigins": ["https://www.example.com"] }'
 ```
 
 This replaces the whole list.
@@ -101,7 +101,7 @@ curl "$FORMBREW_API/forms/FORM_ID/tokens" \
 
 Add the form to the website with the [integration for its framework](/agents#choose-the-integration). Then [check the public definition with curl](/integrations/troubleshooting#check-the-definition-with-curl) by using the public form token and an allowed origin. Never send the management token in that request.
 
-Don't submit test data. Report which checks you ran and which you didn't: curl proves only that the definition is available to that origin, not that the form renders or that submissions and notifications work.
+Submit only from local development, where submissions are test submissions that send nothing; never with the website's real origin. Report which checks you ran and which you didn't: curl proves only that the definition is available to that origin, not that the form renders or that submissions and notifications work.
 
 ## Edit an existing form
 

@@ -45,10 +45,13 @@ An accepted submission returns `201`:
 {
   "data": {
     "id": "sub_contact",
-    "message": "Thanks for your submission."
+    "message": "Thanks for your submission.",
+    "test": false
   }
 }
 ```
+
+`test` is `true` when Formbrew kept the submission as a [test submission](/integrations/public-access#local-development-and-test-submissions), because it came from a local development origin that the form doesn't list.
 
 You configure the message in the form settings. Managed clients reset the form and display this message by default.
 
@@ -136,6 +139,7 @@ Public submissions:
 - 10 per minute per form and client IP.
 - 100 per hour per form and client IP.
 - 5,000 per hour per form.
+- [Test submissions](/integrations/public-access#local-development-and-test-submissions) don't use the 5,000: they have a limit of 60 per hour per form.
 
 Hosted success page views, the same as definition requests:
 

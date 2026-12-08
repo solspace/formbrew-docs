@@ -66938,6 +66938,19 @@
           },
           {
             "schema": {
+              "description": "true: only test submissions, from local development origins the form doesn't list; they are left out otherwise.",
+              "type": "string",
+              "enum": [
+                "true",
+                "false"
+              ]
+            },
+            "in": "query",
+            "name": "test",
+            "description": "true: only test submissions, from local development origins the form doesn't list; they are left out otherwise."
+          },
+          {
+            "schema": {
               "description": "Only submissions received before this time.",
               "anyOf": [
                 {
@@ -67142,6 +67155,10 @@
                                 ],
                                 "description": "Where the submission is in your workflow: NEW, REVIEWED, SPAM or ARCHIVED."
                               },
+                              "test": {
+                                "type": "boolean",
+                                "description": "True for a test submission: one from a local development origin (localhost, *.localhost, 127.0.0.1 or [::1]) that the form doesn't list. It isn't counted, isn't checked by AI, sends no email or webhook, is left out of the inbox, and is deleted after 7 days. List the origin on the form to make its submissions real."
+                              },
                               "updatedAt": {
                                 "type": "string"
                               },
@@ -67233,6 +67250,7 @@
                               "processingState",
                               "spamMarkedAt",
                               "status",
+                              "test",
                               "updatedAt",
                               "uploads",
                               "userAgent",
@@ -67566,6 +67584,19 @@
             "in": "query",
             "name": "status",
             "description": "Only this status. SPAM includes spam without includeSpam."
+          },
+          {
+            "schema": {
+              "description": "true: only test submissions, from local development origins the form doesn't list; they are left out otherwise.",
+              "type": "string",
+              "enum": [
+                "true",
+                "false"
+              ]
+            },
+            "in": "query",
+            "name": "test",
+            "description": "true: only test submissions, from local development origins the form doesn't list; they are left out otherwise."
           },
           {
             "schema": {
@@ -67924,6 +67955,19 @@
           },
           {
             "schema": {
+              "description": "true: only test submissions, from local development origins the form doesn't list. They are left out otherwise.",
+              "type": "string",
+              "enum": [
+                "true",
+                "false"
+              ]
+            },
+            "in": "query",
+            "name": "test",
+            "description": "true: only test submissions, from local development origins the form doesn't list. They are left out otherwise."
+          },
+          {
+            "schema": {
               "type": "string",
               "minLength": 1
             },
@@ -68088,6 +68132,10 @@
                             ],
                             "description": "Where the submission is in your workflow: NEW, REVIEWED, SPAM or ARCHIVED."
                           },
+                          "test": {
+                            "type": "boolean",
+                            "description": "True for a test submission: one from a local development origin (localhost, *.localhost, 127.0.0.1 or [::1]) that the form doesn't list. It isn't counted, isn't checked by AI, sends no email or webhook, is left out of the inbox, and is deleted after 7 days. List the origin on the form to make its submissions real."
+                          },
                           "updatedAt": {
                             "type": "string"
                           },
@@ -68166,6 +68214,7 @@
                           "processingState",
                           "spamMarkedAt",
                           "status",
+                          "test",
                           "updatedAt",
                           "uploads",
                           "userAgent",
@@ -68542,6 +68591,10 @@
                             ],
                             "description": "Where the submission is in your workflow: NEW, REVIEWED, SPAM or ARCHIVED."
                           },
+                          "test": {
+                            "type": "boolean",
+                            "description": "True for a test submission: one from a local development origin (localhost, *.localhost, 127.0.0.1 or [::1]) that the form doesn't list. It isn't counted, isn't checked by AI, sends no email or webhook, is left out of the inbox, and is deleted after 7 days. List the origin on the form to make its submissions real."
+                          },
                           "updatedAt": {
                             "type": "string"
                           },
@@ -68728,6 +68781,7 @@
                           "processingState",
                           "spamMarkedAt",
                           "status",
+                          "test",
                           "updatedAt",
                           "uploads",
                           "userAgent",
@@ -69113,6 +69167,10 @@
                             ],
                             "description": "Where the submission is in your workflow: NEW, REVIEWED, SPAM or ARCHIVED."
                           },
+                          "test": {
+                            "type": "boolean",
+                            "description": "True for a test submission: one from a local development origin (localhost, *.localhost, 127.0.0.1 or [::1]) that the form doesn't list. It isn't counted, isn't checked by AI, sends no email or webhook, is left out of the inbox, and is deleted after 7 days. List the origin on the form to make its submissions real."
+                          },
                           "updatedAt": {
                             "type": "string"
                           },
@@ -69292,6 +69350,7 @@
                           "processingState",
                           "spamMarkedAt",
                           "status",
+                          "test",
                           "updatedAt",
                           "uploads",
                           "userAgent",
@@ -70265,6 +70324,10 @@
                           ],
                           "description": "Where the submission is in your workflow: NEW, REVIEWED, SPAM or ARCHIVED."
                         },
+                        "test": {
+                          "type": "boolean",
+                          "description": "True for a test submission: one from a local development origin (localhost, *.localhost, 127.0.0.1 or [::1]) that the form doesn't list. It isn't counted, isn't checked by AI, sends no email or webhook, is left out of the inbox, and is deleted after 7 days. List the origin on the form to make its submissions real."
+                        },
                         "updatedAt": {
                           "type": "string"
                         },
@@ -70343,6 +70406,7 @@
                         "processingState",
                         "spamMarkedAt",
                         "status",
+                        "test",
                         "updatedAt",
                         "uploads",
                         "userAgent",
@@ -70760,6 +70824,10 @@
                           ],
                           "description": "Where the submission is in your workflow: NEW, REVIEWED, SPAM or ARCHIVED."
                         },
+                        "test": {
+                          "type": "boolean",
+                          "description": "True for a test submission: one from a local development origin (localhost, *.localhost, 127.0.0.1 or [::1]) that the form doesn't list. It isn't counted, isn't checked by AI, sends no email or webhook, is left out of the inbox, and is deleted after 7 days. List the origin on the form to make its submissions real."
+                        },
                         "updatedAt": {
                           "type": "string"
                         },
@@ -70838,6 +70906,7 @@
                         "processingState",
                         "spamMarkedAt",
                         "status",
+                        "test",
                         "updatedAt",
                         "uploads",
                         "userAgent",
@@ -72209,6 +72278,10 @@
                             ],
                             "description": "Where the submission is in your workflow: NEW, REVIEWED, SPAM or ARCHIVED."
                           },
+                          "test": {
+                            "type": "boolean",
+                            "description": "True for a test submission: one from a local development origin (localhost, *.localhost, 127.0.0.1 or [::1]) that the form doesn't list. It isn't counted, isn't checked by AI, sends no email or webhook, is left out of the inbox, and is deleted after 7 days. List the origin on the form to make its submissions real."
+                          },
                           "updatedAt": {
                             "type": "string"
                           },
@@ -72287,6 +72360,7 @@
                           "processingState",
                           "spamMarkedAt",
                           "status",
+                          "test",
                           "updatedAt",
                           "uploads",
                           "userAgent",

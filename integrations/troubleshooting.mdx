@@ -34,7 +34,7 @@ A `200` response with a `data` object means the token is usable, the form is act
 
 {/* docs-check: production-setting email.delivery */}
 
-Definition requests count toward the [request limits](/integrations/submissions-and-errors#request-limits). Do not use curl to post test submissions to a live form: Formbrew stores each accepted submission, which triggers the form's notifications and webhooks.
+Definition requests count toward the [request limits](/integrations/submissions-and-errors#request-limits). Do not use curl to post submissions to a live form with your website's origin: Formbrew stores each accepted submission, which triggers the form's notifications and webhooks. To try a submission, send a local origin that the form doesn't list, such as `Origin: http://localhost:3000`. Formbrew keeps it as a [test submission](/integrations/public-access#local-development-and-test-submissions), which sends nothing.
 
 To check the hosted embed file and its integrity value:
 
@@ -55,7 +55,7 @@ The request origin is not one of the form's [allowed origins](/integrations/publ
 
 - `http` and `https` are different origins.
 - `www.example.com` and `example.com` are different origins.
-- Development servers need the exact port, such as `http://localhost:5173`.
+- Development servers on `localhost`, `127.0.0.1`, or `[::1]` work unlisted, but make only [test submissions](/integrations/public-access#local-development-and-test-submissions). Other local addresses, such as `192.168.1.10`, need their exact origin and port.
 - Pages opened from a local file or a sandboxed frame send `Origin: null`, which Formbrew always rejects.
 - Native HTML form posts send `Origin: null` when the site's `Referrer-Policy` is `no-referrer` or `same-origin`.
 - Server-side requests need an explicit `origin` in the SDK or an `Origin` header.

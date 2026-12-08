@@ -17,8 +17,9 @@ Add one allowed origin for every website environment that will use the form. An 
 ```text
 https://www.example.com
 https://app.example.com
-http://localhost:5173
 ```
+
+You don't need to add your local development server. On `localhost`, `127.0.0.1`, or `[::1]`, the form works without an allowed origin, and its submissions are [test submissions](/dashboard-guide/submissions#test-submissions). Add a local origin only when your site runs there in production: submissions from a listed origin are real.
 
 Type an origin and press Enter, Space, or Tab to add it. You can also paste several origins separated by spaces, then press Enter. Select **Save changes**, or press ⌘S on macOS or Ctrl + S on other systems, to save the list.
 
@@ -28,10 +29,10 @@ Type an origin and press Enter, Space, or Tab to add it. You can also paste seve
 - Wildcards are not supported. A value such as `https://*.example.com` does not match requests from its subdomains. Add each subdomain explicitly.
 
 <Warning>
-  `https://example.com` and `https://www.example.com` are different origins. Localhost ports are also distinct, so add the exact port used by your development server.
+  `https://example.com` and `https://www.example.com` are different origins, and so are the same hostname with two ports.
 </Warning>
 
-You can remove every allowed origin, even from an active form. Websites then can't load or submit the form until you add an origin again.
+You can remove every allowed origin, even from an active form. Websites then can't load or submit the form until you add an origin again; only local development keeps working, with test submissions.
 
 The browser supplies `Origin` automatically. The public API uses `Referer` only when `Origin` is absent. Non-browser clients must send the configured website origin explicitly.
 

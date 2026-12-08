@@ -75,13 +75,14 @@ curl 'https://api.formbrew.com/v1/forms/YOUR_PUBLIC_FORM_TOKEN/submit' \
   }'
 ```
 
-An accepted request returns `201`. The `message` value is the form's success message.
+An accepted request returns `201`. The `message` value is the form's success message. `test` is `true` for a [test submission](/integrations/public-access#local-development-and-test-submissions), one sent from a local development origin the form doesn't list.
 
 ```json
 {
   "data": {
     "id": "sub_123",
-    "message": "Thanks. We will be in touch."
+    "message": "Thanks. We will be in touch.",
+    "test": false
   }
 }
 ```
@@ -91,6 +92,8 @@ An accepted request returns `201`. The `message` value is the form's success mes
 {/* docs-check: production-setting email.delivery */}
 
 Formbrew stores an accepted submission, counts it toward your workspace's monthly usage, and queues the form's [email notifications](/dashboard-guide/email-notifications) and a delivery for each active [webhook](/webhooks/overview) endpoint. Delivery happens after the response, so a delivery failure never changes an accepted submission.
+
+A test submission is stored too, but it isn't counted, and Formbrew sends no emails or webhooks for it.
 
 {/* docs-check: production-setting ai-spam-check */}
 

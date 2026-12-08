@@ -107,6 +107,8 @@ Token responses include the complete publishable `tokenValue`, status, expiratio
 
 You can't change submitted values, metadata, request origin, user agent, or form schema version. Status accepts `NEW`, `REVIEWED`, `SPAM`, or `ARCHIVED`. Archiving hides a submission from the list and export but doesn't prevent direct retrieval.
 
+[Test submissions](/integrations/public-access#local-development-and-test-submissions), from local development origins the form doesn't list, have `test: true`. Lists, exports, the spam and trash views, search, and count leave them out; pass `test=true` to the submission list, search, or count to get only them. They're read-only: changing their status or notes, or moving them to trash, returns `409` with `TEST_SUBMISSION_READ_ONLY`. Formbrew deletes them after 7 days and keeps the newest 100 per form.
+
 Trashed submissions are excluded from every list, read, and export, and from [search](#search-and-count-submissions) unless you ask for them. They're permanently deleted 30 days after they were trashed unless restored. See [Submissions](/dashboard-guide/submissions#delete-submissions).
 
 A management token with `submissions:restore` can restore only the submissions it moved to trash itself. If the list includes any other submission, such as one a person or another token deleted, or spam that Formbrew moved to trash, the request returns `404` with `NOT_FOUND`, `details.submissionIds` lists those IDs, and nothing is restored. Tokens can't list the trash or spam views; only the dashboard can.
@@ -136,6 +138,7 @@ Both cover the workspace's non-archived forms on which you can read submissions,
 | `from`, `to` | Submissions received at or after `from`, and before `to`. |
 | `agentInvoked` | `true` for submissions the visitor's browser reported an AI agent filled in through [WebMCP](/integrations/webmcp), `false` for the others. Browsers and page scripts can make this claim. |
 | `includeSpam`, `includePending`, `includeTrash` | `true` to include spam, submissions whose checks are still running, or trashed submissions. Each is left out by default. With `includeTrash`, a management token finds only the submissions it moved to trash itself. |
+| `test` | `true` for only [test submissions](/integrations/public-access#local-development-and-test-submissions), which are left out otherwise. |
 
 Search returns `submissions` and a `nextCursor` to pass as `cursor`, which is `null` on the last page. Each submission has the same fields as in the submission list, plus `deletedAt`, the time it was moved to trash or `null`. `limit` is 1 to 100, default 25.
 

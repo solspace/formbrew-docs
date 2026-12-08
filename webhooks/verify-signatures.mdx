@@ -201,7 +201,7 @@ For a planned rotation:
 1. Confirm no deliveries are queued or waiting to retry, then choose a quiet period.
 2. Rotate the secret and copy it immediately.
 3. Configure receivers to accept the new and previous secrets temporarily.
-4. Send a new test submission and confirm it validates with the new secret.
+4. Submit the form from one of its allowed origins and confirm the delivery validates with the new secret. A [test submission](/integrations/public-access#local-development-and-test-submissions) from an unlisted local origin sends no webhooks.
 5. Remove the previous secret after all requests that were already in progress have finished.
 
 This cutover is not atomic. A new delivery created after rotation but before every receiver has the new secret can receive a permanent `401`. Formbrew does not provide an overlapping-secret grace period, so do not rotate during active traffic if that loss is unacceptable. Retaining the previous secret only protects requests that were already in progress. Once every receiver has the new secret, you can [retry](/dashboard-guide/webhooks#retry-a-delivery) the deliveries that a `401` abandoned.

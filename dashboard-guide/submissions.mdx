@@ -3,7 +3,7 @@ title: "Submissions"
 description: "Review submitted values, update workflow status, add internal notes, review spam, export submissions, and delete or restore them."
 ---
 
-Open a form and select **Submissions** to view its inbox. The tab has three views: **Inbox**, **Spam**, and **Trash**. Newest submissions appear first. Each row shows its status, ID, creation time, and up to four submitted values.
+Open a form and select **Submissions** to view its inbox. The tab has four views: **Inbox**, **Spam**, **Trash**, and **Test**. Newest submissions appear first. Each row shows its status, ID, creation time, and up to four submitted values.
 
 Select **Refresh** to load new submissions.
 
@@ -71,6 +71,14 @@ Select **Restore** to return a submission to the inbox with its status and notes
 An agent with the **Restore submissions it moved to trash** permission can restore the submissions it deleted itself, but not ones that a person, another token, or Formbrew moved to trash. Agents can't list the trash. See [Agent access](/dashboard-guide/agent-access#choose-permissions).
 
 After 30 days, Formbrew permanently deletes the submission with its delivery history. The deletion appears in **Activity**.
+
+## Test submissions
+
+Submissions from a local development origin that the form doesn't list, such as `http://localhost:5173`, are [test submissions](/integrations/public-access#local-development-and-test-submissions). They don't count toward your plan and send no emails or webhooks.
+
+When a form has test submissions, the inbox shows a notice with the origins they came from. Select **Show test submissions**, or switch to **Test**, to see each one with all its values, its origin, and when it will be deleted. Test submissions are read-only: you can't change their status, add notes, or move them to trash. Formbrew keeps the newest 100 per form and deletes each after 7 days. Those deletions don't appear in **Activity**.
+
+To make submissions from an origin real, add it to the form's allowed origins in **Public access**.
 
 ## Schema changes
 
