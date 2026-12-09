@@ -118,6 +118,8 @@ Then choose:
 3. **New workspaces:** with **Build and manage** or **Custom**, you can let the agent create workspaces. You own each one, the agent gets the same access there, and Formbrew emails you about it. One connection can create up to 5.
 4. **Expiration:** **Never**, the default, keeps the connection until you disconnect it. **On a date** ends it at the end of the day you pick. Either way, an agent that goes unused for 30 days has to connect again.
 
+If you aren't in any workspace yet, the page says the app creates your first one instead of listing workspaces. Choose **Build and manage** or **Custom**; **New workspaces** is already ticked and can't be unticked. Once you approve, the agent creates the workspace with `create_workspace`, you own it, and the agent works there with the access you chose.
+
 If the app connected before, the page lists its earlier connections, and you can choose to disconnect them. Otherwise they keep working.
 
 Click **Approve**. If you didn't sign in within the last 10 minutes, Formbrew asks you to [confirm it's you](/dashboard-guide/account#confirm-its-you) first. Formbrew emails you about the new connection, and the agent continues.
@@ -128,7 +130,7 @@ Editors and viewers can connect an agent to a workspace only while its owners an
 
 A tool that names a form, submission, or webhook works in that form's workspace. Tools that work in a whole workspace, such as `list_forms`, `create_form`, and `search_submissions` without a form, take `workspace`: the workspace's ID (`wsp_…`) or its [agent link](#agent-links). `whoami` lists the connection's workspaces with your role and the agent's access in each.
 
-With only one workspace, the agent can leave `workspace` out. With several, a call without it returns `400` with `WORKSPACE_REQUIRED` and lists them in `details.workspaces`.
+With only one workspace, the agent can leave `workspace` out. With several, a call without it returns `400` with `WORKSPACE_REQUIRED` and lists them in `details.workspaces`. With none yet, it returns `409` with `NO_WORKSPACE` until the agent creates one with `create_workspace`.
 
 To keep a client in one workspace, have it send that workspace's ID in an `X-Workspace-ID` header. Calls for any other workspace then fail.
 
@@ -176,7 +178,7 @@ Never paste a token into a configuration file, a prompt, or a URL.
 
 ## Tools
 
-Your agent sees only the tools its connection or token can use. A tool is listed when, in at least one of its workspaces, it holds every action the tool needs on all forms, on one form, or on the forms it creates, and the person it acts for may use them there. With **Build forms**, the agent sees 21 tools, none of them for submissions, email settings, webhooks, or archiving; with **Build and manage**, it sees them all, and `create_workspace` when you allowed it. Each call is still checked against the form it names, and a missing action returns an error naming it, exactly like the Management API.
+Your agent sees only the tools its connection or token can use. A tool is listed when, in at least one of its workspaces, it holds every action the tool needs on all forms, on one form, or on the forms it creates, and the person it acts for may use them there. With **Build forms**, the agent sees 21 tools, none of them for submissions, email settings, webhooks, or archiving; with **Build and manage**, it sees them all, and `create_workspace` when you allowed it. A connection allowed to create workspaces also lists the tools it would have in a workspace it creates, so an agent that starts with no workspace sees them from the start. Each call is still checked against the form it names, and a missing action returns an error naming it, exactly like the Management API.
 
 Tools that only read are marked read-only, and tools that remove something or take it offline are marked destructive, so your client can ask before running them.
 
@@ -418,7 +420,8 @@ Failed deliveries are retried like any other. Autoresponders never answer a test
 | `401` with `AGENT_CONNECTION_EXPIRED` | The connection reached the expiration date you chose. Connect again to choose its workspaces and access. |
 | `403` with `AGENT_CONNECTION_WORKSPACE_MISMATCH` | The client's `X-Workspace-ID` header names a workspace the connection doesn't reach. Use one that `whoami` lists, or remove the header. |
 | `400` with `WORKSPACE_REQUIRED` | The connection reaches several workspaces. Pass `workspace` with one of those in `details.workspaces`. |
-| The consent page says there's no workspace to connect | You aren't a member of a workspace yet, or the owners of your workspaces turned off connections for members. |
+| `409` with `NO_WORKSPACE` | You have no workspace yet. The agent creates one with `create_workspace`, then passes its ID as `workspace`. |
+| The consent page says there's no workspace to connect | The owners of your workspaces turned off connections for members. Ask one of them to turn it on, or to connect the app. |
 | The agent lost access to one workspace only | A workspace owner or administrator revoked it there, your role there changed, or connections for members were turned off there. Its other workspaces keep working. |
 
 Formbrew checks the connection or token on every request, so disconnecting an agent or revoking a token stops it at its next request. The server is stateless and doesn't keep sessions. Any client that supports the Streamable HTTP transport can connect.
