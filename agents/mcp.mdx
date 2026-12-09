@@ -379,7 +379,7 @@ The server's instructions tell agents to:
 
 ## Check your work
 
-`check_form` reports what keeps a form from working: its status, allowed origins, usable public form tokens, the autoresponder, owner notification recipients, and webhooks that fail or wait for confirmation. Each check is `ok`, `problem`, or `not_checked`, with the reason, such as an action the token lacks.
+`check_form` reports what keeps a form from working: its status, allowed origins, usable public form tokens, the autoresponder, owner notification recipients, and webhooks that fail or wait for confirmation. Each check is `ok`, `problem`, or `not_checked`, with the reason, such as an action the token lacks. Agents can't approve a recipient or send one a new confirmation link: when a recipient waits for either, the check says an owner or admin does it on formbrew.com.
 
 Given an `origin` and a `publicToken`, `check_form` also runs the Public API's own token, form status, and allowed-origin checks for that origin. Those requests count toward the [request limits](/integrations/submissions-and-errors#request-limits). `check_form` sends no data. It doesn't prove that the form renders in a browser, that the site's Content Security Policy allows it, or that submissions, notifications, or webhooks arrive.
 
