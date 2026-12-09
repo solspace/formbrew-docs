@@ -214,7 +214,7 @@ The agent sees `create_workspace` only when you allowed it to create workspaces 
 | `update_fields` | `forms:edit` | Changes fields, named by key or ID. Only the properties you give change. |
 | `move_fields` | `forms:edit` | Moves fields, named by key or ID, to a position you choose. |
 | `remove_fields` | `forms:edit` | Removes fields, named by key or ID. Submissions keep the answers they have. |
-| `list_form_versions` | `forms:read` | Lists a form's [versions](/agents/managed-mode#form-versions), newest first, with what each one changed. |
+| `list_form_versions` | `forms:read` | Lists a form's [versions](/agents/managed-mode#form-versions), newest first, with what each one changed. A form that hasn't changed since version history began has none yet, and `note` says so. |
 | `restore_form_version` | `forms:edit`, plus `forms:origins` or `security:edit` when the version's allowed origins or honeypot input name differ | Saves an earlier version again as a new version. |
 
 Every change to a form's fields, settings, or allowed origins saves a version, so `restore_form_version` can undo it, removed fields included.
@@ -301,7 +301,7 @@ A key or ID that isn't on the form returns `404` with `FIELD_NOT_FOUND`, and its
 
 ## Results
 
-Each tool returns compact JSON, the same as text and as structured content: `data`, with `warnings` when a change affected something else, such as an autoresponder that lost its email field. Report every warning to the user.
+Each tool returns compact JSON, the same as text and as structured content: `data`, with `warnings` when a change affected something else, such as an autoresponder that lost its email field, or left something that looks like a mistake, such as two fields with the same label (`FieldLabelDuplicated`). Report every warning to the user.
 
 - Lists return summaries and `nextCursor`. Pass it as `cursor` for the next page; `get_` tools return the details.
 - Forms, submissions, and webhooks include `dashboardUrl`, their page on formbrew.com.
@@ -419,6 +419,7 @@ Failed deliveries are retried like any other. Autoresponders never answer a test
 | `401` with `AGENT_CONNECTION_REVOKED` | You or a workspace owner disconnected the agent, or it lost every workspace. Connect again. |
 | `401` with `AGENT_CONNECTION_EXPIRED` | The connection reached the expiration date you chose. Connect again to choose its workspaces and access. |
 | `403` with `AGENT_CONNECTION_WORKSPACE_MISMATCH` | The client's `X-Workspace-ID` header names a workspace the connection doesn't reach. Use one that `whoami` lists, or remove the header. |
+| `404` with `FORM_ARCHIVED` | The form is archived. `restore_form` brings it back, deactivated, and `set_form_status` activates it. Connections without `forms:restore` on the form get `NOT_FOUND` instead. |
 | `400` with `WORKSPACE_REQUIRED` | The connection reaches several workspaces. Pass `workspace` with one of those in `details.workspaces`. |
 | `409` with `NO_WORKSPACE` | You have no workspace yet. The agent creates one with `create_workspace`, then passes its ID as `workspace`. |
 | The consent page says there's no workspace to connect | The owners of your workspaces turned off connections for members. Ask one of them to turn it on, or to connect the app. |

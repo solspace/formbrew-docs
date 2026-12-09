@@ -43280,6 +43280,7 @@
                             "enum": [
                               "AutoresponderResponseFieldNotEmail",
                               "AutoresponderResponseFieldRemoved",
+                              "FieldLabelDuplicated",
                               "OwnerNotificationReplyToNotEmail",
                               "OwnerNotificationReplyToRemoved"
                             ]
@@ -43295,6 +43296,7 @@
                             "type": "string",
                             "enum": [
                               "autoresponder",
+                              "fields",
                               "owner_notifications"
                             ]
                           },
@@ -52439,6 +52441,7 @@
                             "enum": [
                               "AutoresponderResponseFieldNotEmail",
                               "AutoresponderResponseFieldRemoved",
+                              "FieldLabelDuplicated",
                               "OwnerNotificationReplyToNotEmail",
                               "OwnerNotificationReplyToRemoved"
                             ]
@@ -52454,6 +52457,7 @@
                             "type": "string",
                             "enum": [
                               "autoresponder",
+                              "fields",
                               "owner_notifications"
                             ]
                           },
@@ -57313,6 +57317,7 @@
                             "enum": [
                               "AutoresponderResponseFieldNotEmail",
                               "AutoresponderResponseFieldRemoved",
+                              "FieldLabelDuplicated",
                               "OwnerNotificationReplyToNotEmail",
                               "OwnerNotificationReplyToRemoved"
                             ]
@@ -57328,6 +57333,7 @@
                             "type": "string",
                             "enum": [
                               "autoresponder",
+                              "fields",
                               "owner_notifications"
                             ]
                           },
@@ -63189,6 +63195,7 @@
                             "enum": [
                               "AutoresponderResponseFieldNotEmail",
                               "AutoresponderResponseFieldRemoved",
+                              "FieldLabelDuplicated",
                               "OwnerNotificationReplyToNotEmail",
                               "OwnerNotificationReplyToRemoved"
                             ]
@@ -63204,6 +63211,7 @@
                             "type": "string",
                             "enum": [
                               "autoresponder",
+                              "fields",
                               "owner_notifications"
                             ]
                           },
@@ -65605,6 +65613,7 @@
                             "enum": [
                               "AutoresponderResponseFieldNotEmail",
                               "AutoresponderResponseFieldRemoved",
+                              "FieldLabelDuplicated",
                               "OwnerNotificationReplyToNotEmail",
                               "OwnerNotificationReplyToRemoved"
                             ]
@@ -65620,6 +65629,7 @@
                             "type": "string",
                             "enum": [
                               "autoresponder",
+                              "fields",
                               "owner_notifications"
                             ]
                           },
@@ -66154,7 +66164,7 @@
                 "type": "object",
                 "properties": {
                   "expiresAt": {
-                    "description": "When the token stops working, as an ISO 8601 date and time. Never, if left out.",
+                    "description": "When the token stops working, as an ISO 8601 date and time in the future. Never, if left out.",
                     "anyOf": [
                       {
                         "type": "string",
