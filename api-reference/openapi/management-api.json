@@ -66949,6 +66949,15 @@
           },
           {
             "schema": {
+              "description": "Only submissions sent from this website origin, such as https://www.example.com. A submission keeps the site it came from, not the page.",
+              "type": "string"
+            },
+            "in": "query",
+            "name": "origin",
+            "description": "Only submissions sent from this website origin, such as https://www.example.com. A submission keeps the site it came from, not the page."
+          },
+          {
+            "schema": {
               "description": "Text the submitted values contain, ignoring case.",
               "type": "string",
               "minLength": 1,
@@ -67595,6 +67604,15 @@
             "in": "query",
             "name": "includeTrash",
             "description": "Include submissions in trash. A management token sees only those it moved to trash itself."
+          },
+          {
+            "schema": {
+              "description": "Only submissions sent from this website origin, such as https://www.example.com. A submission keeps the site it came from, not the page.",
+              "type": "string"
+            },
+            "in": "query",
+            "name": "origin",
+            "description": "Only submissions sent from this website origin, such as https://www.example.com. A submission keeps the site it came from, not the page."
           },
           {
             "schema": {

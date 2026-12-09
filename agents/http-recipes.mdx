@@ -212,7 +212,7 @@ curl "$FORMBREW_API/submissions/search?q=pricing&from=2026-11-01T00:00:00Z&limit
   --header "X-Workspace-ID: $FORMBREW_WORKSPACE_ID"
 ```
 
-`q` matches submitted values regardless of case. `from` and `to` limit when submissions were received, and `formId` and `status` narrow the search further. Pass `data.nextCursor` as `cursor` for the next page. Trash, spam, and submissions whose checks are still running are left out unless you add `includeTrash=true`, `includeSpam=true`, or `includePending=true`. With `includeTrash=true`, a token finds only the submissions it moved to trash itself.
+`q` matches submitted values regardless of case. `from` and `to` limit when submissions were received, and `formId`, `status`, and `origin`, the website a submission was sent from, narrow the search further. Pass `data.nextCursor` as `cursor` for the next page. Trash, spam, and submissions whose checks are still running are left out unless you add `includeTrash=true`, `includeSpam=true`, or `includePending=true`. With `includeTrash=true`, a token finds only the submissions it moved to trash itself.
 
 Count submissions without reading them, per form, day, or status:
 

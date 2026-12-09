@@ -136,6 +136,7 @@ Both cover the workspace's non-archived forms on which you can read submissions,
 | `q` | Submitted values that contain this text, ignoring case. 1 to 200 characters. |
 | `status` | Only `NEW`, `REVIEWED`, `SPAM`, or `ARCHIVED` submissions. `SPAM` includes spam without `includeSpam`. |
 | `from`, `to` | Submissions received at or after `from`, and before `to`. |
+| `origin` | Only submissions sent from this website origin, such as `https://www.example.com`: scheme, host, and port, without a path. A submission keeps the site it came from, not the page. |
 | `agentInvoked` | `true` for submissions the visitor's browser reported an AI agent filled in through [WebMCP](/integrations/webmcp), `false` for the others. Browsers and page scripts can make this claim. |
 | `includeSpam`, `includePending`, `includeTrash` | `true` to include spam, submissions whose checks are still running, or trashed submissions. Each is left out by default. With `includeTrash`, a management token finds only the submissions it moved to trash itself. |
 | `test` | `true` for only [test submissions](/integrations/public-access#local-development-and-test-submissions), which are left out otherwise. |

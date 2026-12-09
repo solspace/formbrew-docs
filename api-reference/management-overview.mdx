@@ -97,6 +97,21 @@ Errors use the same envelope as the Public API:
 
 `details` is optional and lists the failing properties for request-schema failures. Request bodies are strict JSON objects, so unknown properties return `400` with `VALIDATION_ERROR`.
 
+When the workspace's plan doesn't include a feature, the error is `403` with `FEATURE_NOT_AVAILABLE`, and `details` names the `feature`, the workspace's `plan`, and the plans that include it in `availableOn`:
+
+```json
+{
+  "error": "FEATURE_NOT_AVAILABLE",
+  "message": "The Free plan doesn't include success redirect URLs; Indie, Pro and Scale do.",
+  "details": {
+    "availableOn": ["Indie", "Pro", "Scale"],
+    "feature": "success_redirect",
+    "plan": "Free"
+  },
+  "requestId": "3ce11e0f-a68a-4130-8d31-b925903efa1f"
+}
+```
+
 ### Pagination
 
 List operations return complete, unpaginated arrays, with these exceptions:
