@@ -129,7 +129,7 @@ Report permission errors to the user with the missing actions, and tell them whe
 
 ## Review activity
 
-Owners and administrators can review changes in **Activity**. Each entry shows the person who made the change or, for token changes, the token's name and prefix and the person who issued it. Attribution remains after a token is revoked. Activity includes changes to forms (including spam protection), fields, form versions, email settings, notification recipients, webhooks (with the URL's host, never the full URL), public form tokens, management tokens, and submissions (status, notes, trash, restore, and permanent deletion, never their contents). Denied requests aren't listed.
+Owners and administrators can review changes in **Activity**. Each entry shows the person who made the change or, for token changes, the token's name and prefix and the person who issued it. For changes made through an agent connection, the entry's `actor.managementToken.agentConnection` names the connection's ID, name, and app. Attribution remains after a token is revoked. Activity includes changes to forms (including spam protection), fields, form versions, email settings, notification recipients, webhooks (with the URL's host, never the full URL), public form tokens, management tokens, and submissions (status, notes, trash, restore, and permanent deletion, never their contents). Denied requests aren't listed.
 
 ## Form versions
 

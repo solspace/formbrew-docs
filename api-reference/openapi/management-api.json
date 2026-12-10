@@ -18568,6 +18568,36 @@
                                       {
                                         "type": "object",
                                         "properties": {
+                                          "agentConnection": {
+                                            "anyOf": [
+                                              {
+                                                "type": "object",
+                                                "properties": {
+                                                  "clientName": {
+                                                    "type": "string",
+                                                    "description": "The app's name, such as Claude."
+                                                  },
+                                                  "id": {
+                                                    "type": "string"
+                                                  },
+                                                  "name": {
+                                                    "type": "string",
+                                                    "description": "The connection's name."
+                                                  }
+                                                },
+                                                "required": [
+                                                  "clientName",
+                                                  "id",
+                                                  "name"
+                                                ],
+                                                "additionalProperties": false
+                                              },
+                                              {
+                                                "type": "null"
+                                              }
+                                            ],
+                                            "description": "The agent connection the token belongs to. Null for a static token."
+                                          },
                                           "id": {
                                             "type": "string"
                                           },
@@ -18585,6 +18615,7 @@
                                           }
                                         },
                                         "required": [
+                                          "agentConnection",
                                           "id",
                                           "name",
                                           "prefix"
@@ -48818,6 +48849,36 @@
                                       {
                                         "type": "object",
                                         "properties": {
+                                          "agentConnection": {
+                                            "anyOf": [
+                                              {
+                                                "type": "object",
+                                                "properties": {
+                                                  "clientName": {
+                                                    "type": "string",
+                                                    "description": "The app's name, such as Claude."
+                                                  },
+                                                  "id": {
+                                                    "type": "string"
+                                                  },
+                                                  "name": {
+                                                    "type": "string",
+                                                    "description": "The connection's name."
+                                                  }
+                                                },
+                                                "required": [
+                                                  "clientName",
+                                                  "id",
+                                                  "name"
+                                                ],
+                                                "additionalProperties": false
+                                              },
+                                              {
+                                                "type": "null"
+                                              }
+                                            ],
+                                            "description": "The agent connection the token belongs to. Null for a static token."
+                                          },
                                           "id": {
                                             "type": "string"
                                           },
@@ -48835,6 +48896,7 @@
                                           }
                                         },
                                         "required": [
+                                          "agentConnection",
                                           "id",
                                           "name",
                                           "prefix"
@@ -49444,6 +49506,36 @@
                                 {
                                   "type": "object",
                                   "properties": {
+                                    "agentConnection": {
+                                      "anyOf": [
+                                        {
+                                          "type": "object",
+                                          "properties": {
+                                            "clientName": {
+                                              "type": "string",
+                                              "description": "The app's name, such as Claude."
+                                            },
+                                            "id": {
+                                              "type": "string"
+                                            },
+                                            "name": {
+                                              "type": "string",
+                                              "description": "The connection's name."
+                                            }
+                                          },
+                                          "required": [
+                                            "clientName",
+                                            "id",
+                                            "name"
+                                          ],
+                                          "additionalProperties": false
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ],
+                                      "description": "The agent connection the token belongs to. Null for a static token."
+                                    },
                                     "id": {
                                       "type": "string"
                                     },
@@ -49461,6 +49553,7 @@
                                     }
                                   },
                                   "required": [
+                                    "agentConnection",
                                     "id",
                                     "name",
                                     "prefix"
@@ -68746,6 +68839,36 @@
                                   {
                                     "type": "object",
                                     "properties": {
+                                      "agentConnection": {
+                                        "anyOf": [
+                                          {
+                                            "type": "object",
+                                            "properties": {
+                                              "clientName": {
+                                                "type": "string",
+                                                "description": "The app's name, such as Claude."
+                                              },
+                                              "id": {
+                                                "type": "string"
+                                              },
+                                              "name": {
+                                                "type": "string",
+                                                "description": "The connection's name."
+                                              }
+                                            },
+                                            "required": [
+                                              "clientName",
+                                              "id",
+                                              "name"
+                                            ],
+                                            "additionalProperties": false
+                                          },
+                                          {
+                                            "type": "null"
+                                          }
+                                        ],
+                                        "description": "The agent connection the token belongs to. Null for a static token."
+                                      },
                                       "id": {
                                         "type": "string"
                                       },
@@ -68763,6 +68886,7 @@
                                       }
                                     },
                                     "required": [
+                                      "agentConnection",
                                       "id",
                                       "name",
                                       "prefix"
@@ -69303,6 +69427,36 @@
                                   {
                                     "type": "object",
                                     "properties": {
+                                      "agentConnection": {
+                                        "anyOf": [
+                                          {
+                                            "type": "object",
+                                            "properties": {
+                                              "clientName": {
+                                                "type": "string",
+                                                "description": "The app's name, such as Claude."
+                                              },
+                                              "id": {
+                                                "type": "string"
+                                              },
+                                              "name": {
+                                                "type": "string",
+                                                "description": "The connection's name."
+                                              }
+                                            },
+                                            "required": [
+                                              "clientName",
+                                              "id",
+                                              "name"
+                                            ],
+                                            "additionalProperties": false
+                                          },
+                                          {
+                                            "type": "null"
+                                          }
+                                        ],
+                                        "description": "The agent connection the token belongs to. Null for a static token."
+                                      },
                                       "id": {
                                         "type": "string"
                                       },
@@ -69320,6 +69474,7 @@
                                       }
                                     },
                                     "required": [
+                                      "agentConnection",
                                       "id",
                                       "name",
                                       "prefix"
