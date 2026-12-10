@@ -86,7 +86,7 @@ Every token can read the workspace's plan and limits with `GET /entitlements`, a
 
 ## Retries and idempotency
 
-Send an `Idempotency-Key` header when you create a form, a field, or a public form token. Generate a new random key, such as a UUID, for each new resource, and reuse it only when you retry the same request.
+Send an `Idempotency-Key` header when you create or duplicate a form, or create a field or a public form token. Generate a new random key, such as a UUID, for each new resource, and reuse it only when you retry the same request.
 
 - Formbrew keeps each key for 24 hours.
 - A key is scoped to the token, the workspace, and the operation. Other tokens and people can't collide with it.
@@ -136,6 +136,10 @@ Owners and administrators can review changes in **Activity**. Each entry shows t
 Every change to a form's fields, settings, or allowed origins saves a numbered version, attributed to the person who made it, or to the token and the person who issued it. `GET /forms/{formId}/versions` lists them, newest first, with what each one changed. `POST /forms/{formId}/versions/{number}/restore` saves an earlier version again as a new version, so a mistake can be undone.
 
 Restoring needs `forms:edit`. It also needs `forms:origins` when the version's allowed origins differ from the current ones, and `security:edit` when its honeypot input name differs. Like a definition save, removing or retyping the field that email settings use needs `email:edit`. If the restore removes or retypes fields or drops allowed origins, tell the user what it changes first, and wait for their answer. See [Undo a form change](/agents/http-recipes#undo-a-form-change).
+
+## Duplicate a form
+
+`POST /forms/{formId}/duplicate` copies a form into a new, active form in the token's workspace, with its own version history. It needs `forms:read` on the original and the **Create forms** permission with `forms:edit` on the forms the token creates. The copy gets the original's fields, layout, and settings, and its email settings when the token holds `email:read` on the original and `email:read` and `email:edit` on the forms it creates. Allowed origins, notification recipients, webhooks, public form tokens, and the success redirect URL stay with the original. Each thing left out, including features the workspace's plan doesn't include, is a `FormCopyLeftOut` warning in the response. Pass `name` to name the copy; otherwise it's the original's name followed by "(copy)". A token can't copy a form into another workspace: `workspaceId` must be its own.
 
 ## Email and spam protection
 

@@ -32131,6 +32131,2619 @@
         }
       }
     },
+    "/management/v1/forms/{formId}/duplicate": {
+      "post": {
+        "operationId": "duplicateForm",
+        "summary": "Duplicate a form",
+        "tags": [
+          "Forms"
+        ],
+        "description": "Copies a form's fields, layout, settings and email texts into a new form, in the same workspace or, for a signed-in person, another one they can edit in. Allowed origins, notification recipients, webhooks and public form tokens aren't copied. Warnings name anything else left out.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "description": "The copy's name. Default: the original's name with “(copy)” after it.",
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "workspaceId": {
+                    "description": "The workspace to put the copy in: one you can create forms in. Default: the original's workspace.",
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "in": "path",
+            "name": "formId",
+            "required": true
+          },
+          {
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Immutable workspace ID"
+            },
+            "in": "header",
+            "name": "x-workspace-id",
+            "required": true,
+            "description": "Immutable workspace ID"
+          },
+          {
+            "schema": {
+              "description": "Client-generated key that makes retries of this create safe for 24 hours. Reusing a key with a different request returns 422.",
+              "type": "string",
+              "pattern": "^[\\x21-\\x7E]{1,255}$"
+            },
+            "in": "header",
+            "name": "idempotency-key",
+            "description": "Client-generated key that makes retries of this create safe for 24 hours. Reusing a key with a different request returns 422."
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "form": {
+                          "type": "object",
+                          "properties": {
+                            "allowedOrigins": {
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              }
+                            },
+                            "archivedAt": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "createdAt": {
+                              "type": "string"
+                            },
+                            "fields": {
+                              "type": "array",
+                              "items": {
+                                "anyOf": [
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "columnIndex": {
+                                        "type": "integer",
+                                        "minimum": -9007199254740991,
+                                        "maximum": 9007199254740991
+                                      },
+                                      "createdAt": {
+                                        "type": "string"
+                                      },
+                                      "formId": {
+                                        "type": "string"
+                                      },
+                                      "helpText": {
+                                        "type": [
+                                          "string",
+                                          "null"
+                                        ]
+                                      },
+                                      "id": {
+                                        "type": "string"
+                                      },
+                                      "key": {
+                                        "type": "string"
+                                      },
+                                      "label": {
+                                        "type": "string"
+                                      },
+                                      "placeholder": {
+                                        "type": [
+                                          "string",
+                                          "null"
+                                        ]
+                                      },
+                                      "rowIndex": {
+                                        "type": "integer",
+                                        "minimum": -9007199254740991,
+                                        "maximum": 9007199254740991
+                                      },
+                                      "updatedAt": {
+                                        "type": "string"
+                                      },
+                                      "required": {
+                                        "type": "boolean"
+                                      },
+                                      "configJson": {
+                                        "anyOf": [
+                                          {
+                                            "type": "object",
+                                            "properties": {
+                                              "multiline": {
+                                                "type": "boolean",
+                                                "description": "true for a multi-line text box (a textarea)."
+                                              }
+                                            },
+                                            "required": [
+                                              "multiline"
+                                            ],
+                                            "additionalProperties": false
+                                          },
+                                          {
+                                            "type": "null"
+                                          }
+                                        ],
+                                        "description": "null for a single-line text box, or {\"multiline\": true}."
+                                      },
+                                      "type": {
+                                        "type": "string",
+                                        "const": "TEXT",
+                                        "description": "A text box, single-line unless configJson is {\"multiline\": true}."
+                                      },
+                                      "validationJson": {
+                                        "anyOf": [
+                                          {
+                                            "type": "object",
+                                            "properties": {
+                                              "maxLength": {
+                                                "description": "Most characters allowed, up to 10,000.",
+                                                "type": "integer",
+                                                "minimum": 0,
+                                                "maximum": 10000
+                                              },
+                                              "minLength": {
+                                                "description": "Fewest characters allowed.",
+                                                "type": "integer",
+                                                "minimum": 0,
+                                                "maximum": 10000
+                                              }
+                                            },
+                                            "additionalProperties": false
+                                          },
+                                          {
+                                            "type": "null"
+                                          }
+                                        ],
+                                        "description": "Length rules, or null for none."
+                                      }
+                                    },
+                                    "required": [
+                                      "columnIndex",
+                                      "createdAt",
+                                      "formId",
+                                      "helpText",
+                                      "id",
+                                      "key",
+                                      "label",
+                                      "placeholder",
+                                      "rowIndex",
+                                      "updatedAt",
+                                      "required",
+                                      "configJson",
+                                      "type",
+                                      "validationJson"
+                                    ],
+                                    "additionalProperties": false
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "columnIndex": {
+                                        "type": "integer",
+                                        "minimum": -9007199254740991,
+                                        "maximum": 9007199254740991
+                                      },
+                                      "createdAt": {
+                                        "type": "string"
+                                      },
+                                      "formId": {
+                                        "type": "string"
+                                      },
+                                      "helpText": {
+                                        "type": [
+                                          "string",
+                                          "null"
+                                        ]
+                                      },
+                                      "id": {
+                                        "type": "string"
+                                      },
+                                      "key": {
+                                        "type": "string"
+                                      },
+                                      "label": {
+                                        "type": "string"
+                                      },
+                                      "placeholder": {
+                                        "type": [
+                                          "string",
+                                          "null"
+                                        ]
+                                      },
+                                      "rowIndex": {
+                                        "type": "integer",
+                                        "minimum": -9007199254740991,
+                                        "maximum": 9007199254740991
+                                      },
+                                      "updatedAt": {
+                                        "type": "string"
+                                      },
+                                      "required": {
+                                        "type": "boolean"
+                                      },
+                                      "configJson": {
+                                        "type": "null",
+                                        "description": "Always null."
+                                      },
+                                      "type": {
+                                        "type": "string",
+                                        "const": "EMAIL",
+                                        "description": "An email address."
+                                      },
+                                      "validationJson": {
+                                        "anyOf": [
+                                          {
+                                            "type": "object",
+                                            "properties": {
+                                              "maxLength": {
+                                                "description": "Most characters allowed, up to 10,000.",
+                                                "type": "integer",
+                                                "minimum": 0,
+                                                "maximum": 10000
+                                              },
+                                              "minLength": {
+                                                "description": "Fewest characters allowed.",
+                                                "type": "integer",
+                                                "minimum": 0,
+                                                "maximum": 10000
+                                              }
+                                            },
+                                            "additionalProperties": false
+                                          },
+                                          {
+                                            "type": "null"
+                                          }
+                                        ],
+                                        "description": "Length rules, or null for none."
+                                      }
+                                    },
+                                    "required": [
+                                      "columnIndex",
+                                      "createdAt",
+                                      "formId",
+                                      "helpText",
+                                      "id",
+                                      "key",
+                                      "label",
+                                      "placeholder",
+                                      "rowIndex",
+                                      "updatedAt",
+                                      "required",
+                                      "configJson",
+                                      "type",
+                                      "validationJson"
+                                    ],
+                                    "additionalProperties": false
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "columnIndex": {
+                                        "type": "integer",
+                                        "minimum": -9007199254740991,
+                                        "maximum": 9007199254740991
+                                      },
+                                      "createdAt": {
+                                        "type": "string"
+                                      },
+                                      "formId": {
+                                        "type": "string"
+                                      },
+                                      "helpText": {
+                                        "type": [
+                                          "string",
+                                          "null"
+                                        ]
+                                      },
+                                      "id": {
+                                        "type": "string"
+                                      },
+                                      "key": {
+                                        "type": "string"
+                                      },
+                                      "label": {
+                                        "type": "string"
+                                      },
+                                      "placeholder": {
+                                        "type": [
+                                          "string",
+                                          "null"
+                                        ]
+                                      },
+                                      "rowIndex": {
+                                        "type": "integer",
+                                        "minimum": -9007199254740991,
+                                        "maximum": 9007199254740991
+                                      },
+                                      "updatedAt": {
+                                        "type": "string"
+                                      },
+                                      "required": {
+                                        "type": "boolean"
+                                      },
+                                      "configJson": {
+                                        "type": "null",
+                                        "description": "Always null."
+                                      },
+                                      "type": {
+                                        "type": "string",
+                                        "const": "NUMBER",
+                                        "description": "A number."
+                                      },
+                                      "validationJson": {
+                                        "anyOf": [
+                                          {
+                                            "type": "object",
+                                            "properties": {
+                                              "allowNegative": {
+                                                "description": "false refuses numbers below zero.",
+                                                "type": "boolean"
+                                              },
+                                              "integer": {
+                                                "description": "true accepts whole numbers only.",
+                                                "type": "boolean"
+                                              },
+                                              "max": {
+                                                "description": "Largest number allowed.",
+                                                "type": "number"
+                                              },
+                                              "maxDecimalPlaces": {
+                                                "description": "Most digits after the decimal point, 0 to 15.",
+                                                "type": "integer",
+                                                "minimum": 0,
+                                                "maximum": 15
+                                              },
+                                              "min": {
+                                                "description": "Smallest number allowed.",
+                                                "type": "number"
+                                              }
+                                            },
+                                            "additionalProperties": false
+                                          },
+                                          {
+                                            "type": "null"
+                                          }
+                                        ],
+                                        "description": "Number rules, or null for none."
+                                      }
+                                    },
+                                    "required": [
+                                      "columnIndex",
+                                      "createdAt",
+                                      "formId",
+                                      "helpText",
+                                      "id",
+                                      "key",
+                                      "label",
+                                      "placeholder",
+                                      "rowIndex",
+                                      "updatedAt",
+                                      "required",
+                                      "configJson",
+                                      "type",
+                                      "validationJson"
+                                    ],
+                                    "additionalProperties": false
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "columnIndex": {
+                                        "type": "integer",
+                                        "minimum": -9007199254740991,
+                                        "maximum": 9007199254740991
+                                      },
+                                      "createdAt": {
+                                        "type": "string"
+                                      },
+                                      "formId": {
+                                        "type": "string"
+                                      },
+                                      "helpText": {
+                                        "type": [
+                                          "string",
+                                          "null"
+                                        ]
+                                      },
+                                      "id": {
+                                        "type": "string"
+                                      },
+                                      "key": {
+                                        "type": "string"
+                                      },
+                                      "label": {
+                                        "type": "string"
+                                      },
+                                      "placeholder": {
+                                        "type": [
+                                          "string",
+                                          "null"
+                                        ]
+                                      },
+                                      "rowIndex": {
+                                        "type": "integer",
+                                        "minimum": -9007199254740991,
+                                        "maximum": 9007199254740991
+                                      },
+                                      "updatedAt": {
+                                        "type": "string"
+                                      },
+                                      "required": {
+                                        "type": "boolean"
+                                      },
+                                      "configJson": {
+                                        "type": "null",
+                                        "description": "Always null."
+                                      },
+                                      "type": {
+                                        "type": "string",
+                                        "const": "PHONE",
+                                        "description": "A phone number, in any format."
+                                      },
+                                      "validationJson": {
+                                        "anyOf": [
+                                          {
+                                            "type": "object",
+                                            "properties": {
+                                              "maxLength": {
+                                                "description": "Most characters allowed, up to 64.",
+                                                "type": "integer",
+                                                "minimum": 0,
+                                                "maximum": 64
+                                              },
+                                              "minLength": {
+                                                "description": "Fewest characters allowed.",
+                                                "type": "integer",
+                                                "minimum": 0,
+                                                "maximum": 64
+                                              }
+                                            },
+                                            "additionalProperties": false
+                                          },
+                                          {
+                                            "type": "null"
+                                          }
+                                        ],
+                                        "description": "Length rules, up to 64 characters, or null for none."
+                                      }
+                                    },
+                                    "required": [
+                                      "columnIndex",
+                                      "createdAt",
+                                      "formId",
+                                      "helpText",
+                                      "id",
+                                      "key",
+                                      "label",
+                                      "placeholder",
+                                      "rowIndex",
+                                      "updatedAt",
+                                      "required",
+                                      "configJson",
+                                      "type",
+                                      "validationJson"
+                                    ],
+                                    "additionalProperties": false
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "columnIndex": {
+                                        "type": "integer",
+                                        "minimum": -9007199254740991,
+                                        "maximum": 9007199254740991
+                                      },
+                                      "createdAt": {
+                                        "type": "string"
+                                      },
+                                      "formId": {
+                                        "type": "string"
+                                      },
+                                      "helpText": {
+                                        "type": [
+                                          "string",
+                                          "null"
+                                        ]
+                                      },
+                                      "id": {
+                                        "type": "string"
+                                      },
+                                      "key": {
+                                        "type": "string"
+                                      },
+                                      "label": {
+                                        "type": "string"
+                                      },
+                                      "placeholder": {
+                                        "type": [
+                                          "string",
+                                          "null"
+                                        ]
+                                      },
+                                      "rowIndex": {
+                                        "type": "integer",
+                                        "minimum": -9007199254740991,
+                                        "maximum": 9007199254740991
+                                      },
+                                      "updatedAt": {
+                                        "type": "string"
+                                      },
+                                      "required": {
+                                        "type": "boolean"
+                                      },
+                                      "configJson": {
+                                        "type": "null",
+                                        "description": "Always null."
+                                      },
+                                      "type": {
+                                        "type": "string",
+                                        "const": "WEBSITE",
+                                        "description": "A website address, starting with http:// or https://."
+                                      },
+                                      "validationJson": {
+                                        "anyOf": [
+                                          {
+                                            "type": "object",
+                                            "properties": {
+                                              "httpsOnly": {
+                                                "description": "true accepts only https:// addresses.",
+                                                "type": "boolean"
+                                              },
+                                              "maxLength": {
+                                                "description": "Most characters allowed, up to 10,000.",
+                                                "type": "integer",
+                                                "minimum": 0,
+                                                "maximum": 10000
+                                              },
+                                              "minLength": {
+                                                "description": "Fewest characters allowed.",
+                                                "type": "integer",
+                                                "minimum": 0,
+                                                "maximum": 10000
+                                              }
+                                            },
+                                            "additionalProperties": false
+                                          },
+                                          {
+                                            "type": "null"
+                                          }
+                                        ],
+                                        "description": "Website rules, or null for none."
+                                      }
+                                    },
+                                    "required": [
+                                      "columnIndex",
+                                      "createdAt",
+                                      "formId",
+                                      "helpText",
+                                      "id",
+                                      "key",
+                                      "label",
+                                      "placeholder",
+                                      "rowIndex",
+                                      "updatedAt",
+                                      "required",
+                                      "configJson",
+                                      "type",
+                                      "validationJson"
+                                    ],
+                                    "additionalProperties": false
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "columnIndex": {
+                                        "type": "integer",
+                                        "minimum": -9007199254740991,
+                                        "maximum": 9007199254740991
+                                      },
+                                      "createdAt": {
+                                        "type": "string"
+                                      },
+                                      "formId": {
+                                        "type": "string"
+                                      },
+                                      "helpText": {
+                                        "type": [
+                                          "string",
+                                          "null"
+                                        ]
+                                      },
+                                      "id": {
+                                        "type": "string"
+                                      },
+                                      "key": {
+                                        "type": "string"
+                                      },
+                                      "label": {
+                                        "type": "string"
+                                      },
+                                      "placeholder": {
+                                        "type": [
+                                          "string",
+                                          "null"
+                                        ]
+                                      },
+                                      "rowIndex": {
+                                        "type": "integer",
+                                        "minimum": -9007199254740991,
+                                        "maximum": 9007199254740991
+                                      },
+                                      "updatedAt": {
+                                        "type": "string"
+                                      },
+                                      "required": {
+                                        "type": "boolean"
+                                      },
+                                      "configJson": {
+                                        "type": "null",
+                                        "description": "Always null."
+                                      },
+                                      "type": {
+                                        "type": "string",
+                                        "const": "CHECKBOX",
+                                        "description": "One checkbox, such as agreeing to terms."
+                                      },
+                                      "validationJson": {
+                                        "type": "null",
+                                        "description": "Always null."
+                                      }
+                                    },
+                                    "required": [
+                                      "columnIndex",
+                                      "createdAt",
+                                      "formId",
+                                      "helpText",
+                                      "id",
+                                      "key",
+                                      "label",
+                                      "placeholder",
+                                      "rowIndex",
+                                      "updatedAt",
+                                      "required",
+                                      "configJson",
+                                      "type",
+                                      "validationJson"
+                                    ],
+                                    "additionalProperties": false
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "columnIndex": {
+                                        "type": "integer",
+                                        "minimum": -9007199254740991,
+                                        "maximum": 9007199254740991
+                                      },
+                                      "createdAt": {
+                                        "type": "string"
+                                      },
+                                      "formId": {
+                                        "type": "string"
+                                      },
+                                      "helpText": {
+                                        "type": [
+                                          "string",
+                                          "null"
+                                        ]
+                                      },
+                                      "id": {
+                                        "type": "string"
+                                      },
+                                      "key": {
+                                        "type": "string"
+                                      },
+                                      "label": {
+                                        "type": "string"
+                                      },
+                                      "placeholder": {
+                                        "type": [
+                                          "string",
+                                          "null"
+                                        ]
+                                      },
+                                      "rowIndex": {
+                                        "type": "integer",
+                                        "minimum": -9007199254740991,
+                                        "maximum": 9007199254740991
+                                      },
+                                      "updatedAt": {
+                                        "type": "string"
+                                      },
+                                      "required": {
+                                        "type": "boolean"
+                                      },
+                                      "configJson": {
+                                        "type": "object",
+                                        "properties": {
+                                          "options": {
+                                            "minItems": 1,
+                                            "type": "array",
+                                            "items": {
+                                              "type": "object",
+                                              "properties": {
+                                                "id": {
+                                                  "type": "string",
+                                                  "minLength": 1,
+                                                  "description": "Stable ID of the option, unique in the field. Keep it when editing."
+                                                },
+                                                "label": {
+                                                  "type": "string",
+                                                  "minLength": 1,
+                                                  "description": "The text people see."
+                                                },
+                                                "value": {
+                                                  "type": "string",
+                                                  "minLength": 1,
+                                                  "description": "What submissions store when this option is chosen. Unique in the field."
+                                                }
+                                              },
+                                              "required": [
+                                                "id",
+                                                "label",
+                                                "value"
+                                              ],
+                                              "additionalProperties": false
+                                            },
+                                            "description": "The choices, in the order people see them."
+                                          },
+                                          "reservedValues": {
+                                            "description": "Every value this field's options have used, so a new option never takes an old one's value. When given, it includes every current value.",
+                                            "type": "array",
+                                            "items": {
+                                              "type": "string",
+                                              "minLength": 1
+                                            }
+                                          }
+                                        },
+                                        "required": [
+                                          "options"
+                                        ],
+                                        "additionalProperties": false,
+                                        "description": "The options people tick."
+                                      },
+                                      "type": {
+                                        "type": "string",
+                                        "const": "CHECKBOX_GROUP",
+                                        "description": "Checkboxes: people tick any of the options in configJson."
+                                      },
+                                      "validationJson": {
+                                        "anyOf": [
+                                          {
+                                            "type": "object",
+                                            "properties": {
+                                              "maxSelections": {
+                                                "description": "Most options a person may tick.",
+                                                "type": "integer",
+                                                "minimum": 0,
+                                                "maximum": 9007199254740991
+                                              },
+                                              "minSelections": {
+                                                "description": "Fewest options a person must tick.",
+                                                "type": "integer",
+                                                "minimum": 0,
+                                                "maximum": 9007199254740991
+                                              }
+                                            },
+                                            "additionalProperties": false
+                                          },
+                                          {
+                                            "type": "null"
+                                          }
+                                        ],
+                                        "description": "How many options may be ticked, or null for any number."
+                                      }
+                                    },
+                                    "required": [
+                                      "columnIndex",
+                                      "createdAt",
+                                      "formId",
+                                      "helpText",
+                                      "id",
+                                      "key",
+                                      "label",
+                                      "placeholder",
+                                      "rowIndex",
+                                      "updatedAt",
+                                      "required",
+                                      "configJson",
+                                      "type",
+                                      "validationJson"
+                                    ],
+                                    "additionalProperties": false
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "columnIndex": {
+                                        "type": "integer",
+                                        "minimum": -9007199254740991,
+                                        "maximum": 9007199254740991
+                                      },
+                                      "createdAt": {
+                                        "type": "string"
+                                      },
+                                      "formId": {
+                                        "type": "string"
+                                      },
+                                      "helpText": {
+                                        "type": [
+                                          "string",
+                                          "null"
+                                        ]
+                                      },
+                                      "id": {
+                                        "type": "string"
+                                      },
+                                      "key": {
+                                        "type": "string"
+                                      },
+                                      "label": {
+                                        "type": "string"
+                                      },
+                                      "placeholder": {
+                                        "type": [
+                                          "string",
+                                          "null"
+                                        ]
+                                      },
+                                      "rowIndex": {
+                                        "type": "integer",
+                                        "minimum": -9007199254740991,
+                                        "maximum": 9007199254740991
+                                      },
+                                      "updatedAt": {
+                                        "type": "string"
+                                      },
+                                      "required": {
+                                        "type": "boolean"
+                                      },
+                                      "configJson": {
+                                        "type": "object",
+                                        "properties": {
+                                          "options": {
+                                            "minItems": 1,
+                                            "type": "array",
+                                            "items": {
+                                              "type": "object",
+                                              "properties": {
+                                                "id": {
+                                                  "type": "string",
+                                                  "minLength": 1,
+                                                  "description": "Stable ID of the option, unique in the field. Keep it when editing."
+                                                },
+                                                "label": {
+                                                  "type": "string",
+                                                  "minLength": 1,
+                                                  "description": "The text people see."
+                                                },
+                                                "value": {
+                                                  "type": "string",
+                                                  "minLength": 1,
+                                                  "description": "What submissions store when this option is chosen. Unique in the field."
+                                                }
+                                              },
+                                              "required": [
+                                                "id",
+                                                "label",
+                                                "value"
+                                              ],
+                                              "additionalProperties": false
+                                            },
+                                            "description": "The choices, in the order people see them."
+                                          },
+                                          "reservedValues": {
+                                            "description": "Every value this field's options have used, so a new option never takes an old one's value. When given, it includes every current value.",
+                                            "type": "array",
+                                            "items": {
+                                              "type": "string",
+                                              "minLength": 1
+                                            }
+                                          }
+                                        },
+                                        "required": [
+                                          "options"
+                                        ],
+                                        "additionalProperties": false,
+                                        "description": "The options people pick from."
+                                      },
+                                      "type": {
+                                        "type": "string",
+                                        "const": "RADIO_GROUP",
+                                        "description": "Radio buttons: people pick one of the options in configJson."
+                                      },
+                                      "validationJson": {
+                                        "type": "null",
+                                        "description": "Always null."
+                                      }
+                                    },
+                                    "required": [
+                                      "columnIndex",
+                                      "createdAt",
+                                      "formId",
+                                      "helpText",
+                                      "id",
+                                      "key",
+                                      "label",
+                                      "placeholder",
+                                      "rowIndex",
+                                      "updatedAt",
+                                      "required",
+                                      "configJson",
+                                      "type",
+                                      "validationJson"
+                                    ],
+                                    "additionalProperties": false
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "columnIndex": {
+                                        "type": "integer",
+                                        "minimum": -9007199254740991,
+                                        "maximum": 9007199254740991
+                                      },
+                                      "createdAt": {
+                                        "type": "string"
+                                      },
+                                      "formId": {
+                                        "type": "string"
+                                      },
+                                      "helpText": {
+                                        "type": [
+                                          "string",
+                                          "null"
+                                        ]
+                                      },
+                                      "id": {
+                                        "type": "string"
+                                      },
+                                      "key": {
+                                        "type": "string"
+                                      },
+                                      "label": {
+                                        "type": "string"
+                                      },
+                                      "placeholder": {
+                                        "type": [
+                                          "string",
+                                          "null"
+                                        ]
+                                      },
+                                      "rowIndex": {
+                                        "type": "integer",
+                                        "minimum": -9007199254740991,
+                                        "maximum": 9007199254740991
+                                      },
+                                      "updatedAt": {
+                                        "type": "string"
+                                      },
+                                      "required": {
+                                        "type": "boolean"
+                                      },
+                                      "configJson": {
+                                        "type": "object",
+                                        "properties": {
+                                          "options": {
+                                            "minItems": 1,
+                                            "type": "array",
+                                            "items": {
+                                              "type": "object",
+                                              "properties": {
+                                                "id": {
+                                                  "type": "string",
+                                                  "minLength": 1,
+                                                  "description": "Stable ID of the option, unique in the field. Keep it when editing."
+                                                },
+                                                "label": {
+                                                  "type": "string",
+                                                  "minLength": 1,
+                                                  "description": "The text people see."
+                                                },
+                                                "value": {
+                                                  "type": "string",
+                                                  "minLength": 1,
+                                                  "description": "What submissions store when this option is chosen. Unique in the field."
+                                                }
+                                              },
+                                              "required": [
+                                                "id",
+                                                "label",
+                                                "value"
+                                              ],
+                                              "additionalProperties": false
+                                            },
+                                            "description": "The choices, in the order people see them."
+                                          },
+                                          "reservedValues": {
+                                            "description": "Every value this field's options have used, so a new option never takes an old one's value. When given, it includes every current value.",
+                                            "type": "array",
+                                            "items": {
+                                              "type": "string",
+                                              "minLength": 1
+                                            }
+                                          }
+                                        },
+                                        "required": [
+                                          "options"
+                                        ],
+                                        "additionalProperties": false,
+                                        "description": "The options people pick from."
+                                      },
+                                      "type": {
+                                        "type": "string",
+                                        "const": "SELECT",
+                                        "description": "A dropdown: people pick one of the options in configJson."
+                                      },
+                                      "validationJson": {
+                                        "type": "null",
+                                        "description": "Always null."
+                                      }
+                                    },
+                                    "required": [
+                                      "columnIndex",
+                                      "createdAt",
+                                      "formId",
+                                      "helpText",
+                                      "id",
+                                      "key",
+                                      "label",
+                                      "placeholder",
+                                      "rowIndex",
+                                      "updatedAt",
+                                      "required",
+                                      "configJson",
+                                      "type",
+                                      "validationJson"
+                                    ],
+                                    "additionalProperties": false
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "columnIndex": {
+                                        "type": "integer",
+                                        "minimum": -9007199254740991,
+                                        "maximum": 9007199254740991
+                                      },
+                                      "createdAt": {
+                                        "type": "string"
+                                      },
+                                      "formId": {
+                                        "type": "string"
+                                      },
+                                      "helpText": {
+                                        "type": [
+                                          "string",
+                                          "null"
+                                        ]
+                                      },
+                                      "id": {
+                                        "type": "string"
+                                      },
+                                      "key": {
+                                        "type": "string"
+                                      },
+                                      "label": {
+                                        "type": "string"
+                                      },
+                                      "placeholder": {
+                                        "type": [
+                                          "string",
+                                          "null"
+                                        ]
+                                      },
+                                      "rowIndex": {
+                                        "type": "integer",
+                                        "minimum": -9007199254740991,
+                                        "maximum": 9007199254740991
+                                      },
+                                      "updatedAt": {
+                                        "type": "string"
+                                      },
+                                      "required": {
+                                        "type": "boolean"
+                                      },
+                                      "configJson": {
+                                        "type": "object",
+                                        "properties": {
+                                          "mode": {
+                                            "type": "string",
+                                            "enum": [
+                                              "date",
+                                              "time",
+                                              "both"
+                                            ],
+                                            "description": "What the field asks for: a date, a time, or both."
+                                          }
+                                        },
+                                        "required": [
+                                          "mode"
+                                        ],
+                                        "additionalProperties": false,
+                                        "description": "What the field asks for."
+                                      },
+                                      "type": {
+                                        "type": "string",
+                                        "const": "DATETIME",
+                                        "description": "A date, a time, or both, as configJson.mode says."
+                                      },
+                                      "validationJson": {
+                                        "type": "null",
+                                        "description": "Always null."
+                                      }
+                                    },
+                                    "required": [
+                                      "columnIndex",
+                                      "createdAt",
+                                      "formId",
+                                      "helpText",
+                                      "id",
+                                      "key",
+                                      "label",
+                                      "placeholder",
+                                      "rowIndex",
+                                      "updatedAt",
+                                      "required",
+                                      "configJson",
+                                      "type",
+                                      "validationJson"
+                                    ],
+                                    "additionalProperties": false
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "columnIndex": {
+                                        "type": "integer",
+                                        "minimum": -9007199254740991,
+                                        "maximum": 9007199254740991
+                                      },
+                                      "createdAt": {
+                                        "type": "string"
+                                      },
+                                      "formId": {
+                                        "type": "string"
+                                      },
+                                      "helpText": {
+                                        "type": [
+                                          "string",
+                                          "null"
+                                        ]
+                                      },
+                                      "id": {
+                                        "type": "string"
+                                      },
+                                      "key": {
+                                        "type": "string"
+                                      },
+                                      "label": {
+                                        "type": "string"
+                                      },
+                                      "placeholder": {
+                                        "type": [
+                                          "string",
+                                          "null"
+                                        ]
+                                      },
+                                      "rowIndex": {
+                                        "type": "integer",
+                                        "minimum": -9007199254740991,
+                                        "maximum": 9007199254740991
+                                      },
+                                      "updatedAt": {
+                                        "type": "string"
+                                      },
+                                      "required": {
+                                        "type": "boolean"
+                                      },
+                                      "configJson": {
+                                        "type": "object",
+                                        "properties": {
+                                          "categories": {
+                                            "minItems": 1,
+                                            "type": "array",
+                                            "items": {
+                                              "type": "string",
+                                              "enum": [
+                                                "images",
+                                                "pdf",
+                                                "documents",
+                                                "audio",
+                                                "video"
+                                              ]
+                                            },
+                                            "description": "The kinds of files accepted: images, pdf, documents, audio, video."
+                                          },
+                                          "maxFileBytes": {
+                                            "anyOf": [
+                                              {
+                                                "type": "integer",
+                                                "exclusiveMinimum": 0,
+                                                "maximum": 9007199254740991
+                                              },
+                                              {
+                                                "type": "null"
+                                              }
+                                            ],
+                                            "description": "Largest file in bytes, or null for the plan's limit."
+                                          },
+                                          "maxFiles": {
+                                            "type": "integer",
+                                            "minimum": 1,
+                                            "maximum": 20,
+                                            "description": "Most files one submission can attach here, 1 to 20."
+                                          }
+                                        },
+                                        "required": [
+                                          "categories",
+                                          "maxFileBytes",
+                                          "maxFiles"
+                                        ],
+                                        "additionalProperties": false,
+                                        "description": "Which files, and how many. Left out on create: one image, PDF or document."
+                                      },
+                                      "type": {
+                                        "type": "string",
+                                        "const": "FILE",
+                                        "description": "File uploads, on plans that include them."
+                                      },
+                                      "validationJson": {
+                                        "type": "null",
+                                        "description": "Always null."
+                                      }
+                                    },
+                                    "required": [
+                                      "columnIndex",
+                                      "createdAt",
+                                      "formId",
+                                      "helpText",
+                                      "id",
+                                      "key",
+                                      "label",
+                                      "placeholder",
+                                      "rowIndex",
+                                      "updatedAt",
+                                      "required",
+                                      "configJson",
+                                      "type",
+                                      "validationJson"
+                                    ],
+                                    "additionalProperties": false
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "columnIndex": {
+                                        "type": "integer",
+                                        "minimum": -9007199254740991,
+                                        "maximum": 9007199254740991
+                                      },
+                                      "createdAt": {
+                                        "type": "string"
+                                      },
+                                      "formId": {
+                                        "type": "string"
+                                      },
+                                      "helpText": {
+                                        "type": [
+                                          "string",
+                                          "null"
+                                        ]
+                                      },
+                                      "id": {
+                                        "type": "string"
+                                      },
+                                      "key": {
+                                        "type": "string"
+                                      },
+                                      "label": {
+                                        "type": "string"
+                                      },
+                                      "placeholder": {
+                                        "type": [
+                                          "string",
+                                          "null"
+                                        ]
+                                      },
+                                      "rowIndex": {
+                                        "type": "integer",
+                                        "minimum": -9007199254740991,
+                                        "maximum": 9007199254740991
+                                      },
+                                      "updatedAt": {
+                                        "type": "string"
+                                      },
+                                      "required": {
+                                        "type": "boolean",
+                                        "const": false
+                                      },
+                                      "configJson": {
+                                        "anyOf": [
+                                          {
+                                            "type": "object",
+                                            "properties": {
+                                              "defaultValue": {
+                                                "type": "string",
+                                                "maxLength": 10000,
+                                                "description": "The value renderers put in the field. The page can change it, and the server never fills it in."
+                                              }
+                                            },
+                                            "required": [
+                                              "defaultValue"
+                                            ],
+                                            "additionalProperties": false
+                                          },
+                                          {
+                                            "type": "null"
+                                          }
+                                        ],
+                                        "description": "null, or {\"defaultValue\": \"...\"} up to 10,000 characters."
+                                      },
+                                      "type": {
+                                        "type": "string",
+                                        "const": "HIDDEN",
+                                        "description": "A value the page sends without showing it, such as a campaign. Never required."
+                                      },
+                                      "validationJson": {
+                                        "type": "null",
+                                        "description": "Always null."
+                                      }
+                                    },
+                                    "required": [
+                                      "columnIndex",
+                                      "createdAt",
+                                      "formId",
+                                      "helpText",
+                                      "id",
+                                      "key",
+                                      "label",
+                                      "placeholder",
+                                      "rowIndex",
+                                      "updatedAt",
+                                      "required",
+                                      "configJson",
+                                      "type",
+                                      "validationJson"
+                                    ],
+                                    "additionalProperties": false
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "columnIndex": {
+                                        "type": "integer",
+                                        "minimum": -9007199254740991,
+                                        "maximum": 9007199254740991
+                                      },
+                                      "createdAt": {
+                                        "type": "string"
+                                      },
+                                      "formId": {
+                                        "type": "string"
+                                      },
+                                      "helpText": {
+                                        "type": [
+                                          "string",
+                                          "null"
+                                        ]
+                                      },
+                                      "id": {
+                                        "type": "string"
+                                      },
+                                      "key": {
+                                        "type": "string"
+                                      },
+                                      "label": {
+                                        "type": "string"
+                                      },
+                                      "placeholder": {
+                                        "type": [
+                                          "string",
+                                          "null"
+                                        ]
+                                      },
+                                      "rowIndex": {
+                                        "type": "integer",
+                                        "minimum": -9007199254740991,
+                                        "maximum": 9007199254740991
+                                      },
+                                      "updatedAt": {
+                                        "type": "string"
+                                      },
+                                      "required": {
+                                        "type": "boolean",
+                                        "const": false
+                                      },
+                                      "configJson": {
+                                        "type": "object",
+                                        "properties": {
+                                          "targetFieldId": {
+                                            "type": "string",
+                                            "minLength": 1,
+                                            "description": "ID of the field this one must match: Text, Email, Website, Phone, Number or Date/Time."
+                                          }
+                                        },
+                                        "required": [
+                                          "targetFieldId"
+                                        ],
+                                        "additionalProperties": false,
+                                        "description": "The field to match."
+                                      },
+                                      "type": {
+                                        "type": "string",
+                                        "const": "CONFIRM",
+                                        "description": "Asks again for another field, such as Email, and must match it. Never required."
+                                      },
+                                      "validationJson": {
+                                        "type": "null",
+                                        "description": "Always null."
+                                      }
+                                    },
+                                    "required": [
+                                      "columnIndex",
+                                      "createdAt",
+                                      "formId",
+                                      "helpText",
+                                      "id",
+                                      "key",
+                                      "label",
+                                      "placeholder",
+                                      "rowIndex",
+                                      "updatedAt",
+                                      "required",
+                                      "configJson",
+                                      "type",
+                                      "validationJson"
+                                    ],
+                                    "additionalProperties": false
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "columnIndex": {
+                                        "type": "integer",
+                                        "minimum": -9007199254740991,
+                                        "maximum": 9007199254740991
+                                      },
+                                      "createdAt": {
+                                        "type": "string"
+                                      },
+                                      "formId": {
+                                        "type": "string"
+                                      },
+                                      "helpText": {
+                                        "type": [
+                                          "string",
+                                          "null"
+                                        ]
+                                      },
+                                      "id": {
+                                        "type": "string"
+                                      },
+                                      "key": {
+                                        "type": "string"
+                                      },
+                                      "label": {
+                                        "type": "string"
+                                      },
+                                      "placeholder": {
+                                        "type": [
+                                          "string",
+                                          "null"
+                                        ]
+                                      },
+                                      "rowIndex": {
+                                        "type": "integer",
+                                        "minimum": -9007199254740991,
+                                        "maximum": 9007199254740991
+                                      },
+                                      "updatedAt": {
+                                        "type": "string"
+                                      },
+                                      "required": {
+                                        "type": "boolean",
+                                        "const": false
+                                      },
+                                      "configJson": {
+                                        "type": "object",
+                                        "properties": {
+                                          "document": {
+                                            "type": "object",
+                                            "properties": {
+                                              "content": {
+                                                "type": "array",
+                                                "items": {
+                                                  "anyOf": [
+                                                    {
+                                                      "type": "object",
+                                                      "properties": {
+                                                        "content": {
+                                                          "description": "Text and line breaks.",
+                                                          "type": "array",
+                                                          "items": {
+                                                            "anyOf": [
+                                                              {
+                                                                "type": "object",
+                                                                "properties": {
+                                                                  "marks": {
+                                                                    "description": "At most one each of bold, italic and link.",
+                                                                    "maxItems": 3,
+                                                                    "type": "array",
+                                                                    "items": {
+                                                                      "anyOf": [
+                                                                        {
+                                                                          "type": "object",
+                                                                          "properties": {
+                                                                            "type": {
+                                                                              "type": "string",
+                                                                              "const": "bold",
+                                                                              "description": "Bold text."
+                                                                            }
+                                                                          },
+                                                                          "required": [
+                                                                            "type"
+                                                                          ],
+                                                                          "additionalProperties": false
+                                                                        },
+                                                                        {
+                                                                          "type": "object",
+                                                                          "properties": {
+                                                                            "type": {
+                                                                              "type": "string",
+                                                                              "const": "italic",
+                                                                              "description": "Italic text."
+                                                                            }
+                                                                          },
+                                                                          "required": [
+                                                                            "type"
+                                                                          ],
+                                                                          "additionalProperties": false
+                                                                        },
+                                                                        {
+                                                                          "type": "object",
+                                                                          "properties": {
+                                                                            "attrs": {
+                                                                              "type": "object",
+                                                                              "properties": {
+                                                                                "href": {
+                                                                                  "type": "string",
+                                                                                  "maxLength": 2048,
+                                                                                  "description": "An http(s) or mailto URL, up to 2,048 characters."
+                                                                                }
+                                                                              },
+                                                                              "required": [
+                                                                                "href"
+                                                                              ],
+                                                                              "additionalProperties": false,
+                                                                              "description": "Where the link goes."
+                                                                            },
+                                                                            "type": {
+                                                                              "type": "string",
+                                                                              "const": "link",
+                                                                              "description": "A link."
+                                                                            }
+                                                                          },
+                                                                          "required": [
+                                                                            "attrs",
+                                                                            "type"
+                                                                          ],
+                                                                          "additionalProperties": false
+                                                                        }
+                                                                      ]
+                                                                    }
+                                                                  },
+                                                                  "text": {
+                                                                    "type": "string",
+                                                                    "minLength": 1,
+                                                                    "description": "The text, not empty."
+                                                                  },
+                                                                  "type": {
+                                                                    "type": "string",
+                                                                    "const": "text",
+                                                                    "description": "A run of text."
+                                                                  }
+                                                                },
+                                                                "required": [
+                                                                  "text",
+                                                                  "type"
+                                                                ],
+                                                                "additionalProperties": false
+                                                              },
+                                                              {
+                                                                "type": "object",
+                                                                "properties": {
+                                                                  "type": {
+                                                                    "type": "string",
+                                                                    "const": "hardBreak",
+                                                                    "description": "A line break."
+                                                                  }
+                                                                },
+                                                                "required": [
+                                                                  "type"
+                                                                ],
+                                                                "additionalProperties": false
+                                                              }
+                                                            ]
+                                                          }
+                                                        },
+                                                        "type": {
+                                                          "type": "string",
+                                                          "const": "paragraph",
+                                                          "description": "A paragraph."
+                                                        }
+                                                      },
+                                                      "required": [
+                                                        "type"
+                                                      ],
+                                                      "additionalProperties": false
+                                                    },
+                                                    {
+                                                      "type": "object",
+                                                      "properties": {
+                                                        "attrs": {
+                                                          "type": "object",
+                                                          "properties": {
+                                                            "level": {
+                                                              "anyOf": [
+                                                                {
+                                                                  "type": "number",
+                                                                  "const": 2
+                                                                },
+                                                                {
+                                                                  "type": "number",
+                                                                  "const": 3
+                                                                }
+                                                              ],
+                                                              "description": "2 or 3."
+                                                            }
+                                                          },
+                                                          "required": [
+                                                            "level"
+                                                          ],
+                                                          "additionalProperties": false,
+                                                          "description": "The heading's level."
+                                                        },
+                                                        "content": {
+                                                          "description": "Text and line breaks.",
+                                                          "type": "array",
+                                                          "items": {
+                                                            "anyOf": [
+                                                              {
+                                                                "type": "object",
+                                                                "properties": {
+                                                                  "marks": {
+                                                                    "description": "At most one each of bold, italic and link.",
+                                                                    "maxItems": 3,
+                                                                    "type": "array",
+                                                                    "items": {
+                                                                      "anyOf": [
+                                                                        {
+                                                                          "type": "object",
+                                                                          "properties": {
+                                                                            "type": {
+                                                                              "type": "string",
+                                                                              "const": "bold",
+                                                                              "description": "Bold text."
+                                                                            }
+                                                                          },
+                                                                          "required": [
+                                                                            "type"
+                                                                          ],
+                                                                          "additionalProperties": false
+                                                                        },
+                                                                        {
+                                                                          "type": "object",
+                                                                          "properties": {
+                                                                            "type": {
+                                                                              "type": "string",
+                                                                              "const": "italic",
+                                                                              "description": "Italic text."
+                                                                            }
+                                                                          },
+                                                                          "required": [
+                                                                            "type"
+                                                                          ],
+                                                                          "additionalProperties": false
+                                                                        },
+                                                                        {
+                                                                          "type": "object",
+                                                                          "properties": {
+                                                                            "attrs": {
+                                                                              "type": "object",
+                                                                              "properties": {
+                                                                                "href": {
+                                                                                  "type": "string",
+                                                                                  "maxLength": 2048,
+                                                                                  "description": "An http(s) or mailto URL, up to 2,048 characters."
+                                                                                }
+                                                                              },
+                                                                              "required": [
+                                                                                "href"
+                                                                              ],
+                                                                              "additionalProperties": false,
+                                                                              "description": "Where the link goes."
+                                                                            },
+                                                                            "type": {
+                                                                              "type": "string",
+                                                                              "const": "link",
+                                                                              "description": "A link."
+                                                                            }
+                                                                          },
+                                                                          "required": [
+                                                                            "attrs",
+                                                                            "type"
+                                                                          ],
+                                                                          "additionalProperties": false
+                                                                        }
+                                                                      ]
+                                                                    }
+                                                                  },
+                                                                  "text": {
+                                                                    "type": "string",
+                                                                    "minLength": 1,
+                                                                    "description": "The text, not empty."
+                                                                  },
+                                                                  "type": {
+                                                                    "type": "string",
+                                                                    "const": "text",
+                                                                    "description": "A run of text."
+                                                                  }
+                                                                },
+                                                                "required": [
+                                                                  "text",
+                                                                  "type"
+                                                                ],
+                                                                "additionalProperties": false
+                                                              },
+                                                              {
+                                                                "type": "object",
+                                                                "properties": {
+                                                                  "type": {
+                                                                    "type": "string",
+                                                                    "const": "hardBreak",
+                                                                    "description": "A line break."
+                                                                  }
+                                                                },
+                                                                "required": [
+                                                                  "type"
+                                                                ],
+                                                                "additionalProperties": false
+                                                              }
+                                                            ]
+                                                          }
+                                                        },
+                                                        "type": {
+                                                          "type": "string",
+                                                          "const": "heading",
+                                                          "description": "A heading."
+                                                        }
+                                                      },
+                                                      "required": [
+                                                        "attrs",
+                                                        "type"
+                                                      ],
+                                                      "additionalProperties": false
+                                                    },
+                                                    {
+                                                      "type": "object",
+                                                      "properties": {
+                                                        "content": {
+                                                          "minItems": 1,
+                                                          "type": "array",
+                                                          "items": {
+                                                            "type": "object",
+                                                            "properties": {
+                                                              "content": {
+                                                                "minItems": 1,
+                                                                "type": "array",
+                                                                "items": {
+                                                                  "type": "object",
+                                                                  "properties": {
+                                                                    "content": {
+                                                                      "description": "Text and line breaks.",
+                                                                      "type": "array",
+                                                                      "items": {
+                                                                        "anyOf": [
+                                                                          {
+                                                                            "type": "object",
+                                                                            "properties": {
+                                                                              "marks": {
+                                                                                "description": "At most one each of bold, italic and link.",
+                                                                                "maxItems": 3,
+                                                                                "type": "array",
+                                                                                "items": {
+                                                                                  "anyOf": [
+                                                                                    {
+                                                                                      "type": "object",
+                                                                                      "properties": {
+                                                                                        "type": {
+                                                                                          "type": "string",
+                                                                                          "const": "bold",
+                                                                                          "description": "Bold text."
+                                                                                        }
+                                                                                      },
+                                                                                      "required": [
+                                                                                        "type"
+                                                                                      ],
+                                                                                      "additionalProperties": false
+                                                                                    },
+                                                                                    {
+                                                                                      "type": "object",
+                                                                                      "properties": {
+                                                                                        "type": {
+                                                                                          "type": "string",
+                                                                                          "const": "italic",
+                                                                                          "description": "Italic text."
+                                                                                        }
+                                                                                      },
+                                                                                      "required": [
+                                                                                        "type"
+                                                                                      ],
+                                                                                      "additionalProperties": false
+                                                                                    },
+                                                                                    {
+                                                                                      "type": "object",
+                                                                                      "properties": {
+                                                                                        "attrs": {
+                                                                                          "type": "object",
+                                                                                          "properties": {
+                                                                                            "href": {
+                                                                                              "type": "string",
+                                                                                              "maxLength": 2048,
+                                                                                              "description": "An http(s) or mailto URL, up to 2,048 characters."
+                                                                                            }
+                                                                                          },
+                                                                                          "required": [
+                                                                                            "href"
+                                                                                          ],
+                                                                                          "additionalProperties": false,
+                                                                                          "description": "Where the link goes."
+                                                                                        },
+                                                                                        "type": {
+                                                                                          "type": "string",
+                                                                                          "const": "link",
+                                                                                          "description": "A link."
+                                                                                        }
+                                                                                      },
+                                                                                      "required": [
+                                                                                        "attrs",
+                                                                                        "type"
+                                                                                      ],
+                                                                                      "additionalProperties": false
+                                                                                    }
+                                                                                  ]
+                                                                                }
+                                                                              },
+                                                                              "text": {
+                                                                                "type": "string",
+                                                                                "minLength": 1,
+                                                                                "description": "The text, not empty."
+                                                                              },
+                                                                              "type": {
+                                                                                "type": "string",
+                                                                                "const": "text",
+                                                                                "description": "A run of text."
+                                                                              }
+                                                                            },
+                                                                            "required": [
+                                                                              "text",
+                                                                              "type"
+                                                                            ],
+                                                                            "additionalProperties": false
+                                                                          },
+                                                                          {
+                                                                            "type": "object",
+                                                                            "properties": {
+                                                                              "type": {
+                                                                                "type": "string",
+                                                                                "const": "hardBreak",
+                                                                                "description": "A line break."
+                                                                              }
+                                                                            },
+                                                                            "required": [
+                                                                              "type"
+                                                                            ],
+                                                                            "additionalProperties": false
+                                                                          }
+                                                                        ]
+                                                                      }
+                                                                    },
+                                                                    "type": {
+                                                                      "type": "string",
+                                                                      "const": "paragraph",
+                                                                      "description": "A paragraph."
+                                                                    }
+                                                                  },
+                                                                  "required": [
+                                                                    "type"
+                                                                  ],
+                                                                  "additionalProperties": false
+                                                                },
+                                                                "description": "Paragraphs only: lists can't nest."
+                                                              },
+                                                              "type": {
+                                                                "type": "string",
+                                                                "const": "listItem",
+                                                                "description": "A list item."
+                                                              }
+                                                            },
+                                                            "required": [
+                                                              "content",
+                                                              "type"
+                                                            ],
+                                                            "additionalProperties": false
+                                                          },
+                                                          "description": "The list's items."
+                                                        },
+                                                        "type": {
+                                                          "type": "string",
+                                                          "const": "bulletList",
+                                                          "description": "A bulleted list."
+                                                        }
+                                                      },
+                                                      "required": [
+                                                        "content",
+                                                        "type"
+                                                      ],
+                                                      "additionalProperties": false
+                                                    },
+                                                    {
+                                                      "type": "object",
+                                                      "properties": {
+                                                        "attrs": {
+                                                          "description": "Where the numbering starts.",
+                                                          "type": "object",
+                                                          "properties": {
+                                                            "start": {
+                                                              "type": "integer",
+                                                              "minimum": 1,
+                                                              "maximum": 1000000,
+                                                              "description": "The first number, 1 to 1,000,000."
+                                                            }
+                                                          },
+                                                          "required": [
+                                                            "start"
+                                                          ],
+                                                          "additionalProperties": false
+                                                        },
+                                                        "content": {
+                                                          "minItems": 1,
+                                                          "type": "array",
+                                                          "items": {
+                                                            "type": "object",
+                                                            "properties": {
+                                                              "content": {
+                                                                "minItems": 1,
+                                                                "type": "array",
+                                                                "items": {
+                                                                  "type": "object",
+                                                                  "properties": {
+                                                                    "content": {
+                                                                      "description": "Text and line breaks.",
+                                                                      "type": "array",
+                                                                      "items": {
+                                                                        "anyOf": [
+                                                                          {
+                                                                            "type": "object",
+                                                                            "properties": {
+                                                                              "marks": {
+                                                                                "description": "At most one each of bold, italic and link.",
+                                                                                "maxItems": 3,
+                                                                                "type": "array",
+                                                                                "items": {
+                                                                                  "anyOf": [
+                                                                                    {
+                                                                                      "type": "object",
+                                                                                      "properties": {
+                                                                                        "type": {
+                                                                                          "type": "string",
+                                                                                          "const": "bold",
+                                                                                          "description": "Bold text."
+                                                                                        }
+                                                                                      },
+                                                                                      "required": [
+                                                                                        "type"
+                                                                                      ],
+                                                                                      "additionalProperties": false
+                                                                                    },
+                                                                                    {
+                                                                                      "type": "object",
+                                                                                      "properties": {
+                                                                                        "type": {
+                                                                                          "type": "string",
+                                                                                          "const": "italic",
+                                                                                          "description": "Italic text."
+                                                                                        }
+                                                                                      },
+                                                                                      "required": [
+                                                                                        "type"
+                                                                                      ],
+                                                                                      "additionalProperties": false
+                                                                                    },
+                                                                                    {
+                                                                                      "type": "object",
+                                                                                      "properties": {
+                                                                                        "attrs": {
+                                                                                          "type": "object",
+                                                                                          "properties": {
+                                                                                            "href": {
+                                                                                              "type": "string",
+                                                                                              "maxLength": 2048,
+                                                                                              "description": "An http(s) or mailto URL, up to 2,048 characters."
+                                                                                            }
+                                                                                          },
+                                                                                          "required": [
+                                                                                            "href"
+                                                                                          ],
+                                                                                          "additionalProperties": false,
+                                                                                          "description": "Where the link goes."
+                                                                                        },
+                                                                                        "type": {
+                                                                                          "type": "string",
+                                                                                          "const": "link",
+                                                                                          "description": "A link."
+                                                                                        }
+                                                                                      },
+                                                                                      "required": [
+                                                                                        "attrs",
+                                                                                        "type"
+                                                                                      ],
+                                                                                      "additionalProperties": false
+                                                                                    }
+                                                                                  ]
+                                                                                }
+                                                                              },
+                                                                              "text": {
+                                                                                "type": "string",
+                                                                                "minLength": 1,
+                                                                                "description": "The text, not empty."
+                                                                              },
+                                                                              "type": {
+                                                                                "type": "string",
+                                                                                "const": "text",
+                                                                                "description": "A run of text."
+                                                                              }
+                                                                            },
+                                                                            "required": [
+                                                                              "text",
+                                                                              "type"
+                                                                            ],
+                                                                            "additionalProperties": false
+                                                                          },
+                                                                          {
+                                                                            "type": "object",
+                                                                            "properties": {
+                                                                              "type": {
+                                                                                "type": "string",
+                                                                                "const": "hardBreak",
+                                                                                "description": "A line break."
+                                                                              }
+                                                                            },
+                                                                            "required": [
+                                                                              "type"
+                                                                            ],
+                                                                            "additionalProperties": false
+                                                                          }
+                                                                        ]
+                                                                      }
+                                                                    },
+                                                                    "type": {
+                                                                      "type": "string",
+                                                                      "const": "paragraph",
+                                                                      "description": "A paragraph."
+                                                                    }
+                                                                  },
+                                                                  "required": [
+                                                                    "type"
+                                                                  ],
+                                                                  "additionalProperties": false
+                                                                },
+                                                                "description": "Paragraphs only: lists can't nest."
+                                                              },
+                                                              "type": {
+                                                                "type": "string",
+                                                                "const": "listItem",
+                                                                "description": "A list item."
+                                                              }
+                                                            },
+                                                            "required": [
+                                                              "content",
+                                                              "type"
+                                                            ],
+                                                            "additionalProperties": false
+                                                          },
+                                                          "description": "The list's items."
+                                                        },
+                                                        "type": {
+                                                          "type": "string",
+                                                          "const": "orderedList",
+                                                          "description": "A numbered list."
+                                                        }
+                                                      },
+                                                      "required": [
+                                                        "content",
+                                                        "type"
+                                                      ],
+                                                      "additionalProperties": false
+                                                    }
+                                                  ]
+                                                },
+                                                "description": "Paragraphs, headings and lists, with at most 10,000 characters of text."
+                                              },
+                                              "type": {
+                                                "type": "string",
+                                                "const": "doc",
+                                                "description": "Always \"doc\"."
+                                              }
+                                            },
+                                            "required": [
+                                              "content",
+                                              "type"
+                                            ],
+                                            "additionalProperties": false,
+                                            "description": "What the field shows: a document of paragraphs, headings and lists."
+                                          },
+                                          "version": {
+                                            "type": "number",
+                                            "const": 1,
+                                            "description": "Always 1."
+                                          }
+                                        },
+                                        "required": [
+                                          "document",
+                                          "version"
+                                        ],
+                                        "additionalProperties": false,
+                                        "description": "The text to show."
+                                      },
+                                      "type": {
+                                        "type": "string",
+                                        "const": "CONTENT",
+                                        "description": "Text shown in the form, with no answer. Never required."
+                                      },
+                                      "validationJson": {
+                                        "type": "null",
+                                        "description": "Always null."
+                                      }
+                                    },
+                                    "required": [
+                                      "columnIndex",
+                                      "createdAt",
+                                      "formId",
+                                      "helpText",
+                                      "id",
+                                      "key",
+                                      "label",
+                                      "placeholder",
+                                      "rowIndex",
+                                      "updatedAt",
+                                      "required",
+                                      "configJson",
+                                      "type",
+                                      "validationJson"
+                                    ],
+                                    "additionalProperties": false
+                                  }
+                                ]
+                              }
+                            },
+                            "honeypotFieldName": {
+                              "type": "string"
+                            },
+                            "id": {
+                              "type": "string"
+                            },
+                            "name": {
+                              "type": "string"
+                            },
+                            "schemaVersion": {
+                              "type": "integer",
+                              "minimum": -9007199254740991,
+                              "maximum": 9007199254740991
+                            },
+                            "slug": {
+                              "type": "string"
+                            },
+                            "status": {
+                              "type": "string",
+                              "enum": [
+                                "ACTIVE",
+                                "DEACTIVATED",
+                                "ARCHIVED"
+                              ],
+                              "description": "ACTIVE forms load and take submissions; DEACTIVATED ones keep their setup but refuse both; ARCHIVED ones are hidden until restored."
+                            },
+                            "submitButtonLabel": {
+                              "type": "string"
+                            },
+                            "successMessage": {
+                              "type": "string"
+                            },
+                            "successRedirectUrl": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "updatedAt": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "allowedOrigins",
+                            "archivedAt",
+                            "createdAt",
+                            "fields",
+                            "honeypotFieldName",
+                            "id",
+                            "name",
+                            "schemaVersion",
+                            "slug",
+                            "status",
+                            "submitButtonLabel",
+                            "successMessage",
+                            "successRedirectUrl",
+                            "updatedAt"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "workspace": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string"
+                            },
+                            "name": {
+                              "type": "string"
+                            },
+                            "slug": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "name",
+                            "slug"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": [
+                        "form",
+                        "workspace"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "warnings": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "code": {
+                            "type": "string",
+                            "enum": [
+                              "AutoresponderResponseFieldNotEmail",
+                              "AutoresponderResponseFieldRemoved",
+                              "FieldLabelDuplicated",
+                              "FormCopyLeftOut",
+                              "OwnerNotificationReplyToNotEmail",
+                              "OwnerNotificationReplyToRemoved"
+                            ]
+                          },
+                          "details": {
+                            "type": "object",
+                            "propertyNames": {
+                              "type": "string"
+                            },
+                            "additionalProperties": {}
+                          },
+                          "feature": {
+                            "type": "string",
+                            "enum": [
+                              "autoresponder",
+                              "fields",
+                              "form",
+                              "owner_notifications"
+                            ]
+                          },
+                          "message": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "code",
+                          "feature",
+                          "message"
+                        ],
+                        "additionalProperties": false
+                      }
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "details": {},
+                    "error": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "requestId": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error",
+                    "message"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "details": {},
+                    "error": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "requestId": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error",
+                    "message"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "details": {},
+                    "error": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "requestId": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error",
+                    "message"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "details": {},
+                    "error": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "requestId": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error",
+                    "message"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "details": {},
+                    "error": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "requestId": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error",
+                    "message"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "details": {},
+                    "error": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "requestId": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error",
+                    "message"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "details": {},
+                    "error": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "requestId": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error",
+                    "message"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "details": {},
+                    "error": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "requestId": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error",
+                    "message"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "details": {},
+                    "error": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "requestId": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error",
+                    "message"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/management/v1/forms/{formId}": {
       "get": {
         "operationId": "getForm",
@@ -43813,6 +46426,7 @@
                               "AutoresponderResponseFieldNotEmail",
                               "AutoresponderResponseFieldRemoved",
                               "FieldLabelDuplicated",
+                              "FormCopyLeftOut",
                               "OwnerNotificationReplyToNotEmail",
                               "OwnerNotificationReplyToRemoved"
                             ]
@@ -43829,6 +46443,7 @@
                             "enum": [
                               "autoresponder",
                               "fields",
+                              "form",
                               "owner_notifications"
                             ]
                           },
@@ -53036,6 +55651,7 @@
                               "AutoresponderResponseFieldNotEmail",
                               "AutoresponderResponseFieldRemoved",
                               "FieldLabelDuplicated",
+                              "FormCopyLeftOut",
                               "OwnerNotificationReplyToNotEmail",
                               "OwnerNotificationReplyToRemoved"
                             ]
@@ -53052,6 +55668,7 @@
                             "enum": [
                               "autoresponder",
                               "fields",
+                              "form",
                               "owner_notifications"
                             ]
                           },
@@ -57912,6 +60529,7 @@
                               "AutoresponderResponseFieldNotEmail",
                               "AutoresponderResponseFieldRemoved",
                               "FieldLabelDuplicated",
+                              "FormCopyLeftOut",
                               "OwnerNotificationReplyToNotEmail",
                               "OwnerNotificationReplyToRemoved"
                             ]
@@ -57928,6 +60546,7 @@
                             "enum": [
                               "autoresponder",
                               "fields",
+                              "form",
                               "owner_notifications"
                             ]
                           },
@@ -63790,6 +66409,7 @@
                               "AutoresponderResponseFieldNotEmail",
                               "AutoresponderResponseFieldRemoved",
                               "FieldLabelDuplicated",
+                              "FormCopyLeftOut",
                               "OwnerNotificationReplyToNotEmail",
                               "OwnerNotificationReplyToRemoved"
                             ]
@@ -63806,6 +66426,7 @@
                             "enum": [
                               "autoresponder",
                               "fields",
+                              "form",
                               "owner_notifications"
                             ]
                           },
@@ -66208,6 +68829,7 @@
                               "AutoresponderResponseFieldNotEmail",
                               "AutoresponderResponseFieldRemoved",
                               "FieldLabelDuplicated",
+                              "FormCopyLeftOut",
                               "OwnerNotificationReplyToNotEmail",
                               "OwnerNotificationReplyToRemoved"
                             ]
@@ -66224,6 +68846,7 @@
                             "enum": [
                               "autoresponder",
                               "fields",
+                              "form",
                               "owner_notifications"
                             ]
                           },

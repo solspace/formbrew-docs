@@ -1,17 +1,30 @@
 ---
 title: "Manage forms"
-description: "Create, configure, deactivate, archive, and restore forms, and undo changes from their history, in the Formbrew dashboard."
+description: "Create, duplicate, configure, deactivate, archive, and restore forms, and undo changes from their history, in the Formbrew dashboard."
 ---
 
 The **Forms** page lists every active and deactivated form in the current workspace, newest first. Each row shows the form name, an **Active** or **Deactivated** status, the field count, and when the form was last updated.
 
-Owners, admins, and editors can create, change, deactivate, archive, and restore forms. Viewers can open forms but cannot save changes. See [Members and roles](/dashboard-guide/members).
+Owners, admins, and editors can create, duplicate, change, deactivate, archive, and restore forms. Viewers can open forms but cannot save changes. See [Members and roles](/dashboard-guide/members).
 
 ## Create a form
 
 Select **New form**. Formbrew immediately creates an active **Untitled form** and opens it in the [form builder](/dashboard-guide/form-builder). There is no setup dialog, so configure the form in the **Settings** panel after it opens.
 
 A new form doesn't load on any website until you add an allowed origin and create a public form token. [Setup banners](/dashboard-guide/public-access#setup-banners) at the top of the form remind you to add them.
+
+## Duplicate a form
+
+1. Open the actions menu on a form row and select **Duplicate**.
+2. Change the **Name** if you like. It starts as the form's name followed by **(copy)**.
+3. If you can edit in more than one workspace, choose the **Workspace** to put the copy in.
+4. Select **Duplicate**. The copy opens in the form builder.
+
+The copy is a new, active form with its own history. It gets the original's fields and layout, its settings, its AI spam check choice, and its email notification and autoresponder settings. Submissions are never copied.
+
+The copy doesn't get the original's allowed origins, notification recipients, webhooks, public form tokens, or success redirect URL, because they decide where the form runs and where its submissions go. Like a new form, it sends notifications to the workspace owner, and it doesn't load on a website until you add an allowed origin and a public form token.
+
+When the target workspace's plan doesn't include something the original uses, the copy leaves it out: file fields without file uploads, a custom notification subject or sender name, attached uploads, and a turned-on autoresponder. The autoresponder's texts are copied, turned off. Formbrew lists what it left out before you open the copy.
 
 ## Form settings
 

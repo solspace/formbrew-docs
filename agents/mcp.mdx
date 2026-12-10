@@ -201,6 +201,7 @@ The agent sees `create_workspace` only when you allowed it to create workspaces 
 | `list_forms` | `forms:read` | Lists forms, newest first. With `includeArchived`, it adds the archived forms the token can restore. |
 | `get_form` | `forms:read` | Reads a form's settings, status, allowed origins, and fields, in the shape the [field tools](#fields) take. |
 | `create_form` | Create forms | Creates an active form, optionally with its fields (`forms:edit`), allowed origins (`forms:origins`), a public form token (`tokens:create`), and the integration code for a framework. Each part needs its action on all forms or on the forms the token creates. Everything is checked first, so a refused call creates nothing. |
+| `duplicate_form` | `forms:read` on the original, and Create forms with `forms:edit` where the copy goes | Copies a form into a new active form, in its workspace or, with `targetWorkspace`, another the connection reaches: fields, layout, settings, and email settings (with `email:read` on the original and `email:read` and `email:edit` on new forms). Allowed origins, notification recipients, webhooks, public form tokens, and the success redirect URL aren't copied. `warnings` name anything else left out, such as features the target workspace's plan lacks. |
 | `update_form_settings` | `forms:edit`, or `security:edit` for the honeypot input name | Changes the name, slug, submit button label, success message, success redirect URL, or honeypot input name. A new name also makes a new slug unless you give one. |
 | `set_form_status` | `forms:activate` | Activates or deactivates a form. |
 | `set_allowed_origins` | `forms:origins` | Replaces the allowed origins. Origins you leave out stop working at once. |
@@ -313,7 +314,7 @@ Each tool returns compact JSON, the same as text and as structured content: `dat
 
 ## Retries
 
-Pass a new `idempotencyKey` to `create_form`, `create_public_token`, and `create_webhook`, and reuse it only to retry the same call. A retry within 24 hours returns the same resource with `replayed: true` instead of creating another. A `create_form` retry returns the form as it is now and doesn't finish a setup that stopped partway, so check its fields, allowed origins, and public form token, and add what's missing.
+Pass a new `idempotencyKey` to `create_form`, `duplicate_form`, `create_public_token`, and `create_webhook`, and reuse it only to retry the same call. A retry within 24 hours returns the same resource with `replayed: true` instead of creating another. A `create_form` retry returns the form as it is now and doesn't finish a setup that stopped partway, so check its fields, allowed origins, and public form token, and add what's missing.
 
 Field tools take no key. Pass the `schemaVersion` you last read as `expectedSchemaVersion` instead: if the form changed since, including through your own earlier call, nothing is saved and the result is `409` with `SCHEMA_VERSION_CONFLICT`. Read the form again before you retry. Every field change returns the new `schemaVersion`.
 
