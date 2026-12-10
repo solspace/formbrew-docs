@@ -105,7 +105,7 @@ Submit only from local development, where submissions are test submissions that 
 
 ## Edit an existing form
 
-1. Find the form with `GET /forms`, or read it with `GET /forms/FORM_ID`. Record `schemaVersion`, `status`, and the `fields` array.
+1. Find the form with `GET /forms` (add `publicToken` or `origin` when you know the site's token or address but not the form), or read it with `GET /forms/FORM_ID`. Record `schemaVersion`, `status`, and the `fields` array.
 2. Build the complete desired field list. Keep each existing field's `id` as its `fieldId`, use `"fieldId": null` for new fields, and leave out fields you remove.
 3. If the change removes or retypes fields, tell the user which, and wait for their answer.
 4. Save it with `PUT /forms/FORM_ID/definition`, sending the recorded `schemaVersion` as `expectedSchemaVersion` and `status` as `expectedStatus`.

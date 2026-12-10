@@ -24717,6 +24717,28 @@
         "parameters": [
           {
             "schema": {
+              "description": "A website origin, or the address of a page on it, such as https://www.example.com/contact. Only forms that list that origin among their allowed origins match.",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 2048
+            },
+            "in": "query",
+            "name": "origin",
+            "description": "A website origin, or the address of a page on it, such as https://www.example.com/contact. Only forms that list that origin among their allowed origins match."
+          },
+          {
+            "schema": {
+              "description": "A public form token (fbf_...), such as one in a site's code. Only the form it belongs to matches, also when the token is revoked or expired.",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 255
+            },
+            "in": "query",
+            "name": "publicToken",
+            "description": "A public form token (fbf_...), such as one in a site's code. Only the form it belongs to matches, also when the token is revoked or expired."
+          },
+          {
+            "schema": {
               "type": "string",
               "minLength": 1,
               "description": "Immutable workspace ID"
@@ -29695,6 +29717,28 @@
           "Forms"
         ],
         "parameters": [
+          {
+            "schema": {
+              "description": "A website origin, or the address of a page on it, such as https://www.example.com/contact. Only forms that list that origin among their allowed origins match.",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 2048
+            },
+            "in": "query",
+            "name": "origin",
+            "description": "A website origin, or the address of a page on it, such as https://www.example.com/contact. Only forms that list that origin among their allowed origins match."
+          },
+          {
+            "schema": {
+              "description": "A public form token (fbf_...), such as one in a site's code. Only the form it belongs to matches, also when the token is revoked or expired.",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 255
+            },
+            "in": "query",
+            "name": "publicToken",
+            "description": "A public form token (fbf_...), such as one in a site's code. Only the form it belongs to matches, also when the token is revoked or expired."
+          },
           {
             "schema": {
               "type": "string",
