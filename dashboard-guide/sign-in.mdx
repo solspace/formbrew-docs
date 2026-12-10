@@ -1,26 +1,63 @@
 ---
 title: "Sign in"
-description: "Create your account from an invitation, sign in with a password, passkey, or Google, and reset a forgotten password."
+description: "Create an account with your email, Google or an invitation, sign in with a password, passkey, or Google, and reset a forgotten password."
 ---
 
-Formbrew accounts are by invitation. To ask for one, use [Request an invitation](https://formbrew.com/request-invitation). You can create an account from either of these:
+{/* docs-check: production-setting auth.public-sign-up */}
+
+Anyone can create a Formbrew account. You don't need an invitation, but an invitation link still works: see [Create your account from an invitation](#create-your-account-from-an-invitation).
+
+## Create an account
+
+### With your email
+
+1. Open [formbrew.com/sign-up](https://formbrew.com/sign-up), or select **Create an account** on the sign-in page.
+2. Enter your **Name**, **Email** and a **Password**. Passwords are 12 to 128 characters long, and Formbrew refuses one that has appeared in a data breach.
+3. Wait for the check that you're a person to finish, then select **Create account**.
+4. Formbrew emails you a 6-digit code. Enter it and select **Confirm email**. The code works for 15 minutes; select **Send a new code** if it expired or didn't arrive. A new code replaces the earlier ones.
+
+You're then signed in, and Formbrew offers to create your first workspace. See [Workspaces](/dashboard-guide/workspaces).
+
+If you signed in before confirming your email, Formbrew asks for a code then, and emails you a new one.
+
+If the email already has a Formbrew account, no code arrives. Formbrew emails that address to say someone tried to create an account with it, with links to sign in and to reset the password.
+
+{/* docs-check: production-setting auth.google-sign-in */}
+
+### With Google
+
+Select **Continue with Google** and choose your Google account. Google has already confirmed its email, so Formbrew asks for no code. Formbrew refuses a Google account whose email Google hasn't verified.
+
+### With an AI agent
+
+When you connect an AI agent to Formbrew without an account, select **Create an account** on the sign-in page it opens. After you enter the emailed code, you're back on the page that asks you to approve the agent. Approve it with **Build and manage** or **Custom**, and the agent creates your first workspace and works there. If that takes more than 10 minutes, the request expires: start connecting again from the agent, and sign in with your new account. See [Approve the connection](/agents/mcp#approve-the-connection).
+
+| Message | What to do |
+| --- | --- |
+| **That code isn't right.** | Check the latest email from Formbrew. Only the newest code works. |
+| **That code has expired. Send a new one.** | Select **Send a new code**. |
+| **Too many wrong codes. Send a new one.** | Select **Send a new code**. |
+| **Finish the check that you're a person, then try again.** | Wait for the check under the password to finish. If it doesn't appear, allow `challenges.cloudflare.com` in your browser's blocker. |
+
+## Create your account from an invitation
+
+An invitation link creates your account with the invited address already confirmed. You can get one of these:
 
 - A workspace invitation, which a workspace owner or admin sends you. See [Members and roles](/dashboard-guide/members#invite-a-member).
 - A sign-up invitation from Formbrew, for creating your own workspace.
 
-## Create your account
-
 1. Open the link in your invitation email. Invitations expire after seven days.
 2. Check the **Email**. It's the address the invitation was sent to, and you can't change it.
-3. Enter your **Name** and a **Password**, then select **Create account**.
+3. Enter your **Name** and a **Password**, wait for the check that you're a person to finish, then select **Create account**.
 
 Passwords are 12 to 128 characters long. Formbrew refuses a password that has appeared in a data breach.
 
 After a workspace invitation, select **Accept invitation** to join the workspace, or **Decline**. After a sign-up invitation, create your first workspace. See [Workspaces](/dashboard-guide/workspaces).
 
 {/* docs-check: production-setting auth.google-sign-in */}
+{/* docs-check: production-setting auth.public-sign-up */}
 
-Instead of choosing a password, you can select **Continue with Google**. Choose the Google account that uses the invited address. Formbrew refuses any other Google account.
+Instead of choosing a password, you can select **Continue with Google**. Choose the Google account that uses the invited address. Another Google account creates an account under its own address instead, and a workspace invitation can't be accepted from it.
 
 If the page says **This invitation can't be used**, the link has expired, was revoked, or was already used. Ask whoever invited you to send a new one. If you already have an account, select **Sign in** at the bottom of the page.
 
