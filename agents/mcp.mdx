@@ -113,7 +113,7 @@ It also says where your approval goes: to an app on **this computer**, or to a s
 
 Then choose:
 
-1. **Workspaces:** the workspaces the agent may work in. **All workspaces** also covers workspaces you create or join later.
+1. **Workspaces:** the workspaces the agent may work in. **All workspaces** also covers workspaces you create or join later. With more than one, also choose the **Default workspace**, where the agent works when it doesn't name a workspace.
 2. **Access:** what the agent may do, from the same presets as [management tokens](/dashboard-guide/agent-access#choose-permissions): **Build forms**, **Build and manage**, **Read-only**, or **Custom**. For a verified app, **Build forms** is selected. The access applies in each workspace you chose, limited to what your role allows there.
 3. **New workspaces:** with **Build and manage** or **Custom**, you can let the agent create workspaces. You own each one, the agent gets the same access there, and Formbrew emails you about it. One connection can create up to 5.
 4. **Expiration:** **Never**, the default, keeps the connection until you disconnect it. **On a date** ends it at the end of the day you pick. Either way, an agent that goes unused for 30 days has to connect again.
@@ -130,7 +130,7 @@ Editors and viewers can connect an agent to a workspace only while its owners an
 
 A tool that names a form, submission, or webhook works in that form's workspace. Tools that work in a whole workspace, such as `list_forms`, `create_form`, and `search_submissions` without a form, take `workspace`: the workspace's ID (`wsp_…`) or its [agent link](#agent-links). `whoami` lists the connection's workspaces with your role and the agent's access in each.
 
-With only one workspace, the agent can leave `workspace` out. With several, a call without it returns `400` with `WORKSPACE_REQUIRED` and lists them in `details.workspaces`. With none yet, it returns `409` with `NO_WORKSPACE` until the agent creates one with `create_workspace`.
+With only one workspace, the agent can leave `workspace` out. With several, a call without it works in the connection's default workspace, which `whoami` returns as `connection.defaultWorkspaceId`, and the result ends with a note naming that workspace. You choose the default when you approve the connection and can change it under [Agent connections](/dashboard-guide/agent-access#agent-connections). If the connection no longer reaches its default, a call without `workspace` returns `400` with `WORKSPACE_REQUIRED`, listing the workspaces in `details.workspaces` and where to choose a new default in `details.connectionUrl`. With no workspace yet, it returns `409` with `NO_WORKSPACE` until the agent creates one with `create_workspace`, which becomes the default.
 
 To keep a client in one workspace, have it send that workspace's ID in an `X-Workspace-ID` header. Calls for any other workspace then fail.
 
@@ -425,7 +425,7 @@ Failed deliveries are retried like any other. Autoresponders never answer a test
 | `401` with `AGENT_CONNECTION_EXPIRED` | The connection reached the expiration date you chose. Connect again to choose its workspaces and access. |
 | `403` with `AGENT_CONNECTION_WORKSPACE_MISMATCH` | The client's `X-Workspace-ID` header names a workspace the connection doesn't reach. Use one that `whoami` lists, or remove the header. |
 | `404` with `FORM_ARCHIVED` | The form is archived. `restore_form` brings it back, deactivated, and `set_form_status` activates it. Connections without `forms:restore` on the form get `NOT_FOUND` instead. |
-| `400` with `WORKSPACE_REQUIRED` | The connection reaches several workspaces. Pass `workspace` with one of those in `details.workspaces`. |
+| `400` with `WORKSPACE_REQUIRED` | The connection reaches several workspaces and no default. Pass `workspace` with one of those in `details.workspaces`, or have the person choose a default at `details.connectionUrl`. |
 | `409` with `NO_WORKSPACE` | You have no workspace yet. The agent creates one with `create_workspace`, then passes its ID as `workspace`. |
 | The consent page says there's no workspace to connect | The owners of your workspaces turned off connections for members. Ask one of them to turn it on, or to connect the app. |
 | The agent lost access to one workspace only | A workspace owner or administrator revoked it there, your role there changed, or connections for members were turned off there. Its other workspaces keep working. |
