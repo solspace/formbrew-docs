@@ -2080,6 +2080,10 @@
                         },
                         "successMessage": {
                           "type": "string"
+                        },
+                        "webMcpEnabled": {
+                          "type": "boolean",
+                          "description": "Whether the form's owner offers it to AI agents through WebMCP. Formbrew's SDK and embed follow it unless the page sets its own webMcp option."
                         }
                       },
                       "required": [
@@ -2090,7 +2094,8 @@
                         "schemaVersion",
                         "slug",
                         "submitButtonLabel",
-                        "successMessage"
+                        "successMessage",
+                        "webMcpEnabled"
                       ],
                       "additionalProperties": false
                     }

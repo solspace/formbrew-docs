@@ -42,7 +42,7 @@ curl 'https://api.formbrew.com/v1/forms/YOUR_PUBLIC_FORM_TOKEN' \
   --header 'Origin: https://www.example.com'
 ```
 
-The `data` object contains the form's display settings, `schemaVersion`, `honeypotFieldName`, and ordered field definitions. It excludes workspace details, allowed origins, token records, submissions, and timestamps.
+The `data` object contains the form's display settings, `schemaVersion`, `honeypotFieldName`, `webMcpEnabled` (the form's WebMCP setting), and ordered field definitions. It excludes workspace details, allowed origins, token records, submissions, and timestamps.
 
 ```json
 {
@@ -54,6 +54,7 @@ The `data` object contains the form's display settings, `schemaVersion`, `honeyp
     "submitButtonLabel": "Send",
     "successMessage": "Thanks. We will be in touch.",
     "honeypotFieldName": "_fb_a8f31c_url",
+    "webMcpEnabled": true,
     "fields": []
   }
 }

@@ -26951,6 +26951,9 @@
                           },
                           "updatedAt": {
                             "type": "string"
+                          },
+                          "webMcpEnabled": {
+                            "type": "boolean"
                           }
                         },
                         "required": [
@@ -26967,7 +26970,8 @@
                           "submitButtonLabel",
                           "successMessage",
                           "successRedirectUrl",
-                          "updatedAt"
+                          "updatedAt",
+                          "webMcpEnabled"
                         ],
                         "additionalProperties": false
                       }
@@ -27201,6 +27205,10 @@
                   "successMessage": {
                     "description": "What people see after they submit.",
                     "type": "string"
+                  },
+                  "webMcpEnabled": {
+                    "description": "Whether Formbrew's SDK and embed make the form a WebMCP tool, so an AI agent in a visitor's browser can fill it in; the visitor still sends it. A page's own webMcp option overrides it. On by default.",
+                    "type": "boolean"
                   }
                 },
                 "required": [
@@ -29434,6 +29442,9 @@
                         },
                         "updatedAt": {
                           "type": "string"
+                        },
+                        "webMcpEnabled": {
+                          "type": "boolean"
                         }
                       },
                       "required": [
@@ -29450,7 +29461,8 @@
                         "submitButtonLabel",
                         "successMessage",
                         "successRedirectUrl",
-                        "updatedAt"
+                        "updatedAt",
+                        "webMcpEnabled"
                       ],
                       "additionalProperties": false
                     }
@@ -31953,6 +31965,9 @@
                           },
                           "updatedAt": {
                             "type": "string"
+                          },
+                          "webMcpEnabled": {
+                            "type": "boolean"
                           }
                         },
                         "required": [
@@ -31969,7 +31984,8 @@
                           "submitButtonLabel",
                           "successMessage",
                           "successRedirectUrl",
-                          "updatedAt"
+                          "updatedAt",
+                          "webMcpEnabled"
                         ],
                         "additionalProperties": false
                       }
@@ -34442,6 +34458,9 @@
                             },
                             "updatedAt": {
                               "type": "string"
+                            },
+                            "webMcpEnabled": {
+                              "type": "boolean"
                             }
                           },
                           "required": [
@@ -34458,7 +34477,8 @@
                             "submitButtonLabel",
                             "successMessage",
                             "successRedirectUrl",
-                            "updatedAt"
+                            "updatedAt",
+                            "webMcpEnabled"
                           ],
                           "additionalProperties": false
                         },
@@ -37017,6 +37037,9 @@
                         },
                         "updatedAt": {
                           "type": "string"
+                        },
+                        "webMcpEnabled": {
+                          "type": "boolean"
                         }
                       },
                       "required": [
@@ -37033,7 +37056,8 @@
                         "submitButtonLabel",
                         "successMessage",
                         "successRedirectUrl",
-                        "updatedAt"
+                        "updatedAt",
+                        "webMcpEnabled"
                       ],
                       "additionalProperties": false
                     }
@@ -37294,6 +37318,10 @@
                       }
                     ],
                     "description": "Where a plain HTML form post goes after it succeeds, instead of Formbrew's page: a full URL on one of the form's allowed origins, on a paid plan. null clears it."
+                  },
+                  "webMcpEnabled": {
+                    "description": "Whether Formbrew's SDK and embed make the form a WebMCP tool, so an AI agent in a visitor's browser can fill it in; the visitor still sends it. A page's own webMcp option overrides it. On by default.",
+                    "type": "boolean"
                   }
                 },
                 "additionalProperties": false,
@@ -39525,6 +39553,9 @@
                         },
                         "updatedAt": {
                           "type": "string"
+                        },
+                        "webMcpEnabled": {
+                          "type": "boolean"
                         }
                       },
                       "required": [
@@ -39541,7 +39572,8 @@
                         "submitButtonLabel",
                         "successMessage",
                         "successRedirectUrl",
-                        "updatedAt"
+                        "updatedAt",
+                        "webMcpEnabled"
                       ],
                       "additionalProperties": false
                     }
@@ -41973,6 +42005,9 @@
                         },
                         "updatedAt": {
                           "type": "string"
+                        },
+                        "webMcpEnabled": {
+                          "type": "boolean"
                         }
                       },
                       "required": [
@@ -41989,7 +42024,8 @@
                         "submitButtonLabel",
                         "successMessage",
                         "successRedirectUrl",
-                        "updatedAt"
+                        "updatedAt",
+                        "webMcpEnabled"
                       ],
                       "additionalProperties": false
                     }
@@ -44171,6 +44207,10 @@
                           }
                         ],
                         "description": "Where a plain HTML form post goes after it succeeds, instead of Formbrew's page: a full URL on one of the form's allowed origins, on a paid plan. null clears it."
+                      },
+                      "webMcpEnabled": {
+                        "description": "Whether Formbrew's SDK and embed make the form a WebMCP tool, so an AI agent in a visitor's browser can fill it in; the visitor still sends it. A page's own webMcp option overrides it. On by default.",
+                        "type": "boolean"
                       }
                     },
                     "additionalProperties": false,
@@ -46432,6 +46472,9 @@
                             },
                             "updatedAt": {
                               "type": "string"
+                            },
+                            "webMcpEnabled": {
+                              "type": "boolean"
                             }
                           },
                           "required": [
@@ -46448,7 +46491,8 @@
                             "submitButtonLabel",
                             "successMessage",
                             "successRedirectUrl",
-                            "updatedAt"
+                            "updatedAt",
+                            "webMcpEnabled"
                           ],
                           "additionalProperties": false
                         }
@@ -48981,6 +49025,9 @@
                         },
                         "updatedAt": {
                           "type": "string"
+                        },
+                        "webMcpEnabled": {
+                          "type": "boolean"
                         }
                       },
                       "required": [
@@ -48997,7 +49044,8 @@
                         "submitButtonLabel",
                         "successMessage",
                         "successRedirectUrl",
-                        "updatedAt"
+                        "updatedAt",
+                        "webMcpEnabled"
                       ],
                       "additionalProperties": false
                     }
@@ -51432,6 +51480,9 @@
                         },
                         "updatedAt": {
                           "type": "string"
+                        },
+                        "webMcpEnabled": {
+                          "type": "boolean"
                         }
                       },
                       "required": [
@@ -51448,7 +51499,8 @@
                         "submitButtonLabel",
                         "successMessage",
                         "successRedirectUrl",
-                        "updatedAt"
+                        "updatedAt",
+                        "webMcpEnabled"
                       ],
                       "additionalProperties": false
                     }
@@ -55644,6 +55696,9 @@
                             },
                             "updatedAt": {
                               "type": "string"
+                            },
+                            "webMcpEnabled": {
+                              "type": "boolean"
                             }
                           },
                           "required": [
@@ -55660,7 +55715,8 @@
                             "submitButtonLabel",
                             "successMessage",
                             "successRedirectUrl",
-                            "updatedAt"
+                            "updatedAt",
+                            "webMcpEnabled"
                           ],
                           "additionalProperties": false
                         },
