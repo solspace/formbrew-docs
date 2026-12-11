@@ -23,11 +23,20 @@ In the dashboard, **Agent connections** in the menu with your name shows these s
 
 ### Claude Code
 
-```bash
-claude mcp add --transport http formbrew https://mcp.formbrew.com
-```
+Adding the server and signing in are separate steps:
 
-Then run `/mcp` in Claude Code and sign in to **formbrew**. To share the server with your team, add it to `.mcp.json` in your project root instead; it holds no secret, so you can commit it:
+1. Run this in a terminal. It adds the server but doesn't sign you in yet.
+
+   ```bash
+   claude mcp add --transport http formbrew https://mcp.formbrew.com
+   ```
+
+2. Start Claude Code with `claude`, then type `/mcp` inside Claude Code, not in the terminal.
+3. Choose **formbrew** and sign in when your browser opens.
+
+Until you sign in, Claude Code lists **formbrew** as needing authentication, and the dashboard's **Agent connections** page shows no connection.
+
+To share the server with your team, add it to `.mcp.json` in your project root instead; it holds no secret, so you can commit it:
 
 ```json
 {
@@ -402,7 +411,7 @@ If the site uses the hosted embed, also [check the embed script with curl](/inte
 | `honeypot` | The honeypot input is empty. |
 | `validation` | Every value is valid, or the first error. |
 | `plan_limit` | The workspace has room under this month's plan limit. Test submissions don't count toward it. |
-| `ai_spam_check` | Whether a real submission would get the AI spam check. Test submissions never do, so this step is always `skipped`. |
+| `ai_spam_check` | Whether a real submission would get the AI spam check. Test submissions never do, so this step is always `skipped`. When the check is off, the message says why (the plan, the workspace, or the form) and who turns it on. Agents can't: whether submissions go to an AI model is a person's decision on formbrew.com. |
 
 When a check refuses the values, `accepted` is `false`, the later steps are `not_run`, nothing is stored, and `rejection` holds what the site would get: the status, code, and message the Public API answers with. Otherwise the values are stored as a [test submission](/integrations/public-access#local-development-and-test-submissions), and `submission` links to it. The tool can't send files.
 
