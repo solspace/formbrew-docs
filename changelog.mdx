@@ -6,6 +6,13 @@ rss: true
 
 `@formbrew/js`, `@formbrew/react`, and `@formbrew/embed` share one version and are released together. Pin an exact version, and read a release's migration notes before you upgrade to it. The [JavaScript](/integrations/javascript), [React](/integrations/react), and [embed](/integrations/embed) pages always show the current version.
 
+<Update label="0.9.0" description="December 11, 2026">
+  - **WebMCP on by default:** each form has a **WebMCP** setting in the dashboard, on unless you turn it off. When a page leaves out `webMcp` (`web-mcp` on the embed), the form follows the setting. `webMcp: false` (`webMcp={false}` in React, `web-mcp="false"` on the embed) turns it off on that page, and `true` turns it on whatever the setting. See [WebMCP](/integrations/webmcp).
+  - The public form definition has `webMcpEnabled`, the form's setting.
+
+  **Migration:** a page that renders a form without the option becomes a WebMCP tool once it upgrades, unless the form's setting is off. To keep a page as it was, pass `webMcp: false` (`webMcp={false}` in React, `web-mcp="false"` on the embed). A custom form that calls `getWebMcpAttributes()` without options now gets the attributes while the setting is on.
+</Update>
+
 <Update label="0.8.1" description="December 9, 2026">
   - **Test submissions:** the console notice now says a test submission is emailed and sent to webhooks only while the form's [test deliveries](/integrations/public-access#test-deliveries) are on. In 0.8.0 it said a test submission never sends them.
 

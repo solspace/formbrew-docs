@@ -39,6 +39,7 @@ In the builder, select an empty area of the preview, or the preview submit butto
 | Honeypot input name | The name of the hidden anti-spam input. |
 | Success message | The message returned after an accepted submission, and shown on the hosted success page of [plain HTML forms](/integrations/html#after-a-native-submission). An empty value becomes `Thanks for your submission.` |
 | Success redirect URL | Paid plans only. Where plain HTML forms send visitors after an accepted submission, instead of the hosted success page. It must be on one of the form's allowed origins. Leave it empty to use the hosted page. |
+| WebMCP | Whether forms that the Formbrew SDKs or the embed render (`0.9.0` or later) let an AI agent in a visitor's browser fill them in. The visitor still checks the answers and sends the form. On by default; a page's own `webMcp` option overrides it. See [WebMCP](/integrations/webmcp). |
 
 Select **Save changes** to save form settings together with any field changes.
 

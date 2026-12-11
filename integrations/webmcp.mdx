@@ -1,13 +1,21 @@
 ---
 title: "Let visitors' AI agents fill in your form"
-description: "Opt in to WebMCP so an AI agent in the visitor's browser can fill in a Formbrew form, which the visitor then sends."
+description: "With WebMCP, an AI agent in the visitor's browser can fill in a Formbrew form, which the visitor then sends. Each form has a setting for it, on by default."
 ---
 
-A visitor may ask an AI agent in their browser to fill in a form for them. With the WebMCP option on, available from version `0.7.0`, a form that `@formbrew/js`, `@formbrew/react`, or the hosted embed renders tells the browser it's a tool the agent can use. The agent fills in the fields; the visitor checks the answers and presses the submit button. Formbrew never lets the agent send the form itself.
+A visitor may ask an AI agent in their browser to fill in a form for them. With WebMCP on, a form that `@formbrew/js`, `@formbrew/react`, or the hosted embed renders tells the browser it's a tool the agent can use. The agent fills in the fields; the visitor checks the answers and presses the submit button. Formbrew never lets the agent send the form itself.
 
-The option is off by default.
+From version `0.9.0`, WebMCP follows the form's **WebMCP** setting, which is on for every form unless you turn it off. A page can still choose for itself. Versions `0.7.0` to `0.8.1` turn it on only when the page asks.
 
-## Turn it on
+## Turn it off for a form
+
+In the form builder, open the **Settings** panel, clear **Let AI agents in visitors' browsers fill in this form (WebMCP)**, and select **Save changes**. Every page that renders the form with `0.9.0` or later stops offering it to agents, unless the page turns WebMCP on itself.
+
+Agents with `forms:edit` can change it with the MCP tool `update_form_settings`, and the Management API takes `webMcpEnabled` on `PATCH /forms/{formId}`.
+
+## Choose on a page
+
+A page's own choice overrides the form's setting. Turn WebMCP off on one page:
 
 <CodeGroup>
 
@@ -16,7 +24,7 @@ import { createFormbrewClient } from "@formbrew/js";
 import { mountFormbrewForm } from "@formbrew/js/dom";
 
 const client = createFormbrewClient({ token: "YOUR_PUBLIC_FORM_TOKEN" });
-await mountFormbrewForm("#contact", { client, webMcp: true });
+await mountFormbrewForm("#contact", { client, webMcp: false });
 ```
 
 ```tsx React
@@ -25,16 +33,18 @@ import { FormbrewForm } from "@formbrew/react";
 export const Contact = () => (
   <FormbrewForm
     token="YOUR_PUBLIC_FORM_TOKEN"
-    webMcp
+    webMcp={false}
   />
 );
 ```
 
 ```html Embed
-<formbrew-form token="YOUR_PUBLIC_FORM_TOKEN" web-mcp></formbrew-form>
+<formbrew-form token="YOUR_PUBLIC_FORM_TOKEN" web-mcp="false"></formbrew-form>
 ```
 
 </CodeGroup>
+
+`webMcp: true` in JavaScript, `webMcp` in React, or `web-mcp` with any other value on the embed turns it on, whatever the setting.
 
 The form gets the `toolname` and `tooldescription` attributes of the browser's declarative WebMCP API. The tool's name is the form's slug, and its description names the form and its fields. To choose them yourself in JavaScript or React, pass an object:
 
