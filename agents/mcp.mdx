@@ -267,6 +267,7 @@ Every change to a form's fields, settings, or allowed origins saves a version, s
 | `count_submissions` | `submissions:read` | Counts submissions with the same filters, in total or per form, day, or status. |
 | `get_submission` | `submissions:read` | Reads one submission in full. |
 | `update_submission` | `submissions:edit` | Changes a submission's status and internal notes. Submitted values never change. |
+| `mark_submissions_spam` | `submissions:edit` | Marks up to 100 submissions of one form as spam. If any of them is unknown, in trash, still being checked, or a test submission, nothing changes. Spam moves to trash 30 days after it was marked unless someone marks it not spam first. |
 | `trash_submissions` | `submissions:delete` | Moves up to 100 submissions of one form to trash, after a [confirmation](#confirm-before-a-loss). If any of them is unknown, nothing moves. |
 | `restore_submissions` | `submissions:restore` | Restores submissions this token moved to trash itself. |
 | `get_export_link` | `submissions:export` | Returns a link to the form's **Submissions** page on formbrew.com, where a signed-in person downloads the export. The agent never receives the file. |
