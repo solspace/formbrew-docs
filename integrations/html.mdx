@@ -41,6 +41,8 @@ A native submission answers with a page, not JSON:
 - **Success:** the browser lands on a success page that Formbrew hosts. It shows the form's **Success message**. Refreshing it doesn't submit the form again. If the page can't be shown later, for example because you deactivated the form, it says that the submission was received and doesn't need sending again. When the visitor posted from one of the form's allowed origins, the page links back to your site.
 - **Error:** the browser shows an error page that Formbrew hosts, with the same status code and messages as the [JSON error](/integrations/submissions-and-errors#error-response). It asks the visitor to go back and try again. Browsers usually keep typed answers when going back, but they often drop chosen files.
 
+If the visitor sends the form twice within 10 minutes with the same answers, for example with a double click, the second post gets the same answer and Formbrew keeps one submission. See [Duplicate submissions](/integrations/submissions-and-errors#duplicate-submissions).
+
 On the Free plan, the hosted pages show a small Formbrew mark. Use progressive enhancement if the visitor should stay on your page.
 
 ### Your own success page
@@ -77,9 +79,11 @@ The generated markup maps each field type to a native control:
 
 Checkbox fields also accept `on`, `1`, and `yes` as checked values. Keep option values exactly as generated; the API rejects values that are not current options.
 
+Formbrew drops the value of an input whose name the form has no field for, and keeps the rest of the submission. To keep a value your page adds, such as `utm_source`, add a Hidden field with that key. See [Fields the form doesn't have](/integrations/submissions-and-errors#fields-the-form-doesnt-have).
+
 ## Honeypot
 
-Use the `honeypotFieldName` from the form settings or public definition. The generated name starts with an underscore, such as `_fb_ab12cd34_url`. The input must:
+Use the `honeypotFieldName` from the form settings or public definition. The generated name starts with an underscore, such as `_fb_ab12cd34`. Forms created before December 2026 had a word at the end, such as `_fb_ab12cd34_url`. Formbrew still accepts that old name but ignores it, so copy the current name to keep the honeypot working. The input must:
 
 - Be a normal text input, not `type="hidden"`.
 - Be visually hidden from human visitors.
@@ -121,7 +125,7 @@ Intercept the native submit, send `FormData`, and handle the JSON response in pl
 </script>
 ```
 
-`FormData` uses `multipart/form-data`. Formbrew accepts text entries but rejects file uploads with `400`. Error responses use a top-level `message`; see [submissions and errors](/integrations/submissions-and-errors).
+`FormData` uses `multipart/form-data`. Formbrew accepts text entries. It rejects a file for one of the form's fields with `400`, because file uploads aren't supported, and drops a file whose input name the form has no field for. Error responses use a top-level `message`; see [submissions and errors](/integrations/submissions-and-errors).
 
 ## Metadata in flat forms
 

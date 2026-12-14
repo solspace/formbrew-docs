@@ -2412,7 +2412,15 @@
                       "type": "object",
                       "properties": {
                         "id": {
-                          "type": "string"
+                          "type": "string",
+                          "description": "The submission's ID. A repeat of a submission sent in the last 10 minutes gets the first one's ID, and nothing new is stored."
+                        },
+                        "ignoredFields": {
+                          "description": "Keys the post sent that the form has no field for. Their values were dropped. Absent when there were none.",
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
                         },
                         "message": {
                           "type": "string"

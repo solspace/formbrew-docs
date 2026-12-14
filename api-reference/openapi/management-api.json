@@ -25099,6 +25099,9 @@
                           "createdAt": {
                             "type": "string"
                           },
+                          "duplicateDetectionEnabled": {
+                            "type": "boolean"
+                          },
                           "fields": {
                             "type": "array",
                             "items": {
@@ -27282,6 +27285,7 @@
                           "allowedOrigins",
                           "archivedAt",
                           "createdAt",
+                          "duplicateDetectionEnabled",
                           "fields",
                           "honeypotFieldName",
                           "id",
@@ -27528,6 +27532,10 @@
                     "description": "What people see after they submit.",
                     "type": "string"
                   },
+                  "duplicateDetectionEnabled": {
+                    "description": "Whether a repeat of a submission (the same values from the same IP address and browser within 10 minutes, such as a double click) is answered as the first one instead of being stored again. Turn it off when identical answers are normal, as in a poll. On by default.",
+                    "type": "boolean"
+                  },
                   "webMcpEnabled": {
                     "description": "Whether Formbrew's SDK and embed make the form a WebMCP tool, so an AI agent in a visitor's browser can fill it in; the visitor still sends it. A page's own webMcp option overrides it. On by default.",
                     "type": "boolean"
@@ -27589,6 +27597,9 @@
                         },
                         "createdAt": {
                           "type": "string"
+                        },
+                        "duplicateDetectionEnabled": {
+                          "type": "boolean"
                         },
                         "fields": {
                           "type": "array",
@@ -29773,6 +29784,7 @@
                         "allowedOrigins",
                         "archivedAt",
                         "createdAt",
+                        "duplicateDetectionEnabled",
                         "fields",
                         "honeypotFieldName",
                         "id",
@@ -30112,6 +30124,9 @@
                           },
                           "createdAt": {
                             "type": "string"
+                          },
+                          "duplicateDetectionEnabled": {
+                            "type": "boolean"
                           },
                           "fields": {
                             "type": "array",
@@ -32296,6 +32311,7 @@
                           "allowedOrigins",
                           "archivedAt",
                           "createdAt",
+                          "duplicateDetectionEnabled",
                           "fields",
                           "honeypotFieldName",
                           "id",
@@ -32605,6 +32621,9 @@
                             },
                             "createdAt": {
                               "type": "string"
+                            },
+                            "duplicateDetectionEnabled": {
+                              "type": "boolean"
                             },
                             "fields": {
                               "type": "array",
@@ -34789,6 +34808,7 @@
                             "allowedOrigins",
                             "archivedAt",
                             "createdAt",
+                            "duplicateDetectionEnabled",
                             "fields",
                             "honeypotFieldName",
                             "id",
@@ -35185,6 +35205,9 @@
                         "createdAt": {
                           "type": "string"
                         },
+                        "duplicateDetectionEnabled": {
+                          "type": "boolean"
+                        },
                         "fields": {
                           "type": "array",
                           "items": {
@@ -37368,6 +37391,7 @@
                         "allowedOrigins",
                         "archivedAt",
                         "createdAt",
+                        "duplicateDetectionEnabled",
                         "fields",
                         "honeypotFieldName",
                         "id",
@@ -37641,6 +37665,10 @@
                     ],
                     "description": "Where a plain HTML form post goes after it succeeds, instead of Formbrew's page: a full URL on one of the form's allowed origins, on a paid plan. null clears it."
                   },
+                  "duplicateDetectionEnabled": {
+                    "description": "Whether a repeat of a submission (the same values from the same IP address and browser within 10 minutes, such as a double click) is answered as the first one instead of being stored again. Turn it off when identical answers are normal, as in a poll. On by default.",
+                    "type": "boolean"
+                  },
                   "webMcpEnabled": {
                     "description": "Whether Formbrew's SDK and embed make the form a WebMCP tool, so an AI agent in a visitor's browser can fill it in; the visitor still sends it. A page's own webMcp option overrides it. On by default.",
                     "type": "boolean"
@@ -37700,6 +37728,9 @@
                         },
                         "createdAt": {
                           "type": "string"
+                        },
+                        "duplicateDetectionEnabled": {
+                          "type": "boolean"
                         },
                         "fields": {
                           "type": "array",
@@ -39884,6 +39915,7 @@
                         "allowedOrigins",
                         "archivedAt",
                         "createdAt",
+                        "duplicateDetectionEnabled",
                         "fields",
                         "honeypotFieldName",
                         "id",
@@ -40153,6 +40185,9 @@
                         "createdAt": {
                           "type": "string"
                         },
+                        "duplicateDetectionEnabled": {
+                          "type": "boolean"
+                        },
                         "fields": {
                           "type": "array",
                           "items": {
@@ -42336,6 +42371,7 @@
                         "allowedOrigins",
                         "archivedAt",
                         "createdAt",
+                        "duplicateDetectionEnabled",
                         "fields",
                         "honeypotFieldName",
                         "id",
@@ -44530,6 +44566,10 @@
                         ],
                         "description": "Where a plain HTML form post goes after it succeeds, instead of Formbrew's page: a full URL on one of the form's allowed origins, on a paid plan. null clears it."
                       },
+                      "duplicateDetectionEnabled": {
+                        "description": "Whether a repeat of a submission (the same values from the same IP address and browser within 10 minutes, such as a double click) is answered as the first one instead of being stored again. Turn it off when identical answers are normal, as in a poll. On by default.",
+                        "type": "boolean"
+                      },
                       "webMcpEnabled": {
                         "description": "Whether Formbrew's SDK and embed make the form a WebMCP tool, so an AI agent in a visitor's browser can fill it in; the visitor still sends it. A page's own webMcp option overrides it. On by default.",
                         "type": "boolean"
@@ -44619,6 +44659,9 @@
                             },
                             "createdAt": {
                               "type": "string"
+                            },
+                            "duplicateDetectionEnabled": {
+                              "type": "boolean"
                             },
                             "fields": {
                               "type": "array",
@@ -46803,6 +46846,7 @@
                             "allowedOrigins",
                             "archivedAt",
                             "createdAt",
+                            "duplicateDetectionEnabled",
                             "fields",
                             "honeypotFieldName",
                             "id",
@@ -47173,6 +47217,9 @@
                         "createdAt": {
                           "type": "string"
                         },
+                        "duplicateDetectionEnabled": {
+                          "type": "boolean"
+                        },
                         "fields": {
                           "type": "array",
                           "items": {
@@ -49356,6 +49403,7 @@
                         "allowedOrigins",
                         "archivedAt",
                         "createdAt",
+                        "duplicateDetectionEnabled",
                         "fields",
                         "honeypotFieldName",
                         "id",
@@ -49628,6 +49676,9 @@
                         "createdAt": {
                           "type": "string"
                         },
+                        "duplicateDetectionEnabled": {
+                          "type": "boolean"
+                        },
                         "fields": {
                           "type": "array",
                           "items": {
@@ -51811,6 +51862,7 @@
                         "allowedOrigins",
                         "archivedAt",
                         "createdAt",
+                        "duplicateDetectionEnabled",
                         "fields",
                         "honeypotFieldName",
                         "id",
@@ -53844,6 +53896,9 @@
                             "createdAt": {
                               "type": "string"
                             },
+                            "duplicateDetectionEnabled": {
+                              "type": "boolean"
+                            },
                             "fields": {
                               "type": "array",
                               "items": {
@@ -56027,6 +56082,7 @@
                             "allowedOrigins",
                             "archivedAt",
                             "createdAt",
+                            "duplicateDetectionEnabled",
                             "fields",
                             "honeypotFieldName",
                             "id",
@@ -70778,6 +70834,12 @@
                               "createdAt": {
                                 "type": "string"
                               },
+                              "duplicateCount": {
+                                "type": "integer",
+                                "minimum": -9007199254740991,
+                                "maximum": 9007199254740991,
+                                "description": "How many repeats of this submission arrived after it: the same values from the same IP address and browser within 10 minutes, such as a double click. Repeats are answered as this submission and not stored. 0 when there were none."
+                              },
                               "formId": {
                                 "type": "string"
                               },
@@ -70788,6 +70850,13 @@
                               },
                               "id": {
                                 "type": "string"
+                              },
+                              "ignoredFields": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                },
+                                "description": "Keys the post sent that the form has no field for, such as a field since deleted or a tracking parameter like utm_source. Their values were dropped. Add a field with that key to keep them."
                               },
                               "metadataJson": {
                                 "anyOf": [
@@ -70926,9 +70995,11 @@
                               "agentInvoked",
                               "aiSpamCheck",
                               "createdAt",
+                              "duplicateCount",
                               "formId",
                               "formSchemaVersion",
                               "id",
+                              "ignoredFields",
                               "metadataJson",
                               "notes",
                               "origin",
@@ -71623,14 +71694,27 @@
           },
           {
             "schema": {
-              "description": "Maximum number of submissions to return. Omit to return all of them.",
+              "description": "false: leave out submissions with the SPAM status, as the dashboard's inbox does. Included by default. Ignored with status.",
+              "type": "string",
+              "enum": [
+                "true",
+                "false"
+              ]
+            },
+            "in": "query",
+            "name": "includeSpam",
+            "description": "false: leave out submissions with the SPAM status, as the dashboard's inbox does. Included by default. Ignored with status."
+          },
+          {
+            "schema": {
+              "description": "Maximum number of submissions to return, at most 100. Defaults to 100; page with before for more.",
               "type": "integer",
               "minimum": 1,
               "maximum": 100
             },
             "in": "query",
             "name": "limit",
-            "description": "Maximum number of submissions to return. Omit to return all of them."
+            "description": "Maximum number of submissions to return, at most 100. Defaults to 100; page with before for more."
           },
           {
             "schema": {
@@ -71764,6 +71848,12 @@
                           "createdAt": {
                             "type": "string"
                           },
+                          "duplicateCount": {
+                            "type": "integer",
+                            "minimum": -9007199254740991,
+                            "maximum": 9007199254740991,
+                            "description": "How many repeats of this submission arrived after it: the same values from the same IP address and browser within 10 minutes, such as a double click. Repeats are answered as this submission and not stored. 0 when there were none."
+                          },
                           "formId": {
                             "type": "string"
                           },
@@ -71774,6 +71864,13 @@
                           },
                           "id": {
                             "type": "string"
+                          },
+                          "ignoredFields": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            },
+                            "description": "Keys the post sent that the form has no field for, such as a field since deleted or a tracking parameter like utm_source. Their values were dropped. Add a field with that key to keep them."
                           },
                           "metadataJson": {
                             "anyOf": [
@@ -71899,9 +71996,11 @@
                           "agentInvoked",
                           "aiSpamCheck",
                           "createdAt",
+                          "duplicateCount",
                           "formId",
                           "formSchemaVersion",
                           "id",
+                          "ignoredFields",
                           "metadataJson",
                           "notes",
                           "origin",
@@ -72231,6 +72330,12 @@
                           "createdAt": {
                             "type": "string"
                           },
+                          "duplicateCount": {
+                            "type": "integer",
+                            "minimum": -9007199254740991,
+                            "maximum": 9007199254740991,
+                            "description": "How many repeats of this submission arrived after it: the same values from the same IP address and browser within 10 minutes, such as a double click. Repeats are answered as this submission and not stored. 0 when there were none."
+                          },
                           "formId": {
                             "type": "string"
                           },
@@ -72241,6 +72346,13 @@
                           },
                           "id": {
                             "type": "string"
+                          },
+                          "ignoredFields": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            },
+                            "description": "Keys the post sent that the form has no field for, such as a field since deleted or a tracking parameter like utm_source. Their values were dropped. Add a field with that key to keep them."
                           },
                           "metadataJson": {
                             "anyOf": [
@@ -72497,9 +72609,11 @@
                           "agentInvoked",
                           "aiSpamCheck",
                           "createdAt",
+                          "duplicateCount",
                           "formId",
                           "formSchemaVersion",
                           "id",
+                          "ignoredFields",
                           "metadataJson",
                           "notes",
                           "origin",
@@ -73131,6 +73245,12 @@
                           "createdAt": {
                             "type": "string"
                           },
+                          "duplicateCount": {
+                            "type": "integer",
+                            "minimum": -9007199254740991,
+                            "maximum": 9007199254740991,
+                            "description": "How many repeats of this submission arrived after it: the same values from the same IP address and browser within 10 minutes, such as a double click. Repeats are answered as this submission and not stored. 0 when there were none."
+                          },
                           "formId": {
                             "type": "string"
                           },
@@ -73141,6 +73261,13 @@
                           },
                           "id": {
                             "type": "string"
+                          },
+                          "ignoredFields": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            },
+                            "description": "Keys the post sent that the form has no field for, such as a field since deleted or a tracking parameter like utm_source. Their values were dropped. Add a field with that key to keep them."
                           },
                           "metadataJson": {
                             "anyOf": [
@@ -73398,9 +73525,11 @@
                           "agentInvoked",
                           "aiSpamCheck",
                           "createdAt",
+                          "duplicateCount",
                           "formId",
                           "formSchemaVersion",
                           "id",
+                          "ignoredFields",
                           "metadataJson",
                           "notes",
                           "origin",
@@ -74319,6 +74448,12 @@
                         "createdAt": {
                           "type": "string"
                         },
+                        "duplicateCount": {
+                          "type": "integer",
+                          "minimum": -9007199254740991,
+                          "maximum": 9007199254740991,
+                          "description": "How many repeats of this submission arrived after it: the same values from the same IP address and browser within 10 minutes, such as a double click. Repeats are answered as this submission and not stored. 0 when there were none."
+                        },
                         "formId": {
                           "type": "string"
                         },
@@ -74329,6 +74464,13 @@
                         },
                         "id": {
                           "type": "string"
+                        },
+                        "ignoredFields": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          },
+                          "description": "Keys the post sent that the form has no field for, such as a field since deleted or a tracking parameter like utm_source. Their values were dropped. Add a field with that key to keep them."
                         },
                         "metadataJson": {
                           "anyOf": [
@@ -74454,9 +74596,11 @@
                         "agentInvoked",
                         "aiSpamCheck",
                         "createdAt",
+                        "duplicateCount",
                         "formId",
                         "formSchemaVersion",
                         "id",
+                        "ignoredFields",
                         "metadataJson",
                         "notes",
                         "origin",
@@ -74819,6 +74963,12 @@
                         "createdAt": {
                           "type": "string"
                         },
+                        "duplicateCount": {
+                          "type": "integer",
+                          "minimum": -9007199254740991,
+                          "maximum": 9007199254740991,
+                          "description": "How many repeats of this submission arrived after it: the same values from the same IP address and browser within 10 minutes, such as a double click. Repeats are answered as this submission and not stored. 0 when there were none."
+                        },
                         "formId": {
                           "type": "string"
                         },
@@ -74829,6 +74979,13 @@
                         },
                         "id": {
                           "type": "string"
+                        },
+                        "ignoredFields": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          },
+                          "description": "Keys the post sent that the form has no field for, such as a field since deleted or a tracking parameter like utm_source. Their values were dropped. Add a field with that key to keep them."
                         },
                         "metadataJson": {
                           "anyOf": [
@@ -74954,9 +75111,11 @@
                         "agentInvoked",
                         "aiSpamCheck",
                         "createdAt",
+                        "duplicateCount",
                         "formId",
                         "formSchemaVersion",
                         "id",
+                        "ignoredFields",
                         "metadataJson",
                         "notes",
                         "origin",
@@ -76884,6 +77043,12 @@
                           "createdAt": {
                             "type": "string"
                           },
+                          "duplicateCount": {
+                            "type": "integer",
+                            "minimum": -9007199254740991,
+                            "maximum": 9007199254740991,
+                            "description": "How many repeats of this submission arrived after it: the same values from the same IP address and browser within 10 minutes, such as a double click. Repeats are answered as this submission and not stored. 0 when there were none."
+                          },
                           "formId": {
                             "type": "string"
                           },
@@ -76894,6 +77059,13 @@
                           },
                           "id": {
                             "type": "string"
+                          },
+                          "ignoredFields": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            },
+                            "description": "Keys the post sent that the form has no field for, such as a field since deleted or a tracking parameter like utm_source. Their values were dropped. Add a field with that key to keep them."
                           },
                           "metadataJson": {
                             "anyOf": [
@@ -77019,9 +77191,11 @@
                           "agentInvoked",
                           "aiSpamCheck",
                           "createdAt",
+                          "duplicateCount",
                           "formId",
                           "formSchemaVersion",
                           "id",
+                          "ignoredFields",
                           "metadataJson",
                           "notes",
                           "origin",

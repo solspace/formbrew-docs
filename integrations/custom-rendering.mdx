@@ -112,7 +112,7 @@ Follow these rules for every renderer:
 - Submit choice `option.value`, not the visible option label or option ID.
 - Render Hidden fields with their default value. The server does not substitute the default for a missing value, and it treats Hidden values as untrusted input.
 - Submit Confirm values. The server checks that they match the target, then discards them; they do not appear in stored submissions or webhooks. A Confirm field is required when its target is required.
-- Do not submit a value for a Content field. The API rejects it as an unknown field.
+- Do not submit a value for a Content field. The API drops it, as it drops any value the form has no field for, and lists the key in the response's `ignoredFields`.
 - Include metadata separately from field values.
 - Render label associations and help text for accessibility.
 - Implement immediate browser validation if you want, but display API validation errors as authoritative.

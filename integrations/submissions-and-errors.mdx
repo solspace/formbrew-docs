@@ -53,6 +53,10 @@ An accepted submission returns `201`:
 
 `test` is `true` when Formbrew kept the submission as a [test submission](/integrations/public-access#local-development-and-test-submissions), because it came from a local development origin that the form doesn't list.
 
+`ignoredFields` appears only when the request sent keys the form has no field for. It lists those keys, whose values Formbrew dropped. See [Fields the form doesn't have](#fields-the-form-doesnt-have).
+
+A [repeat](#duplicate-submissions) of a submission sent in the last 10 minutes gets the first submission's `id`.
+
 You configure the message in the form settings. Managed clients reset the form and display this message by default.
 
 A [native HTML form](/integrations/html#after-a-native-submission) gets a `303` redirect instead: to the form's success redirect URL on a paid plan, or to a hosted success page that shows this message. A request is native when its body is form-encoded or multipart and its `Accept` header lists `text/html`.
@@ -84,7 +88,7 @@ A native HTML form gets a hosted error page instead of JSON, with the same statu
 
 | Status | `error` | Cause |
 | --- | --- | --- |
-| `400` | `VALIDATION_ERROR` | Malformed body, unknown field key, failed field rule, filled honeypot (`Submission rejected.`), or file upload |
+| `400` | `VALIDATION_ERROR` | Malformed body, more than 50 keys the form has no field for, failed field rule, filled honeypot (`Submission rejected.`), or file upload |
 | `400` | `FST_ERR_CTP_INVALID_JSON_BODY` | The body is not valid JSON |
 | `401` | `UNAUTHORIZED` | The public form token is revoked or expired |
 | `402` | `PLAN_LIMIT_REACHED` | The workspace cannot accept more submissions on its current plan. Submissions only. |
@@ -104,7 +108,7 @@ See [troubleshooting](/integrations/troubleshooting) for how to diagnose each ca
 
 ## Field normalization
 
-- The API rejects unknown field keys.
+- The API drops values for keys the form has no field for. See [Fields the form doesn't have](#fields-the-form-doesnt-have).
 - Submissions must include every required value.
 - Optional checkboxes default to `false`.
 - Optional checkbox groups default to `[]`.
@@ -115,9 +119,32 @@ See [troubleshooting](/integrations/troubleshooting) for how to diagnose each ca
 - The API stores Date/Time values without a timezone and normalizes seconds to `:00`.
 - The API stores Hidden values as submitted, including empty strings. It omits a missing Hidden value and does not substitute the default.
 - Confirm values must match their target. The API does not store them.
-- Content fields do not accept values.
+- Content fields do not accept values. The API drops a value sent under a Content field's key.
 - Choice values must match current options.
 - File uploads are not supported.
+
+## Fields the form doesn't have
+
+A request can send keys that the form has no field for, such as a field you deleted, markup that is out of date, or a tracking parameter like `utm_source`. Formbrew drops those values instead of refusing the submission. It doesn't store them, email them, or send them to webhooks.
+
+The response lists the keys in `ignoredFields`:
+
+```json
+{
+  "data": {
+    "id": "sub_contact",
+    "ignoredFields": ["utm_source"],
+    "message": "Thanks for your submission.",
+    "test": false
+  }
+}
+```
+
+The submission keeps the list too. Its page in the dashboard shows the keys as **Dropped fields**, and the Management API returns them in the submission's `ignoredFields`.
+
+To keep such a value from now on, add a field with that key. A Hidden field takes any text, so it suits tracking parameters. Values dropped before you add the field can't be recovered.
+
+The honeypot input is never listed. A request that sends more than 50 keys the form has no field for is refused with `400` and `VALIDATION_ERROR`.
 
 ## Metadata
 
@@ -127,7 +154,17 @@ Do not place secrets, authentication credentials, payment data, or other values 
 
 ## Duplicate submissions
 
-The API does not support idempotency keys or server-side deduplication. Repeating a successful request creates another submission. Managed clients prevent a second submission while one request is in flight, but your custom UI should also disable duplicate submit actions.
+When the same submission arrives twice within 10 minutes, Formbrew keeps one copy. A repeat is a submission to the same form with the same values, from the same origin, IP address, and browser (`User-Agent` header). This catches double clicks, a visitor who submits again on a slow connection, and clients that retry after a timeout.
+
+Formbrew answers a repeat as it answered the first submission: `201` with the first submission's `id` and the success message, or the same redirect for a [native HTML form](/integrations/html#after-a-native-submission). It stores nothing new, doesn't count the repeat toward your plan, and sends no emails or webhooks for it. The first submission's `duplicateCount` goes up by one, and its page in the dashboard shows how many times it was sent. If you move the first submission to trash, a repeat is stored as a new submission.
+
+To recognize a repeat, Formbrew keeps a one-way hash of these details with the submission, not the IP address itself.
+
+Test submissions from local development are checked the same way. To send the same test twice within 10 minutes, change a value.
+
+The check is on by default. Turn it off when identical answers are normal, as in a poll: clear **Keep one copy when the same submission arrives twice** under **Duplicate submissions** in the [form settings](/dashboard-guide/forms#form-settings), or set `duplicateDetectionEnabled` to `false` with the Management API.
+
+The API has no idempotency keys. Managed clients prevent a second submission while one request is in flight, but your custom UI should also disable duplicate submit actions.
 
 ## Request limits
 

@@ -5,6 +5,8 @@ description: "Review submitted values, update workflow status, add internal note
 
 Open a form and select **Submissions** to view its inbox. The tab has four views: **Inbox**, **Spam**, **Trash**, and **Test**. Newest submissions appear first. Each row shows its status, ID, creation time, and up to four submitted values.
 
+The inbox shows 50 submissions at a time, with the total beside its title. With more than 50, select **Older** and **Newer**, above or below the list, to move between pages.
+
 Select **Refresh** to load new submissions.
 
 ## Submission statuses
@@ -25,6 +27,8 @@ Select a submission to open its details. The page shows:
 - Values matched to the field labels and keys.
 - Created and updated timestamps.
 - Submission ID and request origin.
+- **Sent**, when the same submission arrived more than once within 10 minutes. Formbrew kept the repeats as this one. See [Duplicate submissions](/integrations/submissions-and-errors#duplicate-submissions).
+- **Dropped fields**, when the submission sent keys the form has no field for. Formbrew didn't keep their values. See [Fields the form doesn't have](/integrations/submissions-and-errors#fields-the-form-doesnt-have).
 - Editable status and internal notes.
 
 Hidden field values appear with the other values. Confirm and Content fields never have stored values, so they do not appear.
@@ -39,7 +43,7 @@ Submissions with the **Spam** status leave the inbox and appear in the **Spam** 
 
 {/* docs-check: production-setting ai-spam-check */}
 
-To mark several at once, select their checkboxes in the inbox, or **Select all**, then select **Mark as spam**. Submissions that are still being checked can't be selected until the check finishes.
+To mark several at once, select their checkboxes in the inbox, or **Select all**, which selects the submissions on the page you're viewing, then select **Mark as spam**. Submissions that are still being checked can't be selected until the check finishes.
 
 People and agents can mark submissions as spam, and the [AI spam check](/dashboard-guide/ai-spam-check), when it's on, moves spam here before anything is sent. Marking a submission as spam yourself doesn't cancel notifications or webhooks that were already sent, and doesn't change your submission usage.
 
@@ -100,4 +104,4 @@ Each saved change to fields, layout, or the form's name, slug, submit button, su
 
 ## Current limitations
 
-The dashboard does not currently provide inbox search, filtering, pagination, bulk actions, CSV export, or an archived-submission view. Archiving removes a submission from the inbox and from exports.
+The dashboard does not currently provide inbox search, filtering, CSV export, or an archived-submission view. Archiving removes a submission from the inbox and from exports.

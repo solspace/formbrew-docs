@@ -76,7 +76,7 @@ curl 'https://api.formbrew.com/v1/forms/YOUR_PUBLIC_FORM_TOKEN/submit' \
   }'
 ```
 
-An accepted request returns `201`. The `message` value is the form's success message. `test` is `true` for a [test submission](/integrations/public-access#local-development-and-test-submissions), one sent from a local development origin the form doesn't list.
+An accepted request returns `201`. The `message` value is the form's success message. `test` is `true` for a [test submission](/integrations/public-access#local-development-and-test-submissions), one sent from a local development origin the form doesn't list. `ignoredFields` appears only when the request sent keys the form has no field for, whose values Formbrew dropped. See [Fields the form doesn't have](/integrations/submissions-and-errors#fields-the-form-doesnt-have).
 
 ```json
 {
@@ -101,5 +101,5 @@ A test submission is stored too, but it isn't counted, and Formbrew sends no ema
 If the workspace uses the [AI spam check](/dashboard-guide/ai-spam-check), those deliveries wait until the check finishes, and Formbrew doesn't send them for spam.
 
 <Note>
-  The Public API doesn't support idempotency keys. If you repeat a request that Formbrew already accepted, it creates another submission.
+  The Public API doesn't support idempotency keys. A repeat of an accepted submission within 10 minutes, with the same values from the same origin, IP address, and browser, gets the first submission's answer and causes none of these side effects. A form can turn this off. See [Duplicate submissions](/integrations/submissions-and-errors#duplicate-submissions).
 </Note>

@@ -98,14 +98,24 @@ The `message` describes the first problem the API found:
 | Message | Likely cause |
 | --- | --- |
 | `Request validation failed.` with `details` | The JSON body is not a `{ "values": { ... } }` envelope |
-| `Unknown submission field: <key>.` | The markup or a cached definition is out of date, or the request submitted a Content field key |
+| `A submission can send at most 50 fields the form doesn't have; this one sent <n>.` | The request sent more than 50 keys the form has no field for. Compare the names your site sends with the form's field keys. Fewer such keys don't cause an error; see [A value is missing from submissions](#a-value-is-missing-from-submissions). |
 | `<Label> is required.` | A required field was empty or missing |
 | `<Label> contains an unknown option value.` | Choice options changed since you copied the markup |
 | `<Label> must match <Target label>.` | A Confirm value differs from its target |
-| `Submission rejected.` | The honeypot input has a value |
-| `Form field <key> doesn't take files.` | The form contains a file input, and the visitor chose a file |
+| `Submission rejected.` | The honeypot input has a value. If real visitors get this, check that the honeypot name contains no word that browsers autofill, such as `email`, `company`, or `address` |
+| `Form field <key> doesn't take files.` | A file input has the key of one of the form's fields, and the visitor chose a file. File uploads aren't supported. |
 
 After you change fields or options, copy the generated HTML again and refresh any cached definitions.
+
+### A value is missing from submissions
+
+The form has no field with the key your site sent, so Formbrew dropped the value and kept the rest of the submission. This happens when the markup or a cached definition is out of date, after you delete or rename a field, or when your site adds values such as `utm_source`.
+
+The submit response lists those keys in `ignoredFields`, and the submission's page in the dashboard shows them as **Dropped fields**. To keep the value from now on, add a field with that key, such as a Hidden field. Otherwise, remove the input from your site. See [Fields the form doesn't have](/integrations/submissions-and-errors#fields-the-form-doesnt-have).
+
+### Two submissions arrived as one
+
+Formbrew keeps one copy when the same values arrive from the same origin, IP address, and browser within 10 minutes. The repeat gets the first submission's ID and sends no emails or webhooks. When you test, change a value between submissions. If identical answers are normal for your form, clear **Keep one copy when the same submission arrives twice** under **Duplicate submissions** in the [form settings](/dashboard-guide/forms#form-settings). See [Duplicate submissions](/integrations/submissions-and-errors#duplicate-submissions).
 
 ### Form changed during submission
 

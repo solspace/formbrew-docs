@@ -127,11 +127,11 @@ Then choose:
 1. **Workspaces:** the workspaces the agent may work in. **All workspaces** also covers workspaces you create or join later. With more than one, also choose the **Default workspace**, where the agent works when it doesn't name a workspace.
 2. **Access:** what the agent may do, from the same presets as [management tokens](/dashboard-guide/agent-access#choose-permissions): **Build forms**, **Build and manage**, **Read-only**, or **Custom**. For a verified app, **Build forms** is selected. The access applies in each workspace you chose, limited to what your role allows there.
 3. **New workspaces:** with **Build and manage** or **Custom**, you can let the agent create workspaces. You own each one, the agent gets the same access there, and Formbrew emails you about it. One connection can create up to 5.
-4. **Expiration:** **Never**, the default, keeps the connection until you disconnect it. **On a date** ends it at the end of the day you pick. Either way, an agent that goes unused for 30 days has to connect again.
+4. **Expiration:** **Never**, the default, keeps the connection while the app keeps using it: each use renews it, so it ends only when you disconnect it or after 30 days without use. **On a date** ends it at the end of the day you pick, even while the app uses it, and then the app has to connect again.
 
 If you aren't in any workspace yet, the page says the app creates your first one instead of listing workspaces. Choose **Build and manage** or **Custom**; **New workspaces** is already ticked and can't be unticked. Once you approve, the agent creates the workspace with `create_workspace`, you own it, and the agent works there with the access you chose.
 
-If the app connected before, the page lists its earlier connections, and you can choose to disconnect them. Otherwise they keep working.
+If the app connected before, the page fills in your choices from its newest earlier connection, such as after a connection expired, as far as your workspaces and roles still allow. Check them before you approve. The page also lists the app's earlier connections, and you can choose to disconnect them; expired ones are already ticked. Otherwise they keep working.
 
 Click **Approve**. If you didn't sign in within the last 10 minutes, Formbrew asks you to [confirm it's you](/dashboard-guide/account#confirm-its-you) first. Formbrew emails you about the new connection, and the agent continues.
 
@@ -214,7 +214,7 @@ The agent sees `create_workspace` only when you allowed it to create workspaces 
 | `get_form` | `forms:read` | Reads a form's settings, status, allowed origins, and fields, in the shape the [field tools](#fields) take. |
 | `create_form` | Create forms | Creates an active form, optionally with its fields (`forms:edit`), allowed origins (`forms:origins`), a public form token (`tokens:create`), and the integration code for a framework. Each part needs its action on all forms or on the forms the token creates. Everything is checked first, so a refused call creates nothing. |
 | `duplicate_form` | `forms:read` on the original, and Create forms with `forms:edit` where the copy goes | Copies a form into a new active form, in its workspace or, with `targetWorkspace`, another the connection reaches: fields, layout, settings, and email settings (with `email:read` on the original and `email:read` and `email:edit` on new forms). Allowed origins, notification recipients, webhooks, public form tokens, and the success redirect URL aren't copied. `warnings` name anything else left out, such as features the target workspace's plan lacks. |
-| `update_form_settings` | `forms:edit`, or `security:edit` for the honeypot input name | Changes the name, slug, submit button label, success message, success redirect URL, WebMCP setting, or honeypot input name. A new name also makes a new slug unless you give one. |
+| `update_form_settings` | `forms:edit`, or `security:edit` for the honeypot input name | Changes the name, slug, submit button label, success message, success redirect URL, WebMCP setting, [duplicate submissions](/integrations/submissions-and-errors#duplicate-submissions) setting, or honeypot input name. A new name also makes a new slug unless you give one. |
 | `set_form_status` | `forms:activate` | Activates or deactivates a form. |
 | `set_allowed_origins` | `forms:origins` | Replaces the allowed origins. Origins you leave out stop working at once. |
 | `archive_form` | `forms:archive` | Archives a form: it stops loading and taking submissions, and its fields, submissions, and public form tokens are kept. |
@@ -274,7 +274,7 @@ Every change to a form's fields, settings, or allowed origins saves a version, s
 | --- | --- | --- |
 | `search_submissions` | `submissions:read` | Searches submissions, newest first, in one form or every form the token can read submissions on: by date, status, text, or `origin`, the website they were sent from, such as `https://www.example.com`. Test submissions appear only with `test`. Returns summaries with a short preview of the values. |
 | `count_submissions` | `submissions:read` | Counts submissions with the same filters, in total or per form, day, or status. |
-| `get_submission` | `submissions:read` | Reads one submission in full. |
+| `get_submission` | `submissions:read` | Reads one submission in full. `ignoredFields` lists keys it sent that the form has no field for, whose values were dropped, and `duplicateCount` how many repeats of it arrived within 10 minutes. Each appears only when there are any. |
 | `update_submission` | `submissions:edit` | Changes a submission's status and internal notes. Submitted values never change. |
 | `mark_submissions_spam` | `submissions:edit` | Marks up to 100 submissions of one form as spam. If any of them is unknown, in trash, still being checked, or a test submission, nothing changes. Spam moves to trash 30 days after it was marked unless someone marks it not spam first. |
 | `trash_submissions` | `submissions:delete` | Moves up to 100 submissions of one form to trash, after a [confirmation](#confirm-before-a-loss). If any of them is unknown, nothing moves. |
@@ -409,7 +409,7 @@ If the site uses the hosted embed, also [check the embed script with curl](/inte
 | --- | --- |
 | `form_status` | The form is active. |
 | `honeypot` | The honeypot input is empty. |
-| `validation` | Every value is valid, or the first error. |
+| `validation` | Every value is valid, or the first error. The message names keys the form has no field for, whose values were dropped. |
 | `plan_limit` | The workspace has room under this month's plan limit. Test submissions don't count toward it. |
 | `ai_spam_check` | Whether a real submission would get the AI spam check. Test submissions never do, so this step is always `skipped`. When the check is off, the message says why (the plan, the workspace, or the form) and who turns it on. Agents can't: whether submissions go to an AI model is a person's decision on formbrew.com. |
 

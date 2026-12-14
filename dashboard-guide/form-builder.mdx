@@ -53,7 +53,7 @@ Formbrew derives the initial key from the label. It lowercases the label, replac
 While the key still matches the value generated from the label, changing the label updates the key too. After you customize the key, later label changes keep it.
 
 <Warning>
-  Changing a key changes the submission contract. Update custom frontend code and downstream webhook consumers before changing keys on a form that websites already use.
+  Changing a key changes the submission contract. Update custom frontend code and downstream webhook consumers before changing keys on a form that websites already use. A website that still sends the old key loses that value: Formbrew drops it, or refuses the submission when the field is required.
 </Warning>
 
 ## Arrange fields in rows
@@ -74,6 +74,8 @@ The hosted embed and the managed JavaScript and React renderers show the same ro
 ## Delete fields
 
 Select **Delete field** in the **Edit field** panel to remove the selected field from your draft. Formbrew deletes the field when you save.
+
+Websites that still send the deleted field's key keep working. Formbrew drops that value and lists the key on the submission. See [Fields the form doesn't have](/integrations/submissions-and-errors#fields-the-form-doesnt-have).
 
 You cannot delete a field while a Confirm field targets it. Retarget or delete the Confirm field first.
 

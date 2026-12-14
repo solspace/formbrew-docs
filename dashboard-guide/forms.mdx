@@ -40,6 +40,7 @@ In the builder, select an empty area of the preview, or the preview submit butto
 | Success message | The message returned after an accepted submission, and shown on the hosted success page of [plain HTML forms](/integrations/html#after-a-native-submission). An empty value becomes `Thanks for your submission.` |
 | Success redirect URL | Paid plans only. Where plain HTML forms send visitors after an accepted submission, instead of the hosted success page. It must be on one of the form's allowed origins. Leave it empty to use the hosted page. |
 | WebMCP | Whether forms that the Formbrew SDKs or the embed render (`0.9.0` or later) let an AI agent in a visitor's browser fill them in. The visitor still checks the answers and sends the form. On by default; a page's own `webMcp` option overrides it. See [WebMCP](/integrations/webmcp). |
+| Duplicate submissions | Whether Formbrew keeps one copy when the same submission arrives twice: the same answers from the same IP address and browser within 10 minutes, such as after a double click or a retry on a slow connection. The repeat gets the first submission's result and sends no emails or webhooks. On by default. Turn it off when identical answers are normal, as in a poll. See [Duplicate submissions](/integrations/submissions-and-errors#duplicate-submissions). |
 
 Select **Save changes** to save form settings together with any field changes.
 
@@ -55,7 +56,9 @@ The honeypot is a text input that people do not see but spam bots often fill in.
 
 Managed Formbrew forms add the honeypot input automatically. For a plain HTML form, add a visually hidden text input with the honeypot name. Do not use `type="hidden"`, and keep the input empty.
 
-The honeypot name must start with `_` and contain 4 to 80 letters, numbers, underscores, or hyphens. Choose a name that is not also a field key.
+The honeypot name must start with `_` and contain 4 to 80 letters, numbers, underscores, or hyphens. Choose a name that is not also a field key. Avoid words such as `email`, `company`, `address`, or `website`: browsers and password managers fill in inputs named like that, and Formbrew would then reject a real person's submission. Generated names, such as `_fb_k3m9x2q7`, contain no words.
+
+Generated names used to end in a word such as `_url` or `_company`. Formbrew removed that word from existing forms in December 2026. A plain HTML form that still sends the old name keeps working, but its honeypot no longer catches anything until you copy the new name into it.
 
 ## AI spam check
 
@@ -73,7 +76,7 @@ A version records:
 - The form's name, slug, submit button, success message, success redirect URL, and honeypot input name.
 - The form's allowed origins.
 
-Versions don't record the form's status, email settings, AI spam check setting, public form tokens, or webhooks. A save that changes nothing a version records creates no version.
+Versions don't record the form's status, email settings, AI spam check setting, duplicate submissions setting, public form tokens, or webhooks. A save that changes nothing a version records creates no version.
 
 Formbrew keeps every version from the last 30 days, and always at least the latest 50. A form created before Formbrew kept versions starts its history at its next change, with a **Version history started** entry that shows the form as it was before.
 

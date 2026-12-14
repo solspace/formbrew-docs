@@ -31,7 +31,7 @@ Paths are relative to `https://api.formbrew.com/management/v1`. Unless noted, op
 | `GET` | `/forms` | Lists non-archived forms, newest first, with fields embedded. |
 | `POST` | `/forms` | Creates an `ACTIVE` form with a generated honeypot field name. |
 | `GET` | `/forms/{formId}` | Gets one non-archived form and its fields. |
-| `PATCH` | `/forms/{formId}` | Updates the name, slug, status, submit-button label, success message, or honeypot field name. |
+| `PATCH` | `/forms/{formId}` | Updates the name, slug, status, submit-button label, success message, success redirect URL, WebMCP setting, duplicate submissions setting, or honeypot field name. |
 | `PUT` | `/forms/{formId}/definition` | Replaces the form settings and complete field list in one request. |
 | `PUT` | `/forms/{formId}/origins` | Replaces the complete allowed-origin list. |
 | `DELETE` | `/forms/{formId}` | Archives a form. |
@@ -39,6 +39,8 @@ Paths are relative to `https://api.formbrew.com/management/v1`. Unless noted, op
 | `POST` | `/forms/{formId}/restore` | Restores an archived form as `DEACTIVATED`. |
 
 Creating a form requires `name`; slug, submit-button label, and success message are optional. Formbrew normalizes slugs and makes them unique within the workspace.
+
+`duplicateDetectionEnabled`, on by default, decides whether a repeat of a submission within 10 minutes is answered as the first one instead of being stored again. See [Duplicate submissions](/integrations/submissions-and-errors#duplicate-submissions). `POST /forms`, `PATCH /forms/{formId}`, and the definition operation's `form` accept it, and it needs `forms:edit`.
 
 A form's `status` is `ACTIVE`, `DEACTIVATED`, or `ARCHIVED`. Only an `ACTIVE` form serves its definition and accepts submissions through the [Public API](/api-reference/public-overview#access-model). It also needs a matching allowed origin and a usable public form token. A `DEACTIVATED` form keeps its fields, allowed origins, and public form tokens.
 
@@ -104,6 +106,8 @@ Token responses include the complete publishable `tokenValue`, status, expiratio
 | `GET` | `/forms/{formId}/submissions/spam` | Lists up to 500 submissions marked as spam that aren't in trash, most recently marked first, with who marked them and when they move to trash. |
 | `GET` | `/forms/{formId}/submissions/trash` | Lists trashed submissions with who deleted them and when they will be permanently deleted. |
 | `POST` | `/forms/{formId}/submissions/restore` | Restores the listed trashed submissions (1 to 100) with their status and notes, or none of them if any ID isn't in trash. |
+
+Each submission has `ignoredFields`, the keys it sent that the form has no field for, whose values Formbrew dropped, and `duplicateCount`, how many [repeats](/integrations/submissions-and-errors#duplicate-submissions) of it arrived within 10 minutes. Both are empty or `0` when there were none.
 
 You can't change submitted values, metadata, request origin, user agent, or form schema version. Status accepts `NEW`, `REVIEWED`, `SPAM`, or `ARCHIVED`. Archiving hides a submission from the list and export but doesn't prevent direct retrieval.
 

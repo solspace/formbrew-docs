@@ -51,17 +51,17 @@ Repeated names become arrays. Names that begin with `_` become metadata keys wit
 
 ### Multipart
 
-`multipart/form-data` follows the same rules as URL-encoded input. Formbrew accepts text parts, up to 1 MiB of them in total, and ignores empty file inputs. It rejects file parts with `400` because file uploads aren't supported.
+`multipart/form-data` follows the same rules as URL-encoded input. Formbrew accepts text parts, up to 1 MiB of them in total, and ignores empty file inputs. It rejects a file part for one of the form's fields with `400`, because file uploads aren't supported. It drops a file part whose name the form has no field for, as it drops other values the form has no field for.
 
 ### Responses to HTML form posts
 
-The API responds with JSON for every content type, including native HTML form posts. It doesn't redirect after a submission. To keep visitors on your page, see [Plain HTML](/integrations/html).
+A URL-encoded or multipart post whose `Accept` header lists `text/html` is a native post from a browser. When it succeeds, the API answers with a `303` redirect to the hosted success page, or to the form's success redirect URL. When it's refused, the API answers with the hosted error page, with the same status code. Every other request gets JSON. See [After a native submission](/integrations/html#after-a-native-submission).
 
 ## Validation
 
 Formbrew validates values against the form's current definition:
 
-- Formbrew rejects unknown field keys.
+- Formbrew drops values for keys the form has no field for and lists the keys in the response's `ignoredFields`. It rejects a submission that sends more than 50 such keys. See [Fields the form doesn't have](/integrations/submissions-and-errors#fields-the-form-doesnt-have).
 - Formbrew enforces required values.
 - Formbrew enforces type rules, including length, email, number, integer, range, URL, HTTPS, and date and time formats.
 - Choice values must match one of the field's current options.
@@ -70,6 +70,8 @@ Formbrew validates values against the form's current definition:
 - Formbrew rejects a non-empty honeypot field with a generic message.
 
 See [Fields](/dashboard-guide/fields) for each field's value and validation behavior.
+
+A repeat of an accepted submission within 10 minutes, with the same values from the same origin, IP address, and browser, gets the first submission's answer, and Formbrew stores nothing new. See [Duplicate submissions](/integrations/submissions-and-errors#duplicate-submissions).
 
 ## Error envelope
 
@@ -92,7 +94,7 @@ Errors that occur while reading the body use the same envelope with a framework 
 
 | Status | Typical meaning |
 | --- | --- |
-| `400` | Invalid or malformed body, invalid form values or metadata, a filled honeypot, or a file part |
+| `400` | Invalid or malformed body, invalid form values or metadata, more than 50 keys the form has no field for, a filled honeypot, or a file part for one of the form's fields |
 | `401` | The public form token is revoked or expired |
 | `402` | The workspace has reached its monthly submission limit (submissions only) |
 | `403` | The origin is missing, malformed, or not allowed, or the form is deactivated (`FORM_DEACTIVATED`) |
