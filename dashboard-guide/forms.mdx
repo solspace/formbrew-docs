@@ -52,7 +52,7 @@ If another form in the workspace already uses the slug, Formbrew adds a suffix s
 
 ## Honeypot input
 
-The honeypot is a text input that people do not see but spam bots often fill in. Formbrew rejects any submission where the honeypot has a value. It does not store rejected submissions.
+The honeypot is a text input that people do not see but spam bots often fill in. Formbrew rejects any submission where the honeypot has a value. It does not store rejected submissions. The form's [**Refused**](/dashboard-guide/submissions#refused-submissions) view counts them, without their values.
 
 Managed Formbrew forms add the honeypot input automatically. For a plain HTML form, add a visually hidden text input with the honeypot name. Do not use `type="hidden"`, and keep the input empty.
 

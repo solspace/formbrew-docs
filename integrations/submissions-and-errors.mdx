@@ -104,6 +104,8 @@ A native HTML form gets a hosted error page instead of JSON, with the same statu
 
 To try how your site handles these errors, a test submission from local development can ask for one with [`testOutcome`](/integrations/public-access#fixed-test-outcomes).
 
+Formbrew records every refused submission except `404` for 30 days, without the submitted values. To see what your visitors got, open the form's [**Refused**](/dashboard-guide/submissions#refused-submissions) view.
+
 See [troubleshooting](/integrations/troubleshooting) for how to diagnose each case.
 
 ## Field normalization

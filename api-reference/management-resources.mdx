@@ -106,6 +106,7 @@ Token responses include the complete publishable `tokenValue`, status, expiratio
 | `GET` | `/forms/{formId}/submissions/spam` | Lists up to 500 submissions marked as spam that aren't in trash, most recently marked first, with who marked them and when they move to trash. |
 | `GET` | `/forms/{formId}/submissions/trash` | Lists trashed submissions with who deleted them and when they will be permanently deleted. |
 | `POST` | `/forms/{formId}/submissions/restore` | Restores the listed trashed submissions (1 to 100) with their status and notes, or none of them if any ID isn't in trash. |
+| `GET` | `/forms/{formId}/submissions/refused` | Lists up to 200 refused public submissions from the last 30 days, most recent first. |
 
 Each submission has `ignoredFields`, the keys it sent that the form has no field for, whose values Formbrew dropped, and `duplicateCount`, how many [repeats](/integrations/submissions-and-errors#duplicate-submissions) of it arrived within 10 minutes. Both are empty or `0` when there were none.
 
@@ -118,6 +119,18 @@ Trashed submissions are excluded from every list, read, and export, and from [se
 A management token with `submissions:restore` can restore only the submissions it moved to trash itself. If the list includes any other submission, such as one a person or another token deleted, or spam that Formbrew moved to trash, the request returns `404` with `NOT_FOUND`, `details.submissionIds` lists those IDs, and nothing is restored. Tokens can't list the trash or spam views; only the dashboard can.
 
 Submissions with the `SPAM` status have a `spamMarkedAt` time. Formbrew moves them to trash 30 days after that, and the trash entry's `deletedBy.system` is `spam_retention`. Restoring spam returns it with `SPAM` status and a new `spamMarkedAt`. See [Spam](/dashboard-guide/submissions#spam).
+
+The refused list shows why the form's public submissions didn't arrive. Formbrew never keeps the submitted values. Each row counts the refusals that one sender got with one answer in one UTC hour:
+
+- `statusCode`, `code`, and `message`: what the sender got, such as `403`, `FORBIDDEN`, and `Origin is not allowed for this form.`
+- `issues`: the problems behind a `VALIDATION_ERROR` for a malformed request, or an empty list.
+- `test`: `true` when the request came from a local development origin the form doesn't list.
+- `origin`: the request's `Origin` header as sent, which can be the text `null`, or else the origin of its `Referer`.
+- `ipPrefix`: the sender's network with its last part zeroed, such as `203.0.113.0/24` or `2001:db8:abcd::/48`.
+- `userAgent`: the sender's `User-Agent` header, up to 300 characters.
+- `count`, `firstSeenAt`, and `lastSeenAt`: how many times, and when the first and last refusal happened.
+
+When a form refuses more than 50 different senders or answers in one hour, Formbrew counts the rest together, with `origin`, `ipPrefix`, and `userAgent` set to `null`. Responses with `404`, such as for an unknown token, aren't recorded. A row is deleted 30 days after its last refusal. A management token needs `submissions:read`. See [Refused submissions](/dashboard-guide/submissions#refused-submissions).
 
 Exporting, and getting an export link, require the owner, admin, or editor role, or the export capability on your membership. Only people download exports. A management token with `submissions:export` gets an export link instead: `url` opens the form's **Submissions** page on formbrew.com, where a signed-in person allowed to export downloads the file. The link carries only the export's filters, such as `includePending`, never submission data, and getting it reads no submissions.
 

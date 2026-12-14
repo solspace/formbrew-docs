@@ -1,9 +1,9 @@
 ---
 title: "Submissions"
-description: "Review submitted values, update workflow status, add internal notes, review spam, export submissions, and delete or restore them."
+description: "Review submitted values, update workflow status, add internal notes, review spam, see refused submissions, export submissions, and delete or restore them."
 ---
 
-Open a form and select **Submissions** to view its inbox. The tab has four views: **Inbox**, **Spam**, **Trash**, and **Test**. Newest submissions appear first. Each row shows its status, ID, creation time, and up to four submitted values.
+Open a form and select **Submissions** to view its inbox. The tab has five views: **Inbox**, **Spam**, **Trash**, **Test**, and **Refused**. Newest submissions appear first. Each row shows its status, ID, creation time, and up to four submitted values.
 
 The inbox shows 50 submissions at a time, with the total beside its title. With more than 50, select **Older** and **Newer**, above or below the list, to move between pages.
 
@@ -18,7 +18,7 @@ Select **Refresh** to load new submissions.
 | Spam | Accepted by the API but later classified as unwanted. Moves the submission to the **Spam** view. |
 | Archived | Removed from the inbox. |
 
-Formbrew rejects submissions that fill in the [honeypot input](/dashboard-guide/forms#honeypot-input) and never stores them. They do not appear in the inbox.
+Formbrew rejects submissions that fill in the [honeypot input](/dashboard-guide/forms#honeypot-input) and never stores them. They do not appear in the inbox. The [**Refused**](#refused-submissions) view counts them, without their values.
 
 ## Review a submission
 
@@ -93,6 +93,34 @@ To try the form's webhooks and email notifications from local development, turn 
 It turns itself off after 24 hours. The form delivers at most 50 test submissions in 24 hours, and **Test** shows how many it used. Past that, test submissions are kept but send nothing. **Activity** shows who turned test deliveries on or off. See [Test deliveries](/integrations/public-access#test-deliveries).
 
 To make submissions from an origin real, add it to the form's allowed origins in **Public access**.
+
+## Refused submissions
+
+Switch to **Refused** to see why submissions from your site didn't arrive. The view lists the submissions Formbrew refused in the last 30 days, most recent first. Common reasons are an origin the form doesn't allow, a failed field rule, and too many requests.
+
+Each entry shows:
+
+- The message the sender got, with the status and error code, such as `403 FORBIDDEN`. A malformed request also lists its problems.
+- **Test**, when the request came from a local development origin the form doesn't list.
+- When the last refusal happened. When one sender got the same answer more than once in the same hour, the entry shows how many times, and since when.
+- The origin the request came from, or **No origin**, the sender's network, and the browser (`User-Agent` header).
+
+Formbrew never keeps what a refused submission sent: no values and no metadata. It keeps the sender's IP address with its last part zeroed, such as `203.0.113.0/24`. That names a network, not a person. When a form refuses more than 50 different senders or answers in one hour, Formbrew counts the rest together, without their origin, network, or browser. Those entries show **many senders**.
+
+The view includes:
+
+- Every refused submission whose public form token belongs to the form, including revoked and expired tokens.
+- Refused submissions from plain HTML forms. The visitor still sees the hosted error page.
+
+The view doesn't include:
+
+- Requests with an unknown token, to an archived form, or to a workspace that is no longer active. They get `404`.
+- Accepted submissions, including [repeats](/integrations/submissions-and-errors#duplicate-submissions) that Formbrew answers as the first submission.
+- Requests for the form's definition, and hosted success page views.
+
+A new refusal can take a few seconds to appear. Select **Refresh** to load new entries. The view shows the 200 most recent entries. Formbrew deletes an entry 30 days after its last refusal, and deletes a form's entries with the form.
+
+Every member who can open the form can see the view. Agents with `submissions:read` can read the same list with [`list_refused_submissions`](/agents/mcp#submissions) or the [Management API](/api-reference/management-resources#submissions).
 
 ## Schema changes
 

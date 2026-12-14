@@ -15,6 +15,14 @@ Most integration failures come from the public-access setup: the allowed origins
 
 If no request reaches `api.formbrew.com`, the problem is on the page: the script did not load, the code did not run, or a Content Security Policy blocked the connection.
 
+## See refused submissions
+
+When submissions from your live site don't arrive and you can't reproduce the problem, open the form's **Submissions** tab and switch to **Refused**. It lists the refusals from the last 30 days with their status, `error`, and `message`, the origin and browser each came from, and how many times each happened. Formbrew doesn't keep the submitted values. See [Refused submissions](/dashboard-guide/submissions#refused-submissions).
+
+Agents can read the same list with the MCP tool [`list_refused_submissions`](/agents/mcp#submissions) or with `GET /forms/{formId}/submissions/refused` in the [Management API](/api-reference/management-resources#submissions).
+
+The view doesn't list `404` responses, such as for an unknown token. If it's empty, check that the site uses one of this form's public form tokens, and that requests reach `api.formbrew.com`. A new refusal can take a few seconds to appear.
+
 ## Check the definition with curl
 
 Request the public definition with the origin of your website:
@@ -60,6 +68,8 @@ The request origin is not one of the form's [allowed origins](/integrations/publ
 - Native HTML form posts send `Origin: null` when the site's `Referrer-Policy` is `no-referrer` or `same-origin`.
 - Server-side requests need an explicit `origin` in the SDK or an `Origin` header.
 
+The form's [**Refused**](#see-refused-submissions) view shows the origin each refused request sent, including `null`.
+
 The response is readable JSON rather than a CORS error because the Public API answers CORS requests from any HTTP or HTTPS origin before it checks the allowed origins.
 
 ### Form deactivated
@@ -87,7 +97,7 @@ Generate a new token in **Public access**, deploy it, and remove the old token f
 
 **Response:** `429` `RATE_LIMIT_EXCEEDED`, or `503` `RATE_LIMIT_UNAVAILABLE`
 
-The client exceeded a [request limit](/integrations/submissions-and-errors#request-limits), or rate limiting was temporarily unavailable. Stop automatic retries and try again later. If your server fetches definitions for server rendering, cache the result: all of your server's requests share one IP address.
+The client exceeded a [request limit](/integrations/submissions-and-errors#request-limits), or rate limiting was temporarily unavailable. Stop automatic retries and try again later. If your server fetches definitions for server rendering, cache the result: all of your server's requests share one IP address. For submissions, the form's [**Refused**](#see-refused-submissions) view shows how many were refused and from which network.
 
 ### Validation errors
 

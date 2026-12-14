@@ -106,7 +106,7 @@ To check how your site handles a refused submission, a test submission can ask f
 | `invalid` | `400` with `VALIDATION_ERROR`, naming the form's first input field as required |
 | `spam` | `400` with `VALIDATION_ERROR` and `Submission rejected.`, as for a filled-in honeypot |
 
-The answer comes only after every real check passed, so a real refusal still answers first. It has the real status, code, and message, plus `details.testOutcome`, and Formbrew stores nothing. The request still counts toward the [request limits](/integrations/submissions-and-errors#request-limits), and an unknown value returns `400`. Submissions from allowed origins ignore `testOutcome`, so a parameter left in your site's code changes nothing in production.
+The answer comes only after every real check passed, so a real refusal still answers first. It has the real status, code, and message, plus `details.testOutcome`, and Formbrew stores no submission. The request still counts toward the [request limits](/integrations/submissions-and-errors#request-limits), and an unknown value returns `400`. Submissions from allowed origins ignore `testOutcome`, so a parameter left in your site's code changes nothing in production. Like other refusals, these answers appear in the form's [**Refused**](/dashboard-guide/submissions#refused-submissions) view, marked **Test**.
 
 <CodeGroup>
 
@@ -187,6 +187,7 @@ curl https://api.formbrew.com/v1/forms/YOUR_PUBLIC_FORM_TOKEN \
 | Production works but a preview or second environment fails | Add that environment's origin separately |
 | Local requests fail | Use `localhost`, `127.0.0.1`, or `[::1]`, or add the exact origin you use |
 | Local submissions don't reach the inbox, emails, or webhooks | They're [test submissions](#local-development-and-test-submissions). Find them under **Test** in the form's **Submissions** tab, and turn on [test deliveries](#test-deliveries) to send them to webhooks and owner notifications. |
+| You don't know which origin the site sends | Open **Refused** in the form's **Submissions** tab. It shows the origin of each refused submission. See [Refused submissions](/dashboard-guide/submissions#refused-submissions). |
 | `www` fails | Add both apex and `www` origins if both serve the form |
 | Request sends `Origin: null` | Serve the page over HTTP(S), not from a local file or sandboxed frame. For native HTML forms, check your `Referrer-Policy`. |
 | Server request fails | Set `origin` in the SDK or `Origin` in raw HTTP |
