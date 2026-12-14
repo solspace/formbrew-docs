@@ -139,7 +139,7 @@ Restoring needs `forms:edit`. It also needs `forms:origins` when the version's a
 
 ## Find a form
 
-When you have a public form token from a site's code, or the site's address, but not the form's ID, `GET /forms?publicToken=fbf_…` returns the form that token belongs to, even after the token was revoked or expired. `GET /forms?origin=https://www.example.com/contact` returns the forms that list that site among their allowed origins; a page's full address works too. Give both to narrow it down. Only forms the token can read in its workspace match. `GET /forms/archived` takes the same filters.
+When you have a public form token from a site's code, or the site's address, but not the form's ID, `GET /forms?publicToken=fbf_…` returns the form that token belongs to, even after the token was revoked or expired. `GET /forms?origin=https://www.example.com/contact` returns the forms that list that site, with or without `www.`, among their allowed origins; a page's full address works too. Give both to narrow it down. Only forms the token can read in its workspace match. `GET /forms/archived` takes the same filters.
 
 ## Duplicate a form
 

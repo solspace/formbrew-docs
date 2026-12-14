@@ -25039,14 +25039,14 @@
         "parameters": [
           {
             "schema": {
-              "description": "A website origin, or the address of a page on it, such as https://www.example.com/contact. Only forms that list that origin among their allowed origins match.",
+              "description": "A website origin, or the address of a page on it, such as https://www.example.com/contact. Only forms that list that origin, with or without www., among their allowed origins match.",
               "type": "string",
               "minLength": 1,
               "maxLength": 2048
             },
             "in": "query",
             "name": "origin",
-            "description": "A website origin, or the address of a page on it, such as https://www.example.com/contact. Only forms that list that origin among their allowed origins match."
+            "description": "A website origin, or the address of a page on it, such as https://www.example.com/contact. Only forms that list that origin, with or without www., among their allowed origins match."
           },
           {
             "schema": {
@@ -30053,14 +30053,14 @@
         "parameters": [
           {
             "schema": {
-              "description": "A website origin, or the address of a page on it, such as https://www.example.com/contact. Only forms that list that origin among their allowed origins match.",
+              "description": "A website origin, or the address of a page on it, such as https://www.example.com/contact. Only forms that list that origin, with or without www., among their allowed origins match.",
               "type": "string",
               "minLength": 1,
               "maxLength": 2048
             },
             "in": "query",
             "name": "origin",
-            "description": "A website origin, or the address of a page on it, such as https://www.example.com/contact. Only forms that list that origin among their allowed origins match."
+            "description": "A website origin, or the address of a page on it, such as https://www.example.com/contact. Only forms that list that origin, with or without www., among their allowed origins match."
           },
           {
             "schema": {
@@ -47116,7 +47116,7 @@
                     "type": "array",
                     "items": {
                       "type": "string",
-                      "description": "A website origin: scheme, host and optional port, such as https://www.example.com. No path."
+                      "description": "A website origin: scheme, host and optional port, such as https://www.example.com. No path. It covers its site with and without www. on the same scheme and port; http and https are separate."
                     }
                   }
                 },

@@ -51,10 +51,10 @@ The output must equal the part of the `integrity` attribute after `sha384-`.
 
 **Response:** `403` `FORBIDDEN`, `Origin is not allowed for this form.`
 
-The request origin is not one of the form's [allowed origins](/integrations/public-access#allowed-origins). Compare the page's exact origin with the list in **Public access**:
+The request origin is not one of the form's [allowed origins](/integrations/public-access#allowed-origins). Compare the page's origin with the list in **Public access**:
 
 - `http` and `https` are different origins.
-- `www.example.com` and `example.com` are different origins.
+- `www.example.com` and `example.com` count as the same site, but `shop.example.com` is another origin.
 - Development servers on `localhost`, `127.0.0.1`, or `[::1]` work unlisted, but make only [test submissions](/integrations/public-access#local-development-and-test-submissions). Other local addresses, such as `192.168.1.10`, need their exact origin and port.
 - Pages opened from a local file or a sandboxed frame send `Origin: null`, which Formbrew always rejects.
 - Native HTML form posts send `Origin: null` when the site's `Referrer-Policy` is `no-referrer` or `same-origin`.

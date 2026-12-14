@@ -9,7 +9,7 @@ Both form endpoints check the request origin against the form's allowed origins.
 
 1. If the request has an `Origin` header, Formbrew uses it.
 2. If `Origin` is absent, Formbrew uses the origin portion of `Referer`.
-3. The resulting origin must exactly match one of the form's allowed origins.
+3. The resulting origin must match one of the form's allowed origins: the same scheme, hostname, and port, where a hostname with and without `www.` counts as the same. `http` and `https` don't match each other.
 
 Formbrew rejects `Origin: null`, malformed origins, origins that include a path, and non-HTTP(S) origins with `403`. If you call the API from a server or another non-browser client, send an `Origin` header that matches an allowed origin.
 

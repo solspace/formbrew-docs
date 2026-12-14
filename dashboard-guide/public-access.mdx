@@ -28,8 +28,10 @@ Type an origin and press Enter, Space, or Tab to add it. You can also paste seve
 - Origins cannot contain a username or password.
 - Wildcards are not supported. A value such as `https://*.example.com` does not match requests from its subdomains. Add each subdomain explicitly.
 
+An origin also covers its site with and without `www.`: `https://example.com` covers `https://www.example.com`, and the other way round, on the same scheme and port. Other subdomains aren't covered.
+
 <Warning>
-  `https://example.com` and `https://www.example.com` are different origins, and so are the same hostname with two ports.
+  `http://` and `https://` versions of a site are different origins, and so are the same hostname with two ports. A site that serves both needs both listed.
 </Warning>
 
 You can remove every allowed origin, even from an active form. Websites then can't load or submit the form until you add an origin again; only local development keeps working, with test submissions.
