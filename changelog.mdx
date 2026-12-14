@@ -6,6 +6,12 @@ rss: true
 
 `@formbrew/js`, `@formbrew/react`, and `@formbrew/embed` share one version and are released together. Pin an exact version, and read a release's migration notes before you upgrade to it. The [JavaScript](/integrations/javascript), [React](/integrations/react), and [embed](/integrations/embed) pages always show the current version.
 
+<Update label="0.10.0" description="December 14, 2026">
+  - **Dropped fields:** when a submission sends keys the form has no field for, Formbrew keeps the submission and drops those values instead of refusing it. The submit result has `ignoredFields`, the keys it dropped, and `@formbrew/js` warns about them in the browser console, so you notice when a page and its form disagree. `@formbrew/react` and the embed warn too.
+
+  **Migration:** none. A page that sent a key the form doesn't have used to get a `VALIDATION_ERROR`; its submission is now kept, whichever version it runs. A post with more than 50 such keys is still refused.
+</Update>
+
 <Update label="0.9.0" description="December 11, 2026">
   - **WebMCP on by default:** each form has a **WebMCP** setting in the dashboard, on unless you turn it off. When a page leaves out `webMcp` (`web-mcp` on the embed), the form follows the setting. `webMcp: false` (`webMcp={false}` in React, `web-mcp="false"` on the embed) turns it off on that page, and `true` turns it on whatever the setting. See [WebMCP](/integrations/webmcp).
   - The public form definition has `webMcpEnabled`, the form's setting.
