@@ -54,17 +54,19 @@ Under **Access**, start from a preset:
 | --- | --- |
 | **Form implementation** | The default. Create forms, then read, edit, activate, and deactivate the forms it creates, manage their allowed origins, and manage their public form tokens. It grants nothing on your existing forms. |
 | **Build forms** | The same actions on every form in the workspace, including forms created later, and creating forms. No submissions, email settings, spam protection, archiving, or webhooks. |
-| **Build and manage** | Every action available today, on every form and on the forms it creates, including submissions, export links, email settings, notification recipients, webhooks, spam protection, archiving, and restoring. |
-| **Read-only** | Read forms, public form tokens, email settings, submissions, and webhooks. It changes nothing. |
+| **Build and manage** | Every action available today, on every form and on the forms it creates, including submissions, uploaded files, export links, email settings, notification recipients, webhooks, spam protection, archiving, and restoring. |
+| **Read-only** | Read forms, public form tokens, email settings, submissions, and webhooks. It changes nothing and doesn't open uploaded files. |
 | **Custom** | Only the actions you select. |
 
 A preset fills in the selections below it. Formbrew saves the actions the preset holds today, not the preset itself, so actions added to Formbrew later are never added to existing tokens. Changing any selection switches to **Custom**.
 
 To choose actions yourself, grant them on **All forms** or add forms under **Specific forms**. Under **New forms**, choose whether the token can create forms and which actions it receives on them. **All forms** also covers forms created later, so Formbrew warns you before you save it. Each selection has a **Select all** control that selects every action available today.
 
-Read access is always included when a selection grants any other action. Changing email settings or adding notification recipients also includes reading email settings. Changing submissions or getting export links also includes reading submissions. Changing webhooks also includes reading them.
+Read access is always included when a selection grants any other action. Changing email settings or adding notification recipients also includes reading email settings. Changing submissions, opening uploaded files, or getting export links also includes reading submissions. Changing webhooks also includes reading them.
 
-Formbrew warns you when you select actions that read, change, or delete submissions, that send them out of Formbrew, or that change spam protection. An agent that can read submissions can copy the personal data in them. Webhooks, notification recipients, and exports send that data to other places. Spam protection changes affect how forms resist abuse.
+Formbrew warns you when you select actions that read, change, or delete submissions, that open their files or send them out of Formbrew, or that change spam protection. An agent that can read submissions can copy the personal data in them. Uploaded files can hold more, such as scans of documents, and an agent that opens one gets a link that works for anyone for 15 minutes. Webhooks, notification recipients, and exports send that data to other places. Spam protection changes affect how forms resist abuse.
+
+**Open uploaded files (clean files only)** lets the agent open the files respondents uploaded, once the malware scan finds them clean. It sees a preview of an image, with metadata such as GPS location removed, and gets a link that downloads the file for 15 minutes. Revoking the token or connection doesn't end a link the agent already has, which stops working within 15 minutes. Each file the agent opens appears in **Activity**. Without this action, an agent that reads submissions sees only each file's name, size, type, and scan status. Forms can't have File fields yet.
 
 **Restore archived forms** lets the agent list archived forms and restore them. You can add a form under **Specific forms** only while it isn't archived, so to cover a form that's already archived, grant this action on **All forms**.
 

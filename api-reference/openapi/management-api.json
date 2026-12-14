@@ -13188,7 +13188,7 @@
                         }
                       },
                       "allForms": {
-                        "maxItems": 40,
+                        "maxItems": 42,
                         "type": "array",
                         "items": {
                           "type": "string",
@@ -13207,6 +13207,7 @@
                             "email:recipients",
                             "security:edit",
                             "submissions:read",
+                            "submissions:files",
                             "submissions:edit",
                             "submissions:delete",
                             "submissions:restore",
@@ -13223,7 +13224,7 @@
                             "type": "boolean"
                           },
                           "newFormActions": {
-                            "maxItems": 40,
+                            "maxItems": 42,
                             "type": "array",
                             "items": {
                               "type": "string",
@@ -13242,6 +13243,7 @@
                                 "email:recipients",
                                 "security:edit",
                                 "submissions:read",
+                                "submissions:files",
                                 "submissions:edit",
                                 "submissions:delete",
                                 "submissions:restore",
@@ -13265,7 +13267,7 @@
                           "type": "object",
                           "properties": {
                             "actions": {
-                              "maxItems": 40,
+                              "maxItems": 42,
                               "type": "array",
                               "items": {
                                 "type": "string",
@@ -13284,6 +13286,7 @@
                                   "email:recipients",
                                   "security:edit",
                                   "submissions:read",
+                                  "submissions:files",
                                   "submissions:edit",
                                   "submissions:delete",
                                   "submissions:restore",
@@ -13782,7 +13785,7 @@
                         }
                       },
                       "allForms": {
-                        "maxItems": 40,
+                        "maxItems": 42,
                         "type": "array",
                         "items": {
                           "type": "string",
@@ -13801,6 +13804,7 @@
                             "email:recipients",
                             "security:edit",
                             "submissions:read",
+                            "submissions:files",
                             "submissions:edit",
                             "submissions:delete",
                             "submissions:restore",
@@ -13817,7 +13821,7 @@
                             "type": "boolean"
                           },
                           "newFormActions": {
-                            "maxItems": 40,
+                            "maxItems": 42,
                             "type": "array",
                             "items": {
                               "type": "string",
@@ -13836,6 +13840,7 @@
                                 "email:recipients",
                                 "security:edit",
                                 "submissions:read",
+                                "submissions:files",
                                 "submissions:edit",
                                 "submissions:delete",
                                 "submissions:restore",
@@ -13859,7 +13864,7 @@
                           "type": "object",
                           "properties": {
                             "actions": {
-                              "maxItems": 40,
+                              "maxItems": 42,
                               "type": "array",
                               "items": {
                                 "type": "string",
@@ -13878,6 +13883,7 @@
                                   "email:recipients",
                                   "security:edit",
                                   "submissions:read",
+                                  "submissions:files",
                                   "submissions:edit",
                                   "submissions:delete",
                                   "submissions:restore",
@@ -16027,7 +16033,7 @@
                         }
                       },
                       "allForms": {
-                        "maxItems": 40,
+                        "maxItems": 42,
                         "type": "array",
                         "items": {
                           "type": "string",
@@ -16046,6 +16052,7 @@
                             "email:recipients",
                             "security:edit",
                             "submissions:read",
+                            "submissions:files",
                             "submissions:edit",
                             "submissions:delete",
                             "submissions:restore",
@@ -16062,7 +16069,7 @@
                             "type": "boolean"
                           },
                           "newFormActions": {
-                            "maxItems": 40,
+                            "maxItems": 42,
                             "type": "array",
                             "items": {
                               "type": "string",
@@ -16081,6 +16088,7 @@
                                 "email:recipients",
                                 "security:edit",
                                 "submissions:read",
+                                "submissions:files",
                                 "submissions:edit",
                                 "submissions:delete",
                                 "submissions:restore",
@@ -16104,7 +16112,7 @@
                           "type": "object",
                           "properties": {
                             "actions": {
-                              "maxItems": 40,
+                              "maxItems": 42,
                               "type": "array",
                               "items": {
                                 "type": "string",
@@ -16123,6 +16131,7 @@
                                   "email:recipients",
                                   "security:edit",
                                   "submissions:read",
+                                  "submissions:files",
                                   "submissions:edit",
                                   "submissions:delete",
                                   "submissions:restore",
@@ -76276,7 +76285,7 @@
         "tags": [
           "Submissions"
         ],
-        "description": "Redirects to a link that downloads a clean file for five minutes. Files still being scanned, and blocked files, have no link. Every download is recorded in the workspace activity.",
+        "description": "Redirects to a link that downloads a clean file for five minutes. Files still being scanned, and blocked files, have no link. Management tokens need submissions:files. Every download is recorded in the workspace activity.",
         "parameters": [
           {
             "schema": {
@@ -76926,6 +76935,7 @@
         "tags": [
           "Submissions"
         ],
+        "description": "Redirects to a five-minute link to Formbrew's own WebP rendering of a clean image. Management tokens need submissions:files.",
         "parameters": [
           {
             "schema": {

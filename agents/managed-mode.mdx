@@ -33,6 +33,7 @@ A token can hold these actions on forms:
 | `email:recipients` | Adding [owner notification recipients](#notification-recipients). An address that isn't a workspace member's verified account email waits for an owner or administrator to approve it. Requires `email:read`. |
 | `security:edit` | Changing spam protection (the honeypot input name). |
 | `submissions:read` | Listing, searching, counting, and reading submissions, including every submitted value, and listing the form's refused submissions. |
+| `submissions:files` | Opening files that respondents uploaded, once the malware scan finds them clean: through [MCP](/agents/mcp#submissions), a preview of an image and a link that downloads the file for 15 minutes. Requires `submissions:read`. Forms can't have File fields yet. |
 | `submissions:edit` | Changing a submission's status and internal notes, and marking submissions as spam. Requires `submissions:read`. |
 | `submissions:delete` | Moving submissions to trash. |
 | `submissions:restore` | Restoring submissions this token moved to trash itself. |
@@ -46,7 +47,7 @@ Actions are granted on all forms in the workspace (including forms created later
 
 A token can never do more than the person who issued it can currently do. If that person stops being an owner or administrator of the workspace, the token stops working until their role is restored. A new token never inherits another token's permissions.
 
-Submission access is sensitive: once a token can read submissions, the agent can copy what it reads. Webhooks, notification recipients, and export links send submissions out of Formbrew. Grant these actions, and spam protection, only to agents that need them.
+Submission access is sensitive: once a token can read submissions, the agent can copy what it reads. Uploaded files can hold more, such as scans of documents, and an agent that opens one gets a link that works for anyone for 15 minutes. Webhooks, notification recipients, and export links send submissions out of Formbrew. Grant these actions, and spam protection, only to agents that need them.
 
 Management tokens cannot:
 

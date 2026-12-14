@@ -3262,11 +3262,11 @@
     "/v1/uploads/{uploadId}/download": {
       "get": {
         "operationId": "downloadWebhookFile",
-        "summary": "Download a file from a webhook link",
+        "summary": "Download a file from a signed link",
         "tags": [
           "Uploads"
         ],
-        "description": "Opens a file's download link from a webhook. The link works for 24 hours after the submission was accepted, while the file is clean; it redirects to a five-minute link to the file.",
+        "description": "Opens a signed file link. A webhook's link works for 24 hours after the submission was accepted; an agent's (via=agent, from get_submission_file) for 15 minutes after it was issued, and only while the submission is out of Trash. Either works only while the file is clean, and redirects to a five-minute link to the file.",
         "parameters": [
           {
             "schema": {
@@ -3285,6 +3285,16 @@
             "in": "query",
             "name": "signature",
             "required": true
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "agent"
+              ]
+            },
+            "in": "query",
+            "name": "via"
           },
           {
             "schema": {
