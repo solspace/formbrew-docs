@@ -1,6 +1,6 @@
 ---
 title: "Usage"
-description: "Understand the submission usage and plan details shown in the dashboard."
+description: "Understand submission usage, what happens at the monthly limit, and your plan."
 ---
 
 The **Usage** page shows accepted public submissions for the current workspace during the current UTC calendar month. Every workspace member can view it.
@@ -14,7 +14,7 @@ The **Usage** page shows accepted public submissions for the current workspace d
 | Included submissions | The monthly submissions included in the workspace plan |
 | Grace allowance | Extra submissions the plan allows after the workspace uses its included submissions |
 
-The **Monthly allowance** progress bar compares submissions received with the included submissions plus the grace allowance. A status label shows how much of the included allowance the workspace has used.
+The **Monthly allowance** progress bar compares submissions received with the included submissions plus the grace allowance. A status label shows how much of the included allowance the workspace has used. Once the workspace reaches its limit, the page also shows how many submissions are [held](#at-the-monthly-limit).
 
 ## What counts as a submission
 
@@ -26,12 +26,40 @@ Formbrew records usage when it stores an accepted submission. These requests do 
 - Requests rejected by rate limits.
 - Requests to deactivated or archived forms.
 - [Repeats](/integrations/submissions-and-errors#duplicate-submissions) of a submission within 10 minutes, while the form keeps one copy.
+- [Held submissions](#at-the-monthly-limit), until Formbrew releases them.
 
 Changing a submission's status to **Spam** or **Archived** does not reduce usage. A new period starts on the first day of each month, in UTC.
 
 {/* docs-check: production-setting ai-spam-check */}
 
 Spam that the [AI spam check](/dashboard-guide/ai-spam-check) catches doesn't count. If you return it to the inbox with **Not spam**, it counts then.
+
+## At the monthly limit
+
+{/* docs-check: production-setting billing.quota-enforcement */}
+
+The limit is the included submissions plus the grace allowance. Your forms keep working after the workspace reaches it: visitors see the normal success message, and Formbrew holds their submissions.
+
+- You can see how many submissions a form holds and when each arrived, but not what they say. See [Held submissions](/dashboard-guide/submissions#held-submissions).
+- Formbrew sends no emails or webhooks for a held submission and doesn't count it.
+- A workspace holds at most as many submissions as its plan includes in a month, such as 250 on Free. After that, Formbrew refuses new submissions with [`402`](/integrations/submissions-and-errors#error-codes).
+
+You don't have to upgrade to get held submissions. Formbrew releases them, oldest first:
+
+- When the plan has room again, for example after you [change the plan](#subscriptions).
+- When the next month starts, in UTC.
+
+A released submission goes through the [AI spam check](/dashboard-guide/ai-spam-check) if the form uses it, moves to the inbox, and triggers the form's webhooks. It counts toward the month it arrived in, so it doesn't use the new month's allowance. Formbrew releases about 150 submissions a minute, so a large number can take a few hours.
+
+Instead of a notification for each submission, the workspace owner gets one email with the number released for each form. Formbrew doesn't send autoresponders for released submissions, because they would reach visitors too late.
+
+### Emails about the limit
+
+Formbrew emails the workspace owner:
+
+- When the workspace has used 90% of its included submissions.
+- When it reaches the limit, so new submissions are held.
+- When it can't hold more, so new submissions are refused.
 
 ## Plans
 

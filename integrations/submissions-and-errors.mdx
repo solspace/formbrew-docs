@@ -57,6 +57,8 @@ An accepted submission returns `201`:
 
 A [repeat](#duplicate-submissions) of a submission sent in the last 10 minutes gets the first submission's `id`.
 
+The response is the same when the workspace has reached its plan's monthly limit and Formbrew [holds](/dashboard-guide/usage#at-the-monthly-limit) the submission.
+
 You configure the message in the form settings. Managed clients reset the form and display this message by default.
 
 A [native HTML form](/integrations/html#after-a-native-submission) gets a `303` redirect instead: to the form's success redirect URL on a paid plan, or to a hosted success page that shows this message. A request is native when its body is form-encoded or multipart and its `Accept` header lists `text/html`.
@@ -91,7 +93,7 @@ A native HTML form gets a hosted error page instead of JSON, with the same statu
 | `400` | `VALIDATION_ERROR` | Malformed body, more than 50 keys the form has no field for, failed field rule, filled honeypot (`Submission rejected.`), or file upload |
 | `400` | `FST_ERR_CTP_INVALID_JSON_BODY` | The body is not valid JSON |
 | `401` | `UNAUTHORIZED` | The public form token is revoked or expired |
-| `402` | `PLAN_LIMIT_REACHED` | The workspace cannot accept more submissions on its current plan. Submissions only. |
+| `402` | `PLAN_LIMIT_REACHED` | The workspace reached its plan's monthly limit and can't [hold](/dashboard-guide/usage#at-the-monthly-limit) more submissions. Submissions only. |
 | `403` | `FORBIDDEN` | The request origin is not an allowed origin for the form |
 | `403` | `FORM_DEACTIVATED` | The form is deactivated. The message is `This form is not accepting submissions.` |
 | `404` | `NOT_FOUND` | The token is unknown, or the form is archived |

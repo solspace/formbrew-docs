@@ -51,7 +51,7 @@ Submissions you mark as spam yourself still count toward usage. Spam moves to Tr
 
 ## Monthly checks
 
-Each plan includes as many AI checks per month as its submission hard limit: 2,200 on Indie, 11,000 on Pro, and 55,000 on Scale. A check that fails or times out doesn't use one.
+Each plan includes as many AI checks per month as submissions, grace allowance included: 2,200 on Indie, 11,000 on Pro, and 55,000 on Scale. A check that fails or times out doesn't use one.
 
 When a workspace uses all of its checks, the **Spam** view and each form's settings show **AI spam checks paused until** the first day of the next month. Until then, new submissions are accepted, delivered, and counted without a check.
 
@@ -73,5 +73,5 @@ Changing the status, notes, or trash state of a pending submission returns `409`
 
 {/* docs-check: production-setting billing.quota-enforcement */}
 
-- Spam counts toward usage until its verdict arrives, a few seconds after acceptance. During a spam wave, a workspace at its hard limit can briefly reject real submissions with `402` and `PLAN_LIMIT_REACHED`.
+- Spam counts toward usage until its verdict arrives, a few seconds after acceptance. During a spam wave, a workspace at its monthly limit can briefly [hold](/dashboard-guide/usage#at-the-monthly-limit) real submissions. Formbrew releases them as the spam stops counting.
 - You can't add your own instructions, allow trusted senders, or check older submissions again.

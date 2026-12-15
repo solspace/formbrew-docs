@@ -83,6 +83,8 @@ Formbrew retries network errors, timeouts, and `408`, `425`, `429`, and `5xx` re
 
 Formbrew attempts delivery immediately, then after approximately 1 minute, 5 minutes, 30 minutes, and 2 hours, for at most five attempts. When your endpoint returns a `Retry-After` header, Formbrew waits at least that long, up to 24 hours. The dashboard does not currently support test events.
 
+A submission [held at the monthly limit](/dashboard-guide/usage#at-the-monthly-limit) has no delivery until Formbrew releases it. Its event then goes to the endpoints that are live at that time.
+
 ### Retry a delivery
 
 To send a delivery that shows **Retry scheduled** or **Abandoned** again now, for example after you fix your receiver, select **Retry now**. Owners, admins, and editors can retry deliveries.

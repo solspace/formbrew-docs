@@ -107,12 +107,17 @@ Token responses include the complete publishable `tokenValue`, status, expiratio
 | `GET` | `/forms/{formId}/submissions/trash` | Lists trashed submissions with who deleted them and when they will be permanently deleted. |
 | `POST` | `/forms/{formId}/submissions/restore` | Restores the listed trashed submissions (1 to 100) with their status and notes, or none of them if any ID isn't in trash. |
 | `GET` | `/forms/{formId}/submissions/refused` | Lists up to 200 refused public submissions from the last 30 days, most recent first. |
+| `GET` | `/forms/{formId}/submissions/held` | Lists when the form's held submissions arrived, up to the 200 most recent, with their total. |
 
 Each submission has `ignoredFields`, the keys it sent that the form has no field for, whose values Formbrew dropped, and `duplicateCount`, how many [repeats](/integrations/submissions-and-errors#duplicate-submissions) of it arrived within 10 minutes. Both are empty or `0` when there were none.
 
 You can't change submitted values, metadata, request origin, user agent, or form schema version. Status accepts `NEW`, `REVIEWED`, `SPAM`, or `ARCHIVED`. Archiving hides a submission from the list and export but doesn't prevent direct retrieval.
 
 [Test submissions](/integrations/public-access#local-development-and-test-submissions), from local development origins the form doesn't list, have `test: true`. Lists, exports, the spam and trash views, search, and count leave them out; pass `test=true` to the submission list, search, or count to get only them. They're read-only: changing their status or notes, or moving them to trash, returns `409` with `TEST_SUBMISSION_READ_ONLY`. Formbrew deletes them after 7 days and keeps the newest 100 per form.
+
+{/* docs-check: production-setting billing.quota-enforcement */}
+
+Submissions that arrive past the plan's [monthly limit](/dashboard-guide/usage#at-the-monthly-limit) are held. Until Formbrew releases one, every list, search, count, and export leaves it out, and reading, changing, or trashing it returns `409` with `SUBMISSION_HELD`. `details.releaseAt` is when Formbrew releases it at the latest. The held list has only each submission's `id` and `createdAt`, the form's `total`, and `releaseAt`. A management token needs `submissions:read`. After its release, a submission has `releasedAt`, the time Formbrew released it, which is `null` for submissions that were never held.
 
 Trashed submissions are excluded from every list, read, and export, and from [search](#search-and-count-submissions) unless you ask for them. They're permanently deleted 30 days after they were trashed unless restored. See [Submissions](/dashboard-guide/submissions#delete-submissions).
 
@@ -180,7 +185,7 @@ Count returns `total`. With `groupBy` set to `form`, `day`, or `status`, `groups
 | `GET` | `/usage` | Returns submission usage for the current UTC calendar month. |
 | `GET` | `/entitlements` | Returns the workspace plan and limits, without financial details. |
 
-The usage response includes the period start (inclusive) and end (exclusive), the accepted submission count, the included and grace allowances, the hard limit, and a usage state. See [Usage](/dashboard-guide/usage).
+The usage response includes the period start (inclusive) and end (exclusive), the accepted submission count, the included and grace allowances, the hard limit, and a usage state. `held` has the number of submissions the workspace holds and the most its plan holds (`limit`). See [Usage](/dashboard-guide/usage).
 
 Every member and every management token can read both. Tokens need no action for them.
 

@@ -141,7 +141,21 @@ Someone saved a change to the form while Formbrew was processing the submission.
 
 {/* docs-check: production-setting billing.quota-enforcement */}
 
-The workspace cannot accept more submissions on its current plan. Definition requests still succeed.
+The workspace reached its plan's [monthly limit](/dashboard-guide/usage#at-the-monthly-limit) and holds as many submissions as it can. Upgrade the plan, or wait until the next month starts. Definition requests still succeed.
+
+### Submissions succeed but nothing arrives
+
+**Symptom:** The form shows its success message, but the submission isn't in the inbox and sends no email or webhook
+
+Open the form's **Submissions** tab and look in its other views:
+
+{/* docs-check: production-setting billing.quota-enforcement */}
+
+{/* docs-check: production-setting ai-spam-check */}
+
+- **Held**: the workspace reached its plan's monthly limit. Formbrew releases the submissions when the plan has room again, or when the next month starts. See [Held submissions](/dashboard-guide/submissions#held-submissions).
+- **Spam**: the [AI spam check](/dashboard-guide/ai-spam-check) marked the submission as spam. If it's wrong, mark the submission **Not spam** to send its emails and webhooks.
+- **Test**: the site runs on a local development server. See [Local development and test submissions](/integrations/public-access#local-development-and-test-submissions).
 
 ### SDK cannot read the definition
 

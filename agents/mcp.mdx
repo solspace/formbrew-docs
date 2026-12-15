@@ -278,12 +278,14 @@ Every change to a form's fields, settings, or allowed origins saves a version, s
 | `get_submission_file` | `submissions:files` | Opens a file a respondent uploaded, once the malware scan finds it clean, by the `id` in the file's value from `get_submission`: its name, size, and type, a link that downloads it for 15 minutes, and for an image, a preview to look at (WebP, at most 1,024 pixels, metadata removed). Anyone who has the link can download the file until it expires. Each call appears in **Activity**. Forms can't have File fields yet. |
 | `list_refused_submissions` | `submissions:read` | Lists the public submissions a form refused in the last 30 days, most recent first: the status, error code, and message each sender got, how many times, and the sender's origin, browser, and network with its last part zeroed. Returns 10 rows by default and at most 15. Submitted values are never kept. See [Refused submissions](/dashboard-guide/submissions#refused-submissions). |
 | `update_submission` | `submissions:edit` | Changes a submission's status and internal notes. Submitted values never change. |
-| `mark_submissions_spam` | `submissions:edit` | Marks up to 100 submissions of one form as spam. If any of them is unknown, in trash, still being checked, or a test submission, nothing changes. Spam moves to trash 30 days after it was marked unless someone marks it not spam first. |
+| `mark_submissions_spam` | `submissions:edit` | Marks up to 100 submissions of one form as spam. If any of them is unknown, in trash, held, still being checked, or a test submission, nothing changes. Spam moves to trash 30 days after it was marked unless someone marks it not spam first. |
 | `trash_submissions` | `submissions:delete` | Moves up to 100 submissions of one form to trash, after a [confirmation](#confirm-before-a-loss). If any of them is unknown, nothing moves. |
 | `restore_submissions` | `submissions:restore` | Restores submissions this token moved to trash itself. |
 | `get_export_link` | `submissions:export` | Returns a link to the form's **Submissions** page on formbrew.com, where a signed-in person downloads the export. The agent never receives the file. |
 
 Trash, spam, and submissions whose checks are still running are left out of searches and counts unless you ask for them. Trashed submissions are deleted for good after 30 days unless someone restores them.
+
+Searches and counts always leave out submissions [held at the plan's monthly limit](/dashboard-guide/usage#at-the-monthly-limit). Reading or changing one returns `SUBMISSION_HELD`, with `releaseAt`, when Formbrew releases it at the latest.
 
 The usage `whoami` shows counts every real submission accepted this month, also once it's trashed, deleted for good, or on a form archived since. Searches and counts cover only submissions still kept on forms that aren't archived, so `count_submissions` can find fewer.
 
@@ -417,7 +419,7 @@ When the user says submissions from the live site don't arrive, `list_refused_su
 | `form_status` | The form is active. |
 | `honeypot` | The honeypot input is empty. |
 | `validation` | Every value is valid, or the first error. The message names keys the form has no field for, whose values were dropped. |
-| `plan_limit` | The workspace has room under this month's plan limit. Test submissions don't count toward it. |
+| `plan_limit` | The workspace can accept a submission under this month's plan limit. At the limit, the step passes and says that real submissions are [held](/dashboard-guide/usage#at-the-monthly-limit). It fails once the workspace can't hold more. Test submissions don't count toward the limit and are never held. |
 | `ai_spam_check` | Whether a real submission would get the AI spam check. Test submissions never do, so this step is always `skipped`. When the check is off, the message says why (the plan, the workspace, or the form) and who turns it on. Agents can't: whether submissions go to an AI model is a person's decision on formbrew.com. |
 
 When a check refuses the values, `accepted` is `false`, the later steps are `not_run`, nothing is stored, and `rejection` holds what the site would get: the status, code, and message the Public API answers with. Otherwise the values are stored as a [test submission](/integrations/public-access#local-development-and-test-submissions), and `submission` links to it. The tool can't send files.
