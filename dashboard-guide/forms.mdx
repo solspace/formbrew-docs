@@ -20,11 +20,11 @@ A new form doesn't load on any website until you add an allowed origin and creat
 3. If you can edit in more than one workspace, choose the **Workspace** to put the copy in.
 4. Select **Duplicate**. The copy opens in the form builder.
 
-The copy is a new, active form with its own history. It gets the original's fields and layout, its settings, its AI spam check choice, and its email notification and autoresponder settings. Submissions are never copied.
+The copy is a new, active form with its own history. It gets the original's fields and layout, its settings, its CAPTCHA and AI spam check choices, and its email notification and autoresponder settings. Submissions are never copied.
 
 The copy doesn't get the original's allowed origins, notification recipients, webhooks, public form tokens, or success redirect URL, because they decide where the form runs and where its submissions go. Like a new form, it sends notifications to the workspace owner, and it doesn't load on a website until you add an allowed origin and a public form token.
 
-When the target workspace's plan doesn't include something the original uses, the copy leaves it out: file fields without file uploads, a custom notification subject or sender name, attached uploads, and a turned-on autoresponder. The autoresponder's texts are copied, turned off. Formbrew lists what it left out before you open the copy.
+When the target workspace's plan doesn't include something the original uses, the copy leaves it out: file fields without file uploads, a custom notification subject or sender name, attached uploads, and a turned-on autoresponder. The autoresponder's texts are copied, turned off. The copy doesn't ask for a [CAPTCHA](/dashboard-guide/captcha) when the target workspace has no CAPTCHA keys. Formbrew lists what it left out before you open the copy.
 
 ## Form settings
 
@@ -60,6 +60,10 @@ The honeypot name must start with `_` and contain 4 to 80 letters, numbers, unde
 
 Generated names used to end in a word such as `_url` or `_company`. Formbrew removed that word from existing forms in December 2026. A plain HTML form that still sends the old name keeps working, but its honeypot no longer catches anything until you copy the new name into it.
 
+## CAPTCHA
+
+To ask visitors to pass a Cloudflare Turnstile CAPTCHA, select **Ask visitors to pass a CAPTCHA** under **CAPTCHA** in the form's settings. An owner or admin saves the workspace's keys first, and your website must be able to show the CAPTCHA. See [CAPTCHA](/dashboard-guide/captcha).
+
 ## AI spam check
 
 {/* docs-check: production-setting ai-spam-check */}
@@ -76,7 +80,7 @@ A version records:
 - The form's name, slug, submit button, success message, success redirect URL, and honeypot input name.
 - The form's allowed origins.
 
-Versions don't record the form's status, email settings, AI spam check setting, duplicate submissions setting, public form tokens, or webhooks. A save that changes nothing a version records creates no version.
+Versions don't record the form's status, email settings, CAPTCHA and AI spam check settings, duplicate submissions setting, public form tokens, or webhooks. A save that changes nothing a version records creates no version.
 
 Formbrew keeps every version from the last 30 days, and always at least the latest 50. A form created before Formbrew kept versions starts its history at its next change, with a **Version history started** entry that shows the form as it was before.
 

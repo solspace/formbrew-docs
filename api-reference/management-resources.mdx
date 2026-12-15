@@ -167,6 +167,16 @@ Search returns `submissions` and a `nextCursor` to pass as `cursor`, which is `n
 
 Count returns `total`. With `groupBy` set to `form`, `day`, or `status`, `groups` lists each form ID, day (`YYYY-MM-DD`, in UTC), or status with its count, and leaves out groups with no submissions. Days cover the latest 366 that have submissions, while `total` still counts every match. Without `groupBy`, `groups` is `null`.
 
+## CAPTCHA
+
+| Method | Path | Behavior |
+| --- | --- | --- |
+| `GET` | `/workspace/captcha` | Gets the workspace's [CAPTCHA](/dashboard-guide/captcha) keys, with only the last 4 characters of the secret key. Dashboard only. |
+| `PUT` | `/workspace/captcha` | Saves both keys. Owners and admins only, in the dashboard. |
+| `DELETE` | `/workspace/captcha` | Removes the keys and switches the CAPTCHA off on every form. Owners and admins only, in the dashboard. |
+| `GET` | `/forms/{formId}/captcha` | Gets whether the form asks visitors to pass the CAPTCHA. Dashboard only. |
+| `PATCH` | `/forms/{formId}/captcha` | Switches the form's CAPTCHA on or off. Dashboard only. |
+
 ## AI spam check
 
 {/* docs-check: production-setting ai-spam-check */}

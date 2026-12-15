@@ -92,6 +92,34 @@
                     "data": {
                       "type": "object",
                       "properties": {
+                        "captcha": {
+                          "anyOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "provider": {
+                                  "type": "string",
+                                  "enum": [
+                                    "TURNSTILE"
+                                  ],
+                                  "description": "TURNSTILE is Cloudflare Turnstile."
+                                },
+                                "siteKey": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "provider",
+                                "siteKey"
+                              ],
+                              "additionalProperties": false
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ],
+                          "description": "The CAPTCHA a visitor must pass to submit the form from this origin, or null for none. Submissions from local development origins the form doesn't list are tests and skip it."
+                        },
                         "fields": {
                           "type": "array",
                           "items": {
@@ -2087,6 +2115,7 @@
                         }
                       },
                       "required": [
+                        "captcha",
                         "fields",
                         "honeypotFieldName",
                         "id",
@@ -2315,6 +2344,10 @@
               "schema": {
                 "type": "object",
                 "properties": {
+                  "captchaToken": {
+                    "description": "The token the form's CAPTCHA widget gave, when the form definition has a captcha. A token works once.",
+                    "type": "string"
+                  },
                   "metadata": {
                     "type": "object",
                     "propertyNames": {

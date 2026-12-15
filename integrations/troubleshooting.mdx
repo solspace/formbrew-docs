@@ -117,6 +117,20 @@ The `message` describes the first problem the API found:
 
 After you change fields or options, copy the generated HTML again and refresh any cached definitions.
 
+### CAPTCHA required or failed
+
+**Response:** `400` `CAPTCHA_REQUIRED` or `CAPTCHA_FAILED`
+
+The form's [CAPTCHA](/dashboard-guide/captcha) is on, and the submission had no token or one that Cloudflare didn't accept.
+
+| Symptom | Fix |
+| --- | --- |
+| The form shows no CAPTCHA | Update the embed or the SDK to version `0.11.0` or later. A plain HTML form needs [Cloudflare's widget](/integrations/html#captcha) in its markup. If your website stores the form's definition, fetch it again. |
+| The CAPTCHA shows an error, or the console names error `110200` | The widget doesn't allow the page's hostname. Add it under **Hostname management** in the widget's settings in the Cloudflare dashboard. |
+| The form says that the CAPTCHA couldn't be loaded | Check the console for [Content Security Policy](#content-security-policy-blocks) errors, and turn off content blockers. |
+| Every submission gets `CAPTCHA_FAILED` | The site key and the secret key belong to different widgets. [Replace the keys](/dashboard-guide/captcha#replace-or-remove-the-keys) with both keys of one widget. |
+| Only the first submission from a page works | A token works once. Reset the widget after each submission. |
+
 ### A value is missing from submissions
 
 The form has no field with the key your site sent, so Formbrew dropped the value and kept the rest of the submission. This happens when the markup or a cached definition is out of date, after you delete or rename a field, or when your site adds values such as `utm_source`.
@@ -172,6 +186,7 @@ Allow the sources listed for your integration:
 - Hosted embed: see [Content Security Policy](/integrations/embed#content-security-policy).
 - SDKs: `https://api.formbrew.com` in `connect-src`.
 - Native HTML forms: `https://api.formbrew.com` in `form-action`.
+- Forms with a [CAPTCHA](/dashboard-guide/captcha): also `https://challenges.cloudflare.com` in `script-src` and `frame-src`.
 
 An error such as `Failed to find a valid digest in the 'integrity' attribute` means the script URL and integrity value do not belong together. Copy both from the same version.
 

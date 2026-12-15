@@ -3,7 +3,7 @@ title: "Plain HTML"
 description: "Submit a Formbrew form with native HTML, with optional progressive enhancement."
 ---
 
-A native HTML form can submit directly to Formbrew without client-side JavaScript. Copy the generated example from **Integration** in the form builder because it includes your current field keys, choice values, honeypot name, and validation attributes.
+A native HTML form can submit directly to Formbrew without client-side JavaScript. Only a [CAPTCHA](#captcha) needs it. Copy the generated example from **Integration** in the form builder because it includes your current field keys, choice values, honeypot name, and validation attributes.
 
 ## Native form
 
@@ -92,6 +92,27 @@ Use the `honeypotFieldName` from the form settings or public definition. The gen
 
 A filled honeypot returns `400` with the generic message `Submission rejected.`
 
+## CAPTCHA
+
+When the form's [CAPTCHA](/dashboard-guide/captcha) is on, Formbrew refuses submissions without a Cloudflare Turnstile token. Load Cloudflare's script once on the page, and put its widget inside the form:
+
+```html
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+
+<form id="formbrew-form" action="https://api.formbrew.com/v1/forms/YOUR_PUBLIC_FORM_TOKEN/submit" method="POST">
+  <!-- Your fields and the honeypot -->
+
+  <div class="cf-turnstile" data-sitekey="YOUR_TURNSTILE_SITE_KEY"></div>
+  <button type="submit">Submit</button>
+</form>
+```
+
+The widget adds its token to the form by itself, as a hidden input named `cf-turnstile-response`. Formbrew checks the token and doesn't store it, unless the form has a field with that key.
+
+Add the widget before you switch the CAPTCHA on, so no visitor is refused in between. While the CAPTCHA is off, Formbrew ignores the token. While it's on, the code under **Integration** includes the widget with your site key.
+
+A visitor who sends the form before the widget is done gets the hosted error page, which asks them to complete the CAPTCHA and send the form again.
+
 ## Progressive enhancement
 
 Intercept the native submit, send `FormData`, and handle the JSON response in place:
@@ -125,6 +146,12 @@ Intercept the native submit, send `FormData`, and handle the JSON response in pl
 </script>
 ```
 
+A form with a [CAPTCHA](#captcha) also needs a new token for the next submission, because each one works once. Add this line after the one that reads `payload`:
+
+```js
+window.turnstile?.reset(form.querySelector(".cf-turnstile"));
+```
+
 `FormData` uses `multipart/form-data`. Formbrew accepts text entries. It rejects a file for one of the form's fields with `400`, because file uploads aren't supported, and drops a file whose input name the form has no field for. Error responses use a top-level `message`; see [submissions and errors](/integrations/submissions-and-errors).
 
 ## Metadata in flat forms
@@ -145,4 +172,5 @@ If your site uses a Content Security Policy:
 
 - Native submission requires `https://api.formbrew.com` in `form-action`. With a success redirect URL, also add the URL's origin, or `'self'` when it's the same site: browsers apply `form-action` to the redirect that follows the post.
 - Progressive enhancement requires `https://api.formbrew.com` in `connect-src`.
+- A [CAPTCHA](#captcha) requires `https://challenges.cloudflare.com` in `script-src` and `frame-src`.
 - The generated honeypot wrapper uses an inline `style` attribute. If your policy blocks inline styles, hide the wrapper with a class in your own stylesheet instead.

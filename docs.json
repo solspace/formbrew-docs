@@ -36,6 +36,7 @@
               "dashboard-guide/public-access",
               "dashboard-guide/submissions",
               "dashboard-guide/email-notifications",
+              "dashboard-guide/captcha",
               "dashboard-guide/ai-spam-check",
               "dashboard-guide/webhooks",
               "dashboard-guide/automations"

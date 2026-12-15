@@ -33,6 +33,8 @@ Raw JSON requests use a required `values` envelope and optional `metadata`:
 }
 ```
 
+A form with a CAPTCHA also needs `captchaToken` next to `values`. See [CAPTCHA token](#captcha-token).
+
 A direct values object such as `{ "email": "hello@example.com" }` is not valid JSON input for the Public API, and the API rejects other top-level properties. The JavaScript and React SDKs create the envelope automatically.
 
 Form-encoded requests use flat names instead. Names that start with `_` become metadata keys; all other names are field keys.
@@ -91,6 +93,8 @@ A native HTML form gets a hosted error page instead of JSON, with the same statu
 | Status | `error` | Cause |
 | --- | --- | --- |
 | `400` | `VALIDATION_ERROR` | Malformed body, more than 50 keys the form has no field for, failed field rule, filled honeypot (`Submission rejected.`), or file upload |
+| `400` | `CAPTCHA_REQUIRED` | The form's [CAPTCHA](#captcha-token) is on, and the request has no token. Submissions only. |
+| `400` | `CAPTCHA_FAILED` | The CAPTCHA token is invalid, expired, or already used. Submissions only. |
 | `400` | `FST_ERR_CTP_INVALID_JSON_BODY` | The body is not valid JSON |
 | `401` | `UNAUTHORIZED` | The public form token is revoked or expired |
 | `402` | `PLAN_LIMIT_REACHED` | The workspace reached its plan's monthly limit and can't [hold](/dashboard-guide/usage#at-the-monthly-limit) more submissions. Submissions only. |
@@ -156,6 +160,39 @@ Metadata stores integration context separately from form answers. Useful values 
 
 Do not place secrets, authentication credentials, payment data, or other values you would not want stored with a submission in metadata. Metadata and Hidden values come from the browser, so treat them as untrusted input.
 
+## CAPTCHA token
+
+A form whose [CAPTCHA](/dashboard-guide/captcha) is on has its provider and site key in the public definition:
+
+```json
+{
+  "captcha": {
+    "provider": "TURNSTILE",
+    "siteKey": "YOUR_TURNSTILE_SITE_KEY"
+  }
+}
+```
+
+`captcha` is `null` when the form asks for none. It's also `null` on local development origins the form doesn't list, because [test submissions](/integrations/public-access#local-development-and-test-submissions) never need one.
+
+The embed and the SDKs, from version `0.11.0`, show the CAPTCHA and send its token for you. In your own code, render [Cloudflare's widget](https://developers.cloudflare.com/turnstile/get-started/client-side-rendering/) with the site key and send the token it gives:
+
+- In a JSON request, as `captchaToken` next to `values`.
+- In a form-encoded request, as `cf-turnstile-response`, the hidden input the widget adds to the form.
+
+```json
+{
+  "captchaToken": "TOKEN_FROM_THE_WIDGET",
+  "values": {
+    "email": "hello@example.com"
+  }
+}
+```
+
+Formbrew doesn't store the token. A token works once and expires after five minutes, so reset the widget after each submission. After a `VALIDATION_ERROR` you can send the same token again, because Formbrew checks it only once the values are valid.
+
+If the widget can't load, send the submission without a token. Formbrew accepts it when Cloudflare can't be reached, and refuses it otherwise.
+
 ## Duplicate submissions
 
 When the same submission arrives twice within 10 minutes, Formbrew keeps one copy. A repeat is a submission to the same form with the same values, from the same origin, IP address, and browser (`User-Agent` header). This catches double clicks, a visitor who submits again on a slow connection, and clients that retry after a timeout.
@@ -181,7 +218,7 @@ Public submissions:
 
 - 10 per minute per form and client IP.
 - 100 per hour per form and client IP.
-- 5,000 per hour per form.
+- 5,000 per hour per form. While the form's [CAPTCHA](/dashboard-guide/captcha) is on, only submissions that pass it count toward the 5,000. All attempts together then have a limit of 100,000 per hour.
 - [Test submissions](/integrations/public-access#local-development-and-test-submissions) don't use the 5,000: they have a limit of 60 per hour per form.
 
 Hosted success page views, the same as definition requests:

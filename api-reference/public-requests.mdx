@@ -33,7 +33,7 @@ Use the canonical envelope:
 }
 ```
 
-`values` is required and must be an object. `metadata` is optional and must be an object when present. Formbrew rejects any other top-level property, so send field values inside `values`, not at the top level.
+`values` is required and must be an object. `metadata` is optional and must be an object when present. A form with a CAPTCHA also needs `captchaToken`, the token its widget gave. See [CAPTCHA token](/integrations/submissions-and-errors#captcha-token). Formbrew rejects any other top-level property, so send field values inside `values`, not at the top level.
 
 ### URL-encoded
 
@@ -68,6 +68,7 @@ Formbrew validates values against the form's current definition:
 - Checkbox-group selections must be unique and within the field's minimum and maximum counts.
 - Confirmation fields must match their target field.
 - Formbrew rejects a non-empty honeypot field with a generic message.
+- When the form's [CAPTCHA](/integrations/submissions-and-errors#captcha-token) is on, Formbrew then checks the token the widget gave.
 
 See [Fields](/dashboard-guide/fields) for each field's value and validation behavior.
 
@@ -94,7 +95,7 @@ Errors that occur while reading the body use the same envelope with a framework 
 
 | Status | Typical meaning |
 | --- | --- |
-| `400` | Invalid or malformed body, invalid form values or metadata, more than 50 keys the form has no field for, a filled honeypot, or a file part for one of the form's fields |
+| `400` | Invalid or malformed body, invalid form values or metadata, more than 50 keys the form has no field for, a filled honeypot, a file part for one of the form's fields, or a missing or refused CAPTCHA token (`CAPTCHA_REQUIRED`, `CAPTCHA_FAILED`) |
 | `401` | The public form token is revoked or expired |
 | `402` | The workspace has reached its monthly submission limit and can't hold more submissions (submissions only) |
 | `403` | The origin is missing, malformed, or not allowed, or the form is deactivated (`FORM_DEACTIVATED`) |
@@ -117,6 +118,7 @@ For client-side handling, see [Submissions and errors](/integrations/submissions
 | Submit | Form and client IP | 10 per minute |
 | Submit | Form and client IP | 100 per hour |
 | Submit | Form | 5,000 per hour |
+| Submit, while the form's CAPTCHA is on | Form | 5,000 per hour that pass the CAPTCHA, and 100,000 per hour in all |
 
 Limits use fixed one-minute and one-hour windows. The API doesn't return `Retry-After` or rate-limit headers, so wait before you retry a `429` response. An IPv6 client IP counts as its whole /64 network, so all addresses in it share one per-IP limit.
 

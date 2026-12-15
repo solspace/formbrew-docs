@@ -237,7 +237,7 @@ Every change to a form's fields, settings, or allowed origins saves a version, s
 
 | Tool | Needs | What it does |
 | --- | --- | --- |
-| `get_integration_code` | `forms:read`, plus `tokens:read` to include a public form token | Returns the code that puts a form on a site with the hosted embed, HTML, JavaScript, or React: the snippet, the install command with the current package version, and the Content Security Policy sources the site needs. Without a token, the code holds a placeholder. |
+| `get_integration_code` | `forms:read`, plus `tokens:read` to include a public form token | Returns the code that puts a form on a site with the hosted embed, HTML, JavaScript, or React: the snippet, the install command with the current package version, and the Content Security Policy sources the site needs. It includes the form's [CAPTCHA](/dashboard-guide/captcha) when that's on. Without a token, the code holds a placeholder. |
 | `check_form` | `forms:read` | Reports what keeps a form from working. See [Check your work](#check-your-work). |
 | `send_test_submission` | `forms:edit`, plus `webhooks:edit` or `email:edit` for the deliveries it asks for | Sends a form a test submission without a browser and reports each check. See [Test a form](#test-a-form). |
 
@@ -400,7 +400,7 @@ The server's instructions tell agents to:
 
 ## Check your work
 
-`check_form` reports what keeps a form from working: its status, allowed origins, usable public form tokens, the autoresponder, owner notification recipients, and webhooks that fail or wait for confirmation. Each check is `ok`, `problem`, or `not_checked`, with the reason, such as an action the token lacks. Agents can't approve a recipient or send one a new confirmation link: when a recipient waits for either, the check says an owner or admin does it on formbrew.com. When a Text field's label or key asks for an email address, the autoresponder check suggests making it an Email field, without changing its status.
+`check_form` reports what keeps a form from working: its status and [CAPTCHA](/dashboard-guide/captcha), allowed origins, usable public form tokens, the autoresponder, owner notification recipients, and webhooks that fail or wait for confirmation. Each check is `ok`, `problem`, or `not_checked`, with the reason, such as an action the token lacks. Agents can't approve a recipient or send one a new confirmation link: when a recipient waits for either, the check says an owner or admin does it on formbrew.com. When a Text field's label or key asks for an email address, the autoresponder check suggests making it an Email field, without changing its status.
 
 Given an `origin` and a `publicToken`, `check_form` also runs the Public API's own token, form status, and allowed-origin checks for that origin. Those requests count toward the [request limits](/integrations/submissions-and-errors#request-limits). `check_form` sends no data. It doesn't prove that the form renders in a browser, that the site's Content Security Policy allows it, or that submissions, notifications, or webhooks arrive.
 
@@ -417,7 +417,7 @@ When the user says submissions from the live site don't arrive, `list_refused_su
 | Step | What it checks |
 | --- | --- |
 | `form_status` | The form is active. |
-| `honeypot` | The honeypot input is empty. |
+| `honeypot` | The honeypot input is empty. When the form asks for a [CAPTCHA](/dashboard-guide/captcha), the message says that only real submissions need it. |
 | `validation` | Every value is valid, or the first error. The message names keys the form has no field for, whose values were dropped. |
 | `plan_limit` | The workspace can accept a submission under this month's plan limit. At the limit, the step passes and says that real submissions are [held](/dashboard-guide/usage#at-the-monthly-limit). It fails once the workspace can't hold more. Test submissions don't count toward the limit and are never held. |
 | `ai_spam_check` | Whether a real submission would get the AI spam check. Test submissions never do, so this step is always `skipped`. When the check is off, the message says why (the plan, the workspace, or the form) and who turns it on. Agents can't: whether submissions go to an AI model is a person's decision on formbrew.com. |

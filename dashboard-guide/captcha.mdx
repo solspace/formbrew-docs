@@ -1,0 +1,104 @@
+---
+title: "CAPTCHA"
+description: "Ask visitors to pass Cloudflare Turnstile, so bots can't submit your forms."
+---
+
+A form can ask visitors to pass a CAPTCHA. Formbrew then refuses submissions that come without a valid one. A refused submission isn't stored, sends no emails or webhooks, and doesn't count toward your plan.
+
+The CAPTCHA is [Cloudflare Turnstile](https://developers.cloudflare.com/turnstile/), and you use a widget from your own Cloudflare account. Most visitors don't have to do anything, some have to select a box, and nobody has to read distorted text or pick out pictures. Cloudflare's free plan includes unlimited checks.
+
+The CAPTCHA is available on every Formbrew plan. It's off until you switch it on for a form, and it works alongside the [honeypot](/dashboard-guide/forms#honeypot-input) and the [AI spam check](/dashboard-guide/ai-spam-check).
+
+## Set up the CAPTCHA
+
+### 1. Create a widget in Cloudflare
+
+1. In the Cloudflare dashboard, open [**Turnstile**](https://dash.cloudflare.com/?to=/:account/turnstile) and select **Add widget**.
+2. Under **Hostname management**, add the hostname of every website that shows your forms, such as `example.com`. A hostname covers its subdomains too.
+3. Leave the **Widget mode** on **Managed**, which Cloudflare recommends.
+4. Select **Create**, then copy the site key and the secret key.
+
+### 2. Save the keys in Formbrew
+
+An owner or admin does this once for the workspace.
+
+1. Open **Settings** for the workspace.
+2. Under **CAPTCHA**, enter the widget's **Site key** and **Secret key**.
+3. Select **Save keys**.
+
+Formbrew asks Cloudflare whether the secret key is valid before it saves it. It stores the secret key encrypted and never shows it again. The site key is public, because every page that shows the CAPTCHA contains it.
+
+<Warning>
+  Copy both keys from the same widget. Formbrew can't tell when they belong to different widgets, and every submission would then be refused with `CAPTCHA_FAILED`.
+</Warning>
+
+### 3. Get your website ready
+
+Once a form's CAPTCHA is on, Formbrew refuses submissions from pages that don't show it. Check the pages first:
+
+| How your page shows the form | What it needs |
+| --- | --- |
+| The [embed](/integrations/embed), or the [JavaScript](/integrations/javascript) or [React](/integrations/react) SDK | Version `0.11.0` or later. The form then shows the CAPTCHA above its submit button, with nothing to add to the page. |
+| [Plain HTML](/integrations/html#captcha) | Cloudflare's widget inside the form. You can add it before you switch the CAPTCHA on. |
+| Your own code that calls the API | The widget's token in each submission. See [CAPTCHA token](/integrations/submissions-and-errors#captcha-token). |
+
+If your website has a Content Security Policy, allow `https://challenges.cloudflare.com` in `script-src` and `frame-src`.
+
+### 4. Switch it on for a form
+
+Owners, admins, and editors can do this.
+
+1. Open the form and select an empty area of the preview to show **Settings**.
+2. Under **CAPTCHA**, select **Ask visitors to pass a CAPTCHA**.
+
+The change applies at once. If your website stores the form's definition, for example in a statically built page, rebuild it now: the stored definition doesn't include the CAPTCHA.
+
+Then submit the form on your live website to check that it works. [Test submissions](/integrations/public-access#local-development-and-test-submissions) from `localhost` skip the CAPTCHA, so they can't tell you.
+
+## What visitors see
+
+The embed and the SDKs show the CAPTCHA above the submit button. It usually finishes by itself before the visitor has filled in the form. If Cloudflare asks the visitor to select a box, the form sends nothing until they do, and says **Complete the CAPTCHA, then send the form.**
+
+When the CAPTCHA can't load, for example because of a content blocker, the form asks the visitor to reload the page or open it without content blockers.
+
+## Which submissions are refused
+
+Formbrew checks the CAPTCHA after the form's other rules. A refused submission appears in the form's [**Refused**](/dashboard-guide/submissions#refused-submissions) view with one of these codes:
+
+| Code | Cause |
+| --- | --- |
+| `CAPTCHA_REQUIRED` | The submission has no CAPTCHA token. A bot sent it, the page doesn't show the CAPTCHA, or the visitor didn't complete it. |
+| `CAPTCHA_FAILED` | Cloudflare didn't accept the token. It's invalid, older than five minutes, or already used, or the saved keys belong to different widgets. |
+
+Refused submissions don't use up the number of [submissions an hour](/integrations/submissions-and-errors#request-limits) that your visitors share, so a flood of junk doesn't lock them out.
+
+Formbrew accepts submissions without checking the CAPTCHA in two cases, so a problem outside your form doesn't cost you real submissions:
+
+- Cloudflare can't be reached.
+- Cloudflare refuses the saved secret key, for example because someone deleted the widget. The workspace settings and the form's settings then show a warning until an owner or admin replaces the keys.
+
+[Test submissions](/integrations/public-access#local-development-and-test-submissions) never need the CAPTCHA, so a form doesn't show it on a local development origin unless the form lists that origin.
+
+## Replace or remove the keys
+
+In the workspace settings, select **Replace keys** to use another widget or a new secret key. When you rotate the secret key in Cloudflare, the old one keeps working for two hours, so save the new one within that time.
+
+The embed and the SDKs use a new site key the next time they load the form. A plain HTML form has the site key in its markup, so update it yourself.
+
+Select **Remove keys** to delete the keys from Formbrew. That also switches the CAPTCHA off on every form in the workspace.
+
+## What Cloudflare receives
+
+The widget runs in your visitor's browser under your own agreement with Cloudflare. To check a submission, Formbrew sends Cloudflare the widget's token, your secret key, and an ID that lets a repeated check of the same submission succeed. It never sends the visitor's answers or IP address, and the ID doesn't reveal them.
+
+If you choose the **Invisible** widget mode, Cloudflare requires your privacy policy to refer to its [Turnstile privacy addendum](https://www.cloudflare.com/turnstile-privacy-policy/).
+
+## Agents
+
+Agents and management tokens can't save the keys or switch the CAPTCHA on or off. A person does that on formbrew.com. Over MCP, `check_form` says whether a form asks for the CAPTCHA, and `get_integration_code` returns code that includes it.
+
+## Current limitations
+
+- Cloudflare Turnstile is the only CAPTCHA available.
+- A workspace has one widget for all its forms. On Cloudflare's free plan, a widget covers up to 10 hostnames and their subdomains.
+- A plain HTML form works without JavaScript only while its CAPTCHA is off.
