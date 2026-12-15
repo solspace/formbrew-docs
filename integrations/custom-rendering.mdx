@@ -218,6 +218,8 @@ Framework-neutral helpers are available from `@formbrew/js/form`:
 | `getNumberInputConstraints(validation)` | Returns native `min`, `max`, and `step` values that do not exclude server-valid numbers. |
 | `getFieldLayout(fields)` | Returns the Hidden fields and the form builder's rows. See [Follow the builder layout](#follow-the-builder-layout). |
 | `resolveFormbrewMetadata(metadata)` | Resolves a metadata object or callback. |
+| `mountFormbrewCaptcha(target, captcha)` | Shows the form's CAPTCHA in an element. See [Show the CAPTCHA](#show-the-captcha). |
+| `createCaptchaClient(client, getWidget)` | Returns a client that adds the CAPTCHA's token to each submission. |
 
 {/* docs-check: typecheck */}
 ```ts
@@ -277,6 +279,53 @@ export function connectCustomForm(form: HTMLFormElement, definition: PublicFormD
 ```
 
 Run validity synchronization after a native reset has restored default values, as the `reset` listener above does.
+
+## Show the CAPTCHA
+
+When a form's [CAPTCHA](/dashboard-guide/captcha) is on, the definition has `captcha`, and Formbrew refuses submissions without the visitor's token. Add the CAPTCHA to your renderer before you switch it on.
+
+In React, use [`useFormbrewCaptcha()`](/integrations/react#render-fields-in-your-own-form). Elsewhere, use the helpers from `@formbrew/js/form`:
+
+{/* docs-check: typecheck */}
+```ts
+import { createFormbrewClient, type PublicFormDefinition } from "@formbrew/js";
+import {
+  collectFormbrewSubmission,
+  createCaptchaClient,
+  mountFormbrewCaptcha,
+} from "@formbrew/js/form";
+
+const client = createFormbrewClient({ token: "YOUR_PUBLIC_FORM_TOKEN" });
+
+/** `captchaElement` is an empty element above the form's submit button. */
+export function connectForm(
+  form: HTMLFormElement,
+  captchaElement: HTMLElement,
+  definition: PublicFormDefinition,
+): void {
+  const widget = definition.captcha
+    ? mountFormbrewCaptcha(captchaElement, definition.captcha)
+    : null;
+  const captchaClient = createCaptchaClient(client, () => widget);
+
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const { metadata, values } = collectFormbrewSubmission(form);
+
+    captchaClient
+      .submit(values, { metadata })
+      .then((result) => console.log(result.message))
+      .catch((error: unknown) => console.error(error));
+  });
+}
+```
+
+- `submit()` waits up to 15 seconds for a check that's still running. Once a token is used, it starts a new check, because each token works once.
+- When the visitor must act first, `submit()` rejects with a `FormbrewError` whose code is `CAPTCHA_REQUIRED`, and nothing is sent. Show its message to the visitor.
+- When the CAPTCHA can't load, its element says so. `submit()` then sends the form without a token, and Formbrew decides.
+- Call `widget.destroy()` when you remove the form from the page.
+
+If you show Cloudflare's widget with your own code, pass its token to the client instead: `client.submit(values, { captchaToken })`.
 
 ## Honeypot behavior
 

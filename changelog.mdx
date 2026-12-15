@@ -6,6 +6,14 @@ rss: true
 
 `@formbrew/js`, `@formbrew/react`, and `@formbrew/embed` share one version and are released together. Pin an exact version, and read a release's migration notes before you upgrade to it. The [JavaScript](/integrations/javascript), [React](/integrations/react), and [embed](/integrations/embed) pages always show the current version.
 
+<Update label="0.11.0" description="December 15, 2026">
+  - **CAPTCHA:** when a form's [CAPTCHA](/dashboard-guide/captcha) is on, `mountFormbrewForm()`, `FormbrewForm`, and the embed show Cloudflare Turnstile above the submit button and send its token with the submission. Cloudflare's script loads only for a form that asks for a CAPTCHA.
+  - **Custom forms:** `@formbrew/js/form` exports `mountFormbrewCaptcha()` and `createCaptchaClient()`, and `@formbrew/react` exports `useFormbrewCaptcha()`. If you show the widget yourself, pass its token to `submit()` as `captchaToken`. See [Show the CAPTCHA](/integrations/custom-rendering#show-the-captcha).
+  - The public form definition has `captcha`, with the `provider` and `siteKey`, or `null` when the form asks for none.
+
+  **Migration:** none until you switch on a form's CAPTCHA. Earlier versions don't show it, and Formbrew refuses their submissions while it's on, so [get your website ready](/dashboard-guide/captcha#3-get-your-website-ready) first.
+</Update>
+
 <Update label="0.10.0" description="December 14, 2026">
   - **Dropped fields:** when a submission sends keys the form has no field for, Formbrew keeps the submission and drops those values instead of refusing it. The submit result has `ignoredFields`, the keys it dropped, and `@formbrew/js` warns about them in the browser console, so you notice when a page and its form disagree. `@formbrew/react` and the embed warn too.
 

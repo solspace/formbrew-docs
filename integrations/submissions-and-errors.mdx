@@ -175,7 +175,7 @@ A form whose [CAPTCHA](/dashboard-guide/captcha) is on has its provider and site
 
 `captcha` is `null` when the form asks for none. It's also `null` on local development origins the form doesn't list, because [test submissions](/integrations/public-access#local-development-and-test-submissions) never need one.
 
-The embed and the SDKs, from version `0.11.0`, show the CAPTCHA and send its token for you. In your own code, render [Cloudflare's widget](https://developers.cloudflare.com/turnstile/get-started/client-side-rendering/) with the site key and send the token it gives:
+The embed and the SDKs, from version `0.11.0`, show the CAPTCHA and send its token for you. The SDKs also have [helpers for custom forms](/integrations/custom-rendering#show-the-captcha). In your own code, render [Cloudflare's widget](https://developers.cloudflare.com/turnstile/get-started/client-side-rendering/) with the site key and send the token it gives:
 
 - In a JSON request, as `captchaToken` next to `values`.
 - In a form-encoded request, as `cf-turnstile-response`, the hidden input the widget adds to the form.

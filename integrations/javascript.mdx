@@ -32,7 +32,7 @@ bun add @formbrew/js
 ```
 </CodeGroup>
 
-The current version is `0.10.0`. Server-side use requires Node.js 20 or later.
+The current version is `0.11.0`. Server-side use requires Node.js 20 or later.
 
 ## Managed DOM form
 
@@ -67,6 +67,8 @@ mountFormbrewForm("#contact-form", {
 ```
 
 The renderer fetches the definition, creates semantic native controls in the form builder's rows, adds the honeypot, applies supported browser validation, prevents duplicate in-flight submissions, resets after success, and displays status messages.
+
+When the form's [CAPTCHA](/dashboard-guide/captcha) is on, the renderer also shows it above the submit button and sends its token. If your website has a Content Security Policy, allow `https://challenges.cloudflare.com` in `script-src` and `frame-src`.
 
 | Option | Purpose |
 | --- | --- |
@@ -146,6 +148,8 @@ export async function submitContactRequest(email: string): Promise<string> {
 
 `submit()` takes field values directly and creates the `{ values, metadata }` request envelope for you. It does not fetch the definition first.
 
+A form whose [CAPTCHA](/dashboard-guide/captcha) is on also needs the visitor's token, so your application has to show the CAPTCHA. `@formbrew/js/form` has helpers that show it and add the token to each submission. See [Show the CAPTCHA](/integrations/custom-rendering#show-the-captcha).
+
 The result has the submission's `id` and the form's success `message`. `test` is `true` for a [test submission](/integrations/public-access#local-development-and-test-submissions), one sent from a local development origin the form doesn't list, and the client then logs a notice in the browser console.
 
 ## Client configuration
@@ -216,6 +220,7 @@ export async function submitEmail(email: string): Promise<void> {
 | `NETWORK_ERROR` | `null` | The request did not reach Formbrew. |
 | `INVALID_RESPONSE` | HTTP status | The response was not a valid Formbrew payload, for example a definition that this SDK version cannot read. |
 | `CONFIGURATION_ERROR` | `null` | The token, base URL, origin, values, metadata, target element, or supplied definition is invalid. |
+| `CAPTCHA_REQUIRED` | `null` | The visitor must complete the form's CAPTCHA first. Nothing was sent. With the status `400`, the API refused a submission that had no token. |
 | `RENDERER_ERROR` | `null` | The DOM renderer failed unexpectedly. |
 
 `error.details` is present only when the API includes `details`, such as for request validation errors.

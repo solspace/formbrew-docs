@@ -8,7 +8,7 @@ description: "Render Formbrew forms with a managed React component, hooks, and s
 | Entry | Contents |
 | --- | --- |
 | `@formbrew/react` | `FormbrewForm`, `FormbrewFields`, field components, hooks, and re-exported `@formbrew/js` types |
-| `@formbrew/react/hooks` | `useFormbrewClient`, `useFormbrewDefinition`, and `useFormbrewSubmit` |
+| `@formbrew/react/hooks` | `useFormbrewClient`, `useFormbrewDefinition`, `useFormbrewSubmit`, and `useFormbrewCaptcha` |
 | `@formbrew/react/fields` | `FormbrewFields` and the default field components |
 | `@formbrew/react/styles.css` | Optional default styles, shared with `@formbrew/js` |
 
@@ -32,7 +32,7 @@ bun add @formbrew/react
 ```
 </CodeGroup>
 
-The current version is `0.10.0`. It depends on the matching `@formbrew/js` version, which your package manager installs automatically.
+The current version is `0.11.0`. It depends on the matching `@formbrew/js` version, which your package manager installs automatically.
 
 ## Managed form
 
@@ -54,6 +54,8 @@ export function ContactForm() {
 ```
 
 The component loads and renders the current definition, includes the honeypot, performs browser, checkbox-group, and confirmation validation, prevents duplicate pending submissions, and resets after success.
+
+When the form's [CAPTCHA](/dashboard-guide/captcha) is on, the component also shows it above the submit button and sends its token. If your website has a Content Security Policy, allow `https://challenges.cloudflare.com` in `script-src` and `frame-src`.
 
 | Prop | Purpose |
 | --- | --- |
@@ -133,13 +135,14 @@ Both hooks ignore stale responses and abort pending requests when the client cha
 
 ## Render fields in your own form
 
-`FormbrewFields` renders the complete field array with the same default components and slots as the managed form. Hidden inputs come first, and every other field renders in the form builder's rows, each a `.fb-row` element. Your form owns submission, status, the honeypot, and form-level checks such as checkbox-group counts:
+`FormbrewFields` renders the complete field array with the same default components and slots as the managed form. Hidden inputs come first, and every other field renders in the form builder's rows, each a `.fb-row` element. Your form owns submission, status, the honeypot, the CAPTCHA, and form-level checks such as checkbox-group counts:
 
 {/* docs-check: typecheck */}
 ```tsx
 import { collectFormbrewSubmission } from "@formbrew/js/form";
 import { FormbrewFields } from "@formbrew/react";
 import {
+  useFormbrewCaptcha,
   useFormbrewClient,
   useFormbrewDefinition,
   useFormbrewSubmit,
@@ -151,7 +154,8 @@ export function CustomForm() {
   const instanceId = useId();
   const client = useFormbrewClient({ token: "YOUR_PUBLIC_FORM_TOKEN" });
   const form = useFormbrewDefinition({ client });
-  const submission = useFormbrewSubmit({ client });
+  const captcha = useFormbrewCaptcha({ client, definition: form.definition });
+  const submission = useFormbrewSubmit({ client: captcha.client });
 
   if (form.status === "error") {
     return <p role="alert">{form.error.message}</p>;
@@ -177,6 +181,7 @@ export function CustomForm() {
           <input name={form.definition.honeypotFieldName} autoComplete="off" tabIndex={-1} />
         </label>
       </div>
+      {form.definition.captcha ? <div className="fb-captcha" ref={captcha.ref} /> : null}
       <button className="fb-submit" disabled={submission.status === "submitting"} type="submit">
         {form.definition.submitButtonLabel}
       </button>
@@ -188,7 +193,7 @@ export function CustomForm() {
 }
 ```
 
-Pass a unique `instanceId`, such as the value of `useId()`. For confirmation feedback in your own form, call `synchronizeConfirmFields()` from `@formbrew/js/form`; see [custom rendering](/integrations/custom-rendering#collect-a-native-form). Prefer `FormbrewForm` when you want that wiring managed for you.
+Pass a unique `instanceId`, such as the value of `useId()`. `useFormbrewCaptcha()` shows the form's [CAPTCHA](/dashboard-guide/captcha) in the element that gets its `ref`, and submissions through its `client` carry the visitor's token. For a form without a CAPTCHA, it does nothing. For confirmation feedback in your own form, call `synchronizeConfirmFields()` from `@formbrew/js/form`; see [custom rendering](/integrations/custom-rendering#collect-a-native-form). Prefer `FormbrewForm` when you want that wiring managed for you.
 
 ## Customize a field with slots
 

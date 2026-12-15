@@ -13,8 +13,8 @@ Load the script once, then place a `<formbrew-form>` element wherever a form sho
 <script
   crossorigin="anonymous"
   defer
-  integrity="sha384-mMopENjrz+Ai6p5l7nboJILUt/YtpI1xFWOeZDxFiTJ02ET+KdZWULXASiKOGM+T"
-  src="https://cdn.jsdelivr.net/npm/@formbrew/embed@0.10.0/dist/embed.js"
+  integrity="sha384-5Jg8yZI79FQ1VlHlnPxPPfKOieevw973RvvotKk7EYYPZcyXZ0rgTRthOGRRxu/3"
+  src="https://cdn.jsdelivr.net/npm/@formbrew/embed@0.11.0/dist/embed.js"
 ></script>
 
 <formbrew-form token="YOUR_PUBLIC_FORM_TOKEN"></formbrew-form>
@@ -29,7 +29,7 @@ Keep the exact package version and integrity hash together. Do not replace the v
 
 | Version | Script URL | Integrity |
 | --- | --- | --- |
-| `0.10.0` | `https://cdn.jsdelivr.net/npm/@formbrew/embed@0.10.0/dist/embed.js` | `sha384-mMopENjrz+Ai6p5l7nboJILUt/YtpI1xFWOeZDxFiTJ02ET+KdZWULXASiKOGM+T` |
+| `0.11.0` | `https://cdn.jsdelivr.net/npm/@formbrew/embed@0.11.0/dist/embed.js` | `sha384-5Jg8yZI79FQ1VlHlnPxPPfKOieevw973RvvotKk7EYYPZcyXZ0rgTRthOGRRxu/3` |
 
 ## Element attributes
 
@@ -56,8 +56,8 @@ If you disable automatic styles, keep the honeypot visually hidden. The styleshe
 ```html
 <link
   crossorigin="anonymous"
-  href="https://cdn.jsdelivr.net/npm/@formbrew/embed@0.10.0/dist/styles.css"
-  integrity="sha384-KPmHdk/h6Ff/oZqcWBbYiKAju6NXddalcs8xk28Pqw7Yv6OSrj2LUul3303zwv5y"
+  href="https://cdn.jsdelivr.net/npm/@formbrew/embed@0.11.0/dist/styles.css"
+  integrity="sha384-K08UJfg42IktSzXB8sq+kbBd3uLaCdpuqhPMTSe4aJlOhbRSEEqF2CxEuM9iKao4"
   rel="stylesheet"
 />
 ```
@@ -146,15 +146,28 @@ formbrew-form .fb-form {
 
 The generated markup uses stable `fb-*` class names. Each row from the form builder is a `.fb-row` element whose fields share its width equally. When the form is narrower than `--fb-row-breakpoint`, each field takes its own line. Set it to `0px` to keep rows at every width. For imperative rendering, scope the variables to your target element, such as `#contact-form .fb-form`.
 
+## CAPTCHA
+
+When the form's [CAPTCHA](/dashboard-guide/captcha) is on, the embed shows it above the submit button and sends its token with the submission. You don't add anything to the page, unless it has a [Content Security Policy](#content-security-policy).
+
+The CAPTCHA is light unless your page's CSS says that it supports dark mode, with `color-scheme`. To choose for the CAPTCHA alone, set `color-scheme` on it:
+
+```css
+formbrew-form .fb-captcha {
+  color-scheme: dark;
+}
+```
+
 ## Content Security Policy
 
 A strict Content Security Policy must allow:
 
 | Directive | Source |
 | --- | --- |
-| `script-src` | `https://cdn.jsdelivr.net/npm/@formbrew/embed@0.10.0/dist/embed.js` or `https://cdn.jsdelivr.net` |
-| `style-src` | `https://cdn.jsdelivr.net/npm/@formbrew/embed@0.10.0/dist/styles.css`, `https://cdn.jsdelivr.net`, or your custom stylesheet URL |
+| `script-src` | `https://cdn.jsdelivr.net/npm/@formbrew/embed@0.11.0/dist/embed.js` or `https://cdn.jsdelivr.net` |
+| `style-src` | `https://cdn.jsdelivr.net/npm/@formbrew/embed@0.11.0/dist/styles.css`, `https://cdn.jsdelivr.net`, or your custom stylesheet URL |
 | `connect-src` | `https://api.formbrew.com` |
+| `script-src` and `frame-src`, for a form with a [CAPTCHA](#captcha) | `https://challenges.cloudflare.com` |
 
 If the script tag has a `nonce`, the loader copies it to the stylesheet link it inserts. The automatically inserted stylesheet link has no `integrity` attribute. To pin the stylesheet with Subresource Integrity, set `data-formbrew-styles="false"` and add the stylesheet link shown above.
 
