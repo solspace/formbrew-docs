@@ -1,0 +1,111 @@
+---
+title: "Connect Zapier, Make, or n8n"
+description: "Send form submissions to Mailchimp, Google Sheets, Slack, and other apps through an automation tool, without writing code."
+---
+
+Automation tools such as Zapier, Make, and n8n pass data between apps. Give one of them your form's submissions through a Formbrew [webhook](/dashboard-guide/webhooks), and it can add each person to a Mailchimp audience, add a row to Google Sheets, post to Slack, or do anything else it supports.
+
+It works the same way in every tool: the tool gives you a webhook URL, you add that URL to your form as a webhook endpoint, and each new submission starts your automation.
+
+<Note>
+  Your plan sets how many active endpoints each form can have. One is enough: a single automation can send the submission to several apps.
+</Note>
+
+## Connect your tool
+
+<Tabs>
+  <Tab title="Zapier">
+    Receiving webhooks uses **Webhooks by Zapier**, which needs a paid Zapier plan.
+
+    1. In Zapier, create a Zap and choose **Webhooks by Zapier** as its trigger, with the **Catch Hook** event.
+    2. On the trigger's **Test** tab, copy the webhook URL. It starts with `https://hooks.zapier.com/hooks/catch/`.
+    3. [Add the URL to your form](#add-the-url-to-your-form), then [send a submission](#send-a-submission-to-set-it-up).
+    4. Back on the **Test** tab, select **Test trigger** and pick the submission.
+    5. Add an action, such as adding a Mailchimp subscriber, and [choose the answers](#choose-the-answers-to-use) for its fields.
+    6. Publish the Zap.
+  </Tab>
+  <Tab title="Make">
+    1. In Make, create a scenario that starts with the **Webhooks** > **Custom webhook** module.
+    2. Add a webhook, name it, save it, and copy its URL. Make now waits for the first submission to learn its fields.
+    3. [Add the URL to your form](#add-the-url-to-your-form), then [send a submission](#send-a-submission-to-set-it-up).
+    4. Add the modules for your other apps, and [choose the answers](#choose-the-answers-to-use) for their fields.
+    5. Save the scenario and turn it on.
+  </Tab>
+  <Tab title="n8n">
+    Your n8n must be reachable at a public HTTPS address on port 443. Formbrew can't reach one that runs only on your computer or network.
+
+    1. In n8n, start a workflow with a **Webhook** node. Set **HTTP Method** to **POST**, and leave **Respond** on **Immediately**, because Formbrew waits at most 10 seconds for an answer.
+    2. Publish the workflow and copy the node's **Production URL**.
+    3. [Add the URL to your form](#add-the-url-to-your-form), then [send a submission](#send-a-submission-to-set-it-up).
+    4. Add the nodes for your other apps, and [choose the answers](#choose-the-answers-to-use) for their fields.
+
+    The **Test URL** works only for two minutes after you select **Listen for test event**. Don't leave it on your form.
+  </Tab>
+</Tabs>
+
+## Add the URL to your form
+
+1. Open the form in Formbrew and select **Webhooks**.
+2. Select **Add endpoint**.
+3. Enter an **Endpoint name**, such as `Zapier`, and paste the URL into **Destination URL**.
+4. Select **Create endpoint**, then close the dialog that shows the signing secret. You need the secret only if your automation [verifies signatures](#keep-the-url-private).
+
+<Warning>
+  Anyone who has the URL can start your automation with made-up data. Keep it private, and don't put it in your website's code.
+</Warning>
+
+## Send a submission to set it up
+
+The tool needs one submission to show you the form's fields. Use any of these:
+
+- **Fill in the form on your website.** This is a real submission: it appears in your inbox and counts toward your plan.
+- **Submit it from your local development server**, with the form's [test deliveries](/integrations/public-access#test-deliveries) turned on. It's a [test submission](/integrations/public-access#local-development-and-test-submissions), so it stays out of your inbox and doesn't count.
+- **Ask a [connected agent](/agents/mcp)** to send a test submission to the form's webhooks.
+
+## Choose the answers to use
+
+The answers are in the webhook's `data`, under `submission`, then `values`, by field key. In n8n, for example, `$json.body.data.submission.values.email` is the answer to the field with the key `email`. A field's key is in its settings in the [form builder](/dashboard-guide/form-builder).
+
+| Value | What it is |
+| --- | --- |
+| `data.submission.values.<key>` | The answer to the field with that key |
+| `data.submission.id` | The submission's ID |
+| `data.submission.createdAt` | When Formbrew received it, in UTC |
+| `data.submission.origin` | The website it was sent from, or `null` |
+| `data.submission.test` | `true` for a test submission |
+
+See the [event payload](/webhooks/overview#event-payload) for the rest.
+
+Before you rely on the automation:
+
+- **Skip test submissions.** Add a filter that continues only when `data.submission.test` is `false`.
+- **Expect an occasional repeat.** Formbrew can deliver the same submission twice, for example after a connection problem. Where that matters, look for the submission's ID before you add a record.
+- **Treat answers as untrusted.** They come from your website's visitors. Don't let an automation run them as code, and remember that an email address may not belong to the person who typed it.
+- **Change field keys with care.** Renaming a field's key renames the value, so update the automation too.
+
+## Check that it works
+
+The form's **Webhooks** page lists its [recent deliveries](/dashboard-guide/webhooks#recent-deliveries). **Succeeded** means the tool accepted the submission. What happened afterward is in the tool's own history.
+
+Formbrew tries again on its own when the tool is too busy (`429`) or has a server error (`5xx`). It gives up at once on other errors and shows the delivery as **Abandoned**:
+
+| Response | Likely cause |
+| --- | --- |
+| `404` from Zapier | The Zap is off or deleted. |
+| `404` from n8n | The workflow isn't published, or the endpoint has the test URL. |
+| `400` from Make | The webhook's queue is full. |
+| `410` from Make | The webhook hasn't been part of a scenario for more than five days, so Make turned it off. |
+
+Fix the cause, then select **Retry now** on the delivery. Nothing is lost while an automation is off: every submission stays in your Formbrew inbox.
+
+## Keep the URL private
+
+If a URL may have leaked, make a new webhook in the tool and change the endpoint's URL in Formbrew.
+
+To accept only requests that Formbrew sent, check each delivery's signature. That takes the raw request body and the headers, and a step that can run code:
+
+- **Zapier:** use the **Catch Raw Hook** event instead of **Catch Hook**.
+- **Make:** in the webhook's settings, turn on **Get request headers** and **JSON pass-through**.
+- **n8n:** turn on the Webhook node's **Raw Body** option.
+
+[Verify webhook signatures](/webhooks/verify-signatures) explains the check. Most automations don't need it, as long as the URL stays private.

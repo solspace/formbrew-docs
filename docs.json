@@ -37,7 +37,8 @@
               "dashboard-guide/submissions",
               "dashboard-guide/email-notifications",
               "dashboard-guide/ai-spam-check",
-              "dashboard-guide/webhooks"
+              "dashboard-guide/webhooks",
+              "dashboard-guide/automations"
             ]
           },
           {
