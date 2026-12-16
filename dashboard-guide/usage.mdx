@@ -81,6 +81,21 @@ If you leave Stripe Checkout without paying, through its back link, Formbrew can
 
 Once the subscription is active, the owner can select **Change plan** to switch to another plan in Stripe. Stripe brings you back to Formbrew once the change is saved, and the page shows the new plan when Stripe confirms the payment. **Manage subscription** opens Stripe's billing portal for payment details, invoices, and cancellation.
 
+### Renewals and failed payments
+
+{/* docs-check: production-setting billing.purchases */}
+
+Stripe renews the subscription every month. The plan stays active while Stripe charges for the next month.
+
+If the payment fails, the workspace moves to the Free plan at once. Nothing is deleted, but the Free plan's limits apply:
+
+- Formbrew [suspends members](/dashboard-guide/members#suspended-members) until only the owner is active, and revokes pending invitations.
+- Submissions past the Free plan's monthly limit are [held](#at-the-monthly-limit).
+
+To get the plan back, select **Manage subscription** and update the payment details. Once a payment goes through, the plan returns and suspended members get their access back. You'd have to send the revoked invitations again.
+
+If you cancel the subscription, the plan stays active until the end of the month you paid for.
+
 ## Current limitations
 
 Historical usage charts are not available.
