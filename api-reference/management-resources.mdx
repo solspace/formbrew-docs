@@ -51,7 +51,7 @@ Setting `status` to `ACTIVE` checks that every field definition is valid. It doe
 
 The definition operation requires `expectedSchemaVersion` and `expectedStatus`. If the form changed since you read it, the request returns `409` with `SCHEMA_VERSION_CONFLICT`. The operation deletes fields you leave out of the list.
 
-An existing field keeps its key when you leave `key` out. A new field without a `key` gets one from its label. An empty `key` creates one from the label for any field, so it can rename an existing field. When another field already uses a key, Formbrew adds a suffix such as `_1` to the new or changed key. Changing a key changes what submissions and webhooks use, so see [Field keys](/dashboard-guide/form-builder#field-keys) first.
+An existing field keeps its key when you leave `key` out or send the same one. A new field without a `key` gets one from its label. An empty `key` creates one from the label for any field, so it can rename an existing field. When another field already uses a key, Formbrew adds a suffix such as `_1` to the new or changed key. Changing a key changes what submissions and webhooks use, so see [Field keys](/dashboard-guide/form-builder#field-keys) first.
 
 Archiving, with `DELETE` or by setting `status` to `ARCHIVED`, removes a form from list and retrieval operations. Every other operation on an archived form returns `404`, including its submission operations, except reading its [versions](#form-versions). Formbrew keeps the submissions. Restoring an archived form returns it as `DEACTIVATED`, so it doesn't go live by accident. See [Restore an archived form](/dashboard-guide/forms#restore-an-archived-form).
 
@@ -80,11 +80,32 @@ See [Fields](/dashboard-guide/fields) for type behavior and validation limits, a
 
 Every change to a form's fields, settings, or allowed origins saves a numbered version in the same transaction, from the dashboard or a management token. A version holds each field's key, label, type, required setting, placeholder, help text, position, `configJson`, and `validationJson`; the form's name, slug, submit-button label, success message, success redirect URL, and honeypot field name; and its allowed origins. Status, email settings, the AI spam check setting, the WebMCP setting, public form tokens, and webhooks aren't versioned. A change that leaves all of these as they were saves no version.
 
-Each version has a `number` and a `reason`: `created` for a new form's first version, `changed`, `restored` (with `restoredFrom`, the version it brought back), or `baseline`. A form created before versions existed gets a `baseline` version, which shows how the form was, the first time it changes. `actor` is the person who saved the version, or the management token and the person who issued it; a `baseline` has a `system` actor. `changes` lists the fields added, changed, and removed, the settings with their values before and after, and the allowed origins added and removed since the version before; it's `null` when there's no earlier version to compare with. Formbrew keeps every version from the last 30 days, and always at least the latest 50.
+Each version has a `number` and a `reason`: `created` for a new form's first version, `changed`, `restored` (with `restoredFrom`, the version it brought back), `published` for [staged changes](#staged-changes), or `baseline`. A form created before versions existed gets a `baseline` version, which shows how the form was, the first time it changes. `actor` is the person who saved the version, or the management token and the person who issued it; a `baseline` has a `system` actor. `changes` lists the fields added, changed, and removed, the settings with their values before and after, and the allowed origins added and removed since the version before; it's `null` when there's no earlier version to compare with. Formbrew keeps every version from the last 30 days, and always at least the latest 50.
 
 Restoring requires `expectedSchemaVersion`, the form's `schemaVersion` as you read it, and returns `409` with `SCHEMA_VERSION_CONFLICT` if the form changed since. It saves the version the same way as the definition operation, with the same validation, plan checks, and `warnings`, and also replaces the allowed origins. Fields that still exist keep their IDs. Removed fields come back with new IDs and their original keys, so submissions' stored answers match them again. Submissions never change, and neither does the form's status. The response holds the `form` and the new `version` number, which is `null` when the form already matched the version. A version that holds settings Formbrew no longer accepts returns `400` with `FORM_VERSION_NOT_RESTORABLE`.
 
 Any member can read versions, including an archived form's. Restoring requires the owner, admin, or editor role, and the form can't be archived. Management tokens need `forms:read` to read versions. To restore, they need `forms:edit`, plus `forms:origins` when the version's allowed origins differ from the current ones, and `security:edit` when its honeypot field name differs.
+
+## Staged changes
+
+| Method | Path | Behavior |
+| --- | --- | --- |
+| `GET` | `/forms/{formId}/staged-changes` | Gets the form's staged changes, or `null` when it has none. |
+| `PUT` | `/forms/{formId}/staged-changes` | Stages the complete field list, with the settings you give. |
+| `POST` | `/forms/{formId}/staged-changes/publish` | Makes the staged changes live, as one new version. |
+| `DELETE` | `/forms/{formId}/staged-changes` | Discards the staged changes that `expectedRevision` names. |
+
+Staged changes are changes to a form's fields and settings that stay beside the live form until someone publishes or discards them. The [Public API](/api-reference/public-overview) keeps serving the live form. A form has at most one set, shared by everyone who can edit it.
+
+The save takes `fields` the way the definition operation does, so a field you leave out is staged for removal. `form` takes only the settings a [form version](#form-versions) records: the name, slug, submit-button label, success message, success redirect URL, and honeypot field name. Settings you leave out stay as they're staged, or else as the live form has them. A save gets the same validation, plan checks, and `warnings` as a live save. A new field gets its ID when it's staged and keeps it once published.
+
+Every save gives the staged changes a new `revision`. Saving, publishing, and discarding require `expectedRevision`, the `revision` you read, or `null` to stage a form's first changes. If someone staged, published, or discarded changes since, the request returns `409` with `STAGED_CHANGES_CONFLICT`. The first save also checks `expectedSchemaVersion` against the live form, and returns `409` with `SCHEMA_VERSION_CONFLICT` if the form changed since you read it.
+
+`form` is the form as publishing would leave it, `changes` lists what publishing changes in the live form, the way versions do, and `actor` is who staged them last. `liveChanges` lists what changed in the live form after the first changes were staged and they don't include, or is `null`. Publishing would undo it, so it returns `409` with `STAGED_CHANGES_OUTDATED` unless you pass `overwriteSchemaVersion`, the live form's `schemaVersion` as you read it. A save that leaves nothing different from the live form removes the staged changes.
+
+Publishing saves the changes the same way as the definition operation. The response holds the `form` and the new `version` number, which is `null` when the live form already matched. Staged changes that hold settings Formbrew no longer accepts return `400` with `STAGED_CHANGES_NOT_PUBLISHABLE`.
+
+Any member can read staged changes. The other operations require the owner, admin, or editor role. Management tokens need `forms:read` to read them, and `forms:edit` for the rest, plus `security:edit` to stage or publish a different honeypot field name.
 
 ## Public form tokens
 

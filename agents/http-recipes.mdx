@@ -154,6 +154,60 @@ Send `"ACTIVE"` to serve the form again. Activating checks that every field is v
 
 Public requests to a deactivated form return `403` with `FORM_DEACTIVATED`.
 
+## Stage a form change
+
+When the user wants to check a change before visitors see it, stage it instead of saving it to the live form. Staging needs `forms:edit`.
+
+1. Read the form with `GET /forms/FORM_ID` and record its `schemaVersion`. Then read its staged changes:
+
+   ```bash
+   curl "$FORMBREW_API/forms/FORM_ID/staged-changes" \
+     --header "Authorization: Bearer $FORMBREW_MANAGEMENT_TOKEN" \
+     --header "X-Workspace-ID: $FORMBREW_WORKSPACE_ID"
+   ```
+
+   `data` is `null` when there are none: start from the form's `fields`, and pass `expectedRevision` as `null`. Otherwise start from `data.form.fields`, and pass `data.revision`.
+
+2. Stage the complete field list, as in step 2 of [Edit an existing form](#edit-an-existing-form). `form` takes the settings to change, and you can leave it out:
+
+   ```bash
+   curl "$FORMBREW_API/forms/FORM_ID/staged-changes" \
+     --request PUT \
+     --header "Authorization: Bearer $FORMBREW_MANAGEMENT_TOKEN" \
+     --header "X-Workspace-ID: $FORMBREW_WORKSPACE_ID" \
+     --header "Content-Type: application/json" \
+     --data '{
+       "expectedRevision": null,
+       "expectedSchemaVersion": 7,
+       "fields": [
+         {
+           "fieldId": "fld_123",
+           "clientId": "email",
+           "rowIndex": 0,
+           "columnIndex": 0,
+           "field": { "type": "EMAIL", "key": "email", "label": "Work email", "required": true }
+         }
+       ],
+       "form": { "submitButtonLabel": "Send message" }
+     }'
+   ```
+
+3. Tell the user what `data.stagedChanges.changes` lists, and that visitors don't see it yet. They can check it at the top of the form's pages on `https://formbrew.com`, and publish or discard it there.
+4. Publish only once they agree, with the `revision` you showed them:
+
+   ```bash
+   curl "$FORMBREW_API/forms/FORM_ID/staged-changes/publish" \
+     --request POST \
+     --header "Authorization: Bearer $FORMBREW_MANAGEMENT_TOKEN" \
+     --header "X-Workspace-ID: $FORMBREW_WORKSPACE_ID" \
+     --header "Content-Type: application/json" \
+     --data '{ "expectedRevision": "rev_123" }'
+   ```
+
+`data.form` is the live form with the changes, and `data.version` is the version it saved.
+
+A `409` with `STAGED_CHANGES_CONFLICT` means someone staged, published, or discarded changes after you read them. Read them again, and tell the user what's different. A `409` with `STAGED_CHANGES_OUTDATED` means the live form changed after the changes were first staged and they don't include that, so publishing would undo it. `details.liveChanges` lists what. Ask the user. To keep both, discard the staged changes with `DELETE /forms/FORM_ID/staged-changes?expectedRevision=rev_123`, then stage them again from the live form. To overwrite the live form, publish again with `overwriteSchemaVersion` set to `details.schemaVersion`.
+
 ## Undo a form change
 
 Every change to a form's fields, settings, or allowed origins saves a numbered version. Reading versions needs `forms:read`. Restoring one needs `forms:edit`, plus `forms:origins` when the version's allowed origins differ from the current ones, and `security:edit` when its honeypot input name differs.

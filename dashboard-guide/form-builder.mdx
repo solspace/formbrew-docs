@@ -23,10 +23,26 @@ Select **Save changes** at the top of the page, or press ⌘S on macOS or Ctrl +
 When a save fails validation, the builder selects the first field with an error and shows each error next to its setting. Fix the errors and save again.
 
 <Warning>
-  Saved changes to an active form are live immediately. There is no separate publish step for edits.
+  Saved changes to an active form are live immediately. There is no separate publish step for edits you make in the builder. An agent can [stage its changes](#staged-changes) for you to check first.
 </Warning>
 
 If someone else saves the form while you edit it, Formbrew rejects your save. Reload the page to load their changes, then apply your edits again.
+
+## Staged changes
+
+An agent connected to Formbrew can stage changes to a form's fields and settings instead of making them live. Ask for it, such as with "Let me check the change before it goes live." Your own code can stage changes with the [Management API](/api-reference/management-resources#staged-changes). You can't stage changes in the builder yourself.
+
+Visitors don't see staged changes, and the builder keeps showing the live form. While a form has staged changes, a notice at the top of its pages says what they change, who staged them, and when:
+
+- **Show changes** lists every field and setting they change.
+- **Publish** makes them live at once on every site with the form, as a new [version](/dashboard-guide/forms#form-history). If the builder has unsaved changes, save or undo those first.
+- **Discard** drops them. The live form stays as it is. You can't bring discarded changes back.
+
+A form has one set of staged changes. Everyone who can edit the form shares it, and staging again adds to it. It can hold the form's fields and layout, name, slug, submit button, success message, success redirect URL, and honeypot input name. Every other setting changes live only.
+
+Staged changes don't include what changes in the live form after they were first staged, so publishing them overwrites it. The notice tells you when that applies, and **Publish** lists what you would overwrite before you choose **Publish anyway**. To keep both, discard the staged changes and have them staged again.
+
+Owners, admins, and editors can publish and discard staged changes. Viewers can only see them.
 
 ## Add and select fields
 

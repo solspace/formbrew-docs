@@ -189,7 +189,7 @@ Never paste a token into a configuration file, a prompt, or a URL.
 
 ## Tools
 
-Your agent sees only the tools its connection or token can use. A tool is listed when, in at least one of its workspaces, it holds every action the tool needs on all forms, on one form, or on the forms it creates, and the person it acts for may use them there. With **Build forms**, the agent sees 24 tools, none of them for submissions, email settings, webhooks, or archiving; with **Build and manage**, it sees them all, and `create_workspace` when you allowed it. A connection allowed to create workspaces also lists the tools it would have in a workspace it creates, so an agent that starts with no workspace sees them from the start. Each call is still checked against the form it names, and a missing action returns an error naming it, exactly like the Management API.
+Your agent sees only the tools its connection or token can use. A tool is listed when, in at least one of its workspaces, it holds every action the tool needs on all forms, on one form, or on the forms it creates, and the person it acts for may use them there. With **Build forms**, the agent sees 26 tools, none of them for submissions, email settings, webhooks, or archiving; with **Build and manage**, it sees them all, and `create_workspace` when you allowed it. A connection allowed to create workspaces also lists the tools it would have in a workspace it creates, so an agent that starts with no workspace sees them from the start. Each call is still checked against the form it names, and a missing action returns an error naming it, exactly like the Management API.
 
 Tools that only read are marked read-only, and tools that remove something or take it offline are marked destructive, so your client can ask before running them.
 
@@ -211,10 +211,10 @@ The agent sees `create_workspace` only when you allowed it to create workspaces 
 | --- | --- | --- |
 | `list_forms` | `forms:read` | Lists forms, newest first. With `includeArchived`, it adds the archived forms the token can restore. |
 | `find_forms` | `forms:read` | Finds forms without their IDs, in every workspace the connection reaches: by a public form token from a site's code (revoked and expired ones too), by a site's origin or a page address on it, or by both. Each match names its workspace. Archived forms match only when the token may restore them. |
-| `get_form` | `forms:read` | Reads a form's settings, status, allowed origins, and fields, in the shape the [field tools](#fields) take. |
+| `get_form` | `forms:read` | Reads a form's settings, status, allowed origins, and fields, in the shape the [field tools](#fields-and-versions) take, and its [staged changes](#staged-changes) when it has any. With `staged`, the fields and settings are as publishing those would leave them. |
 | `create_form` | Create forms | Creates an active form, optionally with its fields (`forms:edit`), allowed origins (`forms:origins`), a public form token (`tokens:create`), and the integration code for a framework. Each part needs its action on all forms or on the forms the token creates. Everything is checked first, so a refused call creates nothing. |
 | `duplicate_form` | `forms:read` on the original, and Create forms with `forms:edit` where the copy goes | Copies a form into a new active form, in its workspace or, with `targetWorkspace`, another the connection reaches: fields, layout, settings, and email settings (with `email:read` on the original and `email:read` and `email:edit` on new forms). Allowed origins, notification recipients, webhooks, public form tokens, and the success redirect URL aren't copied. `warnings` name anything else left out, such as features the target workspace's plan lacks. |
-| `update_form_settings` | `forms:edit`, or `security:edit` for the honeypot input name | Changes the name, slug, submit button label, success message, success redirect URL, WebMCP setting, [duplicate submissions](/integrations/submissions-and-errors#duplicate-submissions) setting, or honeypot input name. A new name also makes a new slug unless you give one. |
+| `update_form_settings` | `forms:edit`, or `security:edit` for the honeypot input name | Changes the name, slug, submit button label, success message, success redirect URL, WebMCP setting, [duplicate submissions](/integrations/submissions-and-errors#duplicate-submissions) setting, or honeypot input name. A new name also makes a new slug unless you give one. With `stage`, it [stages](#staged-changes) them; the WebMCP and duplicate submissions settings can't be staged. |
 | `set_form_status` | `forms:activate` | Activates or deactivates a form. |
 | `set_allowed_origins` | `forms:origins` | Replaces the allowed origins. Origins you leave out stop working at once. |
 | `archive_form` | `forms:archive` | Archives a form: it stops loading and taking submissions, and its fields, submissions, and public form tokens are kept. |
@@ -232,6 +232,17 @@ The agent sees `create_workspace` only when you allowed it to create workspaces 
 | `restore_form_version` | `forms:edit`, plus `forms:origins` or `security:edit` when the version's allowed origins or honeypot input name differ | Saves an earlier version again as a new version, and returns what that changed in `changes`, as `list_form_versions` shows it. |
 
 Every change to a form's fields, settings, or allowed origins saves a version, so `restore_form_version` can undo it, removed fields included.
+
+### Staged changes
+
+| Tool | Needs | What it does |
+| --- | --- | --- |
+| `publish_staged_changes` | `forms:edit`, plus `security:edit` when the honeypot input name changes | Makes a form's staged changes live, as one new version, and returns what that changed. |
+| `discard_staged_changes` | `forms:edit` | Drops a form's staged changes, whoever staged them. They can't be brought back. |
+
+To check a change before visitors see it, ask your agent to stage it. The field tools and `update_form_settings` then take `stage: true`, which keeps the change beside the live form until you or the agent publishes it. You see what's staged, and can publish or discard it, [at the top of the form's pages](/dashboard-guide/form-builder#staged-changes) on formbrew.com. The agent reads it with `get_form`.
+
+A form has one set of staged changes, and staging again adds to it. Each result's `stagedRevision` is what `publish_staged_changes` and `discard_staged_changes` take as `expectedRevision`, so neither acts on changes the agent hasn't read. If the live form changes while changes are staged, the agent gets a `StagedChangesOutdated` warning. Until the staged changes include that change too, publishing returns `409` with `STAGED_CHANGES_OUTDATED` and what it would overwrite.
 
 ### Integration code and checks
 
@@ -387,7 +398,8 @@ New access applies from the agent's next request. Reconnect your client, such as
 
 The server's instructions tell agents to:
 
-- Treat your request as your approval and act without asking again, except before a loss or an outward effect: removing or retyping fields, dropping allowed origins, deactivating or archiving a form, revoking a public form token, trashing submissions, and changing email notifications or webhooks. Before those, they say exactly what will happen and wait for your answer.
+- Treat your request as your approval and act without asking again, except before a loss or an outward effect: removing or retyping fields, dropping allowed origins, discarding staged changes, deactivating or archiving a form, revoking a public form token, trashing submissions, and changing email notifications or webhooks. Before those, they say exactly what will happen and wait for your answer.
+- Stage a change you want to check first, say what it changes, and publish it only once you agree.
 - Never answer a confirmation dialog or use a confirmation code on their own.
 - Look at a page that shows the form after changing its fields, or ask you to look. Changes are live at once, and your site's styles may not cover a new field.
 - Use only website origins you gave them.

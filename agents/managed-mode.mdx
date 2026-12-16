@@ -20,7 +20,7 @@ A token can hold these actions on forms:
 | Action | Allows |
 | --- | --- |
 | `forms:read` | Listing forms, reading form definitions, and reading [form versions](#form-versions). Every other action requires it. |
-| `forms:edit` | Editing fields, layout, the form name and slug, the submit button label, the success message, the success redirect URL, the WebMCP setting, and the duplicate submissions setting, and restoring form versions. |
+| `forms:edit` | Editing fields, layout, the form name and slug, the submit button label, the success message, the success redirect URL, the WebMCP setting, and the duplicate submissions setting, staging, publishing, and discarding changes, and restoring form versions. |
 | `forms:activate` | Changing the status to `ACTIVE` or `DEACTIVATED`. |
 | `forms:origins` | Replacing the allowed origins. |
 | `forms:archive` | Archiving forms, including setting the status to `ARCHIVED`. |
@@ -99,7 +99,7 @@ Send an `Idempotency-Key` header when you create or duplicate a form, or create 
 - If the resource no longer exists, a retry returns `409` with `IDEMPOTENT_RESOURCE_UNAVAILABLE`.
 - Every retry is checked against the token's current state and permissions. A revoked token can't replay a request.
 
-Other operations are safe to retry without a key. Replacing a definition requires `expectedSchemaVersion` and `expectedStatus`, and restoring a form version requires `expectedSchemaVersion`, so a retry after success returns `409` with `SCHEMA_VERSION_CONFLICT` instead of overwriting newer changes. When that happens, read the form again, compare it with what you intended, and ask the user before you save again if someone else changed it. Replacing allowed origins, changing a form's status, and revoking are idempotent.
+Other operations are safe to retry without a key. Replacing a definition requires `expectedSchemaVersion` and `expectedStatus`, and restoring a form version requires `expectedSchemaVersion`, so a retry after success returns `409` with `SCHEMA_VERSION_CONFLICT` instead of overwriting newer changes. When that happens, read the form again, compare it with what you intended, and ask the user before you save again if someone else changed it. Saving, publishing, and discarding [staged changes](#staged-changes) require `expectedRevision`, and return `409` with `STAGED_CHANGES_CONFLICT` in the same way. Replacing allowed origins, changing a form's status, and revoking are idempotent.
 
 ## Errors
 
@@ -108,6 +108,7 @@ Errors use the [standard envelope](/api-reference/management-overview#errors). `
 | Status | `error` | Meaning |
 | --- | --- | --- |
 | `400` | `FORM_VERSION_NOT_RESTORABLE` | The form version holds settings Formbrew no longer accepts, so it can't be restored. Nothing changed. |
+| `400` | `STAGED_CHANGES_NOT_PUBLISHABLE` | The staged changes hold settings Formbrew no longer accepts, so they can't be published. Nothing changed. Stage them again. |
 | `400` | `INVALID_WEBHOOK_URL` | Formbrew can't deliver to this webhook URL. `message` says why. |
 | `401` | `UNAUTHORIZED` | The token is missing or unknown. |
 | `401` | `MANAGEMENT_TOKEN_REVOKED` | The token was revoked. Ask the user for a new token. |
@@ -119,6 +120,8 @@ Errors use the [standard envelope](/api-reference/management-overview#errors). `
 | `403` | `EMAIL_DEPENDENCY_PERMISSION_REQUIRED` | Email settings use the field you're removing or retyping, so the change also needs `email:edit`. Nothing changed. |
 | `404` | `NOT_FOUND` | The resource doesn't exist, or the token can't read the form. |
 | `409` | `SCHEMA_VERSION_CONFLICT` | The form changed after you read it. |
+| `409` | `STAGED_CHANGES_CONFLICT` | The form's staged changes were saved again, published, or discarded after you read them. `details.revision` is their revision now, or `null` when there are none. |
+| `409` | `STAGED_CHANGES_OUTDATED` | The live form changed after the changes were first staged, and they don't include that. `details.liveChanges` lists what publishing them would overwrite. Nothing was published. |
 | `409` | `IDEMPOTENT_RESOURCE_UNAVAILABLE` | The resource created with this key no longer exists. |
 | `409` | `WEBHOOK_ENDPOINT_LIMIT_EXCEEDED` | The form already has as many active webhooks as the plan allows, counting those waiting for confirmation. |
 | `409` | `WEBHOOK_DELIVERY_NOT_RETRYABLE` | The delivery can't be retried. `details.reason` says why. Nothing was sent. |
@@ -132,13 +135,21 @@ Report permission errors to the user with the missing actions, and tell them whe
 
 ## Review activity
 
-Owners and administrators can review changes in **Activity**. Each entry shows the person who made the change or, for token changes, the token's name and prefix and the person who issued it. For changes made through an agent connection, the entry's `actor.managementToken.agentConnection` names the connection's ID, name, and app. Attribution remains after a token is revoked. Activity includes changes to forms (including spam protection), fields, form versions, email settings, notification recipients, webhooks (with the URL's host, never the full URL), public form tokens, management tokens, and submissions (status, notes, trash, restore, and permanent deletion, never their contents). Denied requests aren't listed.
+Owners and administrators can review changes in **Activity**. Each entry shows the person who made the change or, for token changes, the token's name and prefix and the person who issued it. For changes made through an agent connection, the entry's `actor.managementToken.agentConnection` names the connection's ID, name, and app. Attribution remains after a token is revoked. Activity includes changes to forms (including spam protection), fields, form versions, staged changes, email settings, notification recipients, webhooks (with the URL's host, never the full URL), public form tokens, management tokens, and submissions (status, notes, trash, restore, and permanent deletion, never their contents). Denied requests aren't listed.
 
 ## Form versions
 
 Every change to a form's fields, settings, or allowed origins saves a numbered version, attributed to the person who made it, or to the token and the person who issued it. `GET /forms/{formId}/versions` lists them, newest first, with what each one changed. `POST /forms/{formId}/versions/{number}/restore` saves an earlier version again as a new version, so a mistake can be undone.
 
 Restoring needs `forms:edit`. It also needs `forms:origins` when the version's allowed origins differ from the current ones, and `security:edit` when its honeypot input name differs. Like a definition save, removing or retyping the field that email settings use needs `email:edit`. If the restore removes or retypes fields or drops allowed origins, tell the user what it changes first, and wait for their answer. See [Undo a form change](/agents/http-recipes#undo-a-form-change).
+
+## Staged changes
+
+When the user wants to check a change to a form's fields or settings before visitors see it, stage it. `PUT /forms/{formId}/staged-changes` keeps it beside the live form, and people see it [on formbrew.com](/dashboard-guide/form-builder#staged-changes), where they can publish or discard it. Tell the user what the change does and that it isn't live. Publish with `POST /forms/{formId}/staged-changes/publish` only once they agree.
+
+A form has one set of staged changes, shared by everyone who can edit the form. Read it with `GET /forms/{formId}/staged-changes` before you change, publish, or discard it: someone else may have staged part of it. `DELETE /forms/{formId}/staged-changes` discards all of it for good, so ask first.
+
+Staging, publishing, and discarding need `forms:edit`. Staging or publishing a different honeypot input name also needs `security:edit`, and removing or retyping the field that email settings use needs `email:edit`, like a definition save. See [Stage a form change](/agents/http-recipes#stage-a-form-change).
 
 ## Find a form
 
