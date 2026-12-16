@@ -88,6 +88,8 @@ The embed and the SDKs use a new site key the next time they load the form. A pl
 
 Select **Remove keys** to delete the keys from Formbrew. That also switches the CAPTCHA off on every form in the workspace.
 
+A form that you [move to another workspace](/dashboard-guide/forms#move-a-form-to-another-workspace) uses that workspace's keys. Before you move it, add your website to the hostnames of that workspace's Turnstile widget. Plain HTML pages have their own copy of the site key, so change it there too. If that workspace has no keys, the move switches the form's CAPTCHA off.
+
 ## What Cloudflare receives
 
 The widget runs in your visitor's browser under your own agreement with Cloudflare. To check a submission, Formbrew sends Cloudflare the widget's token, your secret key, and an ID that lets a repeated check of the same submission succeed. It never sends the visitor's answers or IP address, and the ID doesn't reveal them.

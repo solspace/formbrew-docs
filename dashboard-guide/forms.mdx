@@ -1,11 +1,11 @@
 ---
 title: "Manage forms"
-description: "Create, duplicate, configure, deactivate, archive, and restore forms, and undo changes from their history, in the Formbrew dashboard."
+description: "Create, duplicate, move, configure, deactivate, archive, and restore forms, and undo changes from their history, in the Formbrew dashboard."
 ---
 
 The **Forms** page lists every active and deactivated form in the current workspace, newest first. Each row shows the form name, an **Active** or **Deactivated** status, the field count, and when the form was last updated.
 
-Owners, admins, and editors can create, duplicate, change, deactivate, archive, and restore forms. Viewers can open forms but cannot save changes. See [Members and roles](/dashboard-guide/members).
+Owners, admins, and editors can create, duplicate, change, deactivate, archive, and restore forms. Owners and admins can also [move a form](#move-a-form-to-another-workspace) to another workspace. Viewers can open forms but cannot save changes. See [Members and roles](/dashboard-guide/members).
 
 ## Create a form
 
@@ -25,6 +25,41 @@ The copy is a new, active form with its own history. It gets the original's fiel
 The copy doesn't get the original's allowed origins, notification recipients, webhooks, public form tokens, or success redirect URL, because they decide where the form runs and where its submissions go. Like a new form, it sends notifications to the workspace owner, and it doesn't load on a website until you add an allowed origin and a public form token.
 
 When the target workspace's plan doesn't include something the original uses, the copy leaves it out: file fields without file uploads, a custom notification subject or sender name, attached uploads, and a turned-on autoresponder. The autoresponder's texts are copied, turned off. The copy doesn't ask for a [CAPTCHA](/dashboard-guide/captcha) when the target workspace has no CAPTCHA keys. Formbrew lists what it left out before you open the copy.
+
+## Move a form to another workspace
+
+You can move a form to another workspace when you're an owner or admin of both. For example, hand a finished form to a client's workspace.
+
+1. Open the actions menu on the form's row and select **Move to workspace**.
+2. Choose the workspace under **Move to**. If there is only one, it's already chosen.
+3. Read **What changes**. It lists what works differently for this form in the other workspace.
+4. Select **Move form**. The form opens in its new workspace.
+
+The form keeps its ID, public form tokens, and allowed origins. The code on your website stays the same, except for a [CAPTCHA](/dashboard-guide/captcha#replace-or-remove-the-keys) on a plain HTML form. Its submissions, files, email settings, notification recipients, webhooks, and history move with it. Old links to the form and its submissions, such as those in notification emails, open them in the new workspace.
+
+These things can change:
+
+{/* docs-check: production-setting billing.quota-enforcement */}
+
+{/* docs-check: production-setting ai-spam-check */}
+
+- **Members:** members of the new workspace get the form and its submissions. Members of the old workspace lose them, unless they belong to both.
+- **Usage:** submissions that Formbrew already counted stay in the old workspace's [usage](/dashboard-guide/usage). New submissions count toward the new workspace's plan.
+- **Held submissions:** the form's [held submissions](/dashboard-guide/submissions#held-submissions) wait for room in the new plan. They use up that room first, so they can make every form in the new workspace hold or refuse submissions. **What changes** tells you when they would.
+- **Plan features:** anything the new workspace's plan doesn't include stops working, such as a success redirect, an autoresponder, or extra webhooks and recipients. Formbrew keeps the settings. They work again after you change the plan or move the form back. Settings that the old plan left out start working if the new plan includes them.
+- **CAPTCHA:** the form uses the new workspace's CAPTCHA keys, so [get its widget ready](/dashboard-guide/captcha#replace-or-remove-the-keys) before you move the form. If the workspace has no keys, the form stops asking for a CAPTCHA.
+- **AI spam check:** the form follows the new workspace's [setting](/dashboard-guide/ai-spam-check).
+- **Recipients:** people who get the form's notifications keep getting them, even if they aren't members of the new workspace. If the new workspace has another owner, they aren't added. Change who gets them in the form's [email settings](/dashboard-guide/email-notifications#recipients). Addresses that the form can't email anymore, because of a [bounce or a spam report](/dashboard-guide/email-notifications#delivery-problems), get no email from the new workspace's other forms either. **What changes** names any that those forms notify now.
+- **Agents and tokens:** management tokens and agent connections belong to a workspace. Those of the old workspace lose the form. Those of the new workspace that cover all forms get it.
+- **Slug:** if another form in the new workspace uses the slug, the form gets a suffix such as `-2`.
+
+You can move the form back the same way. Some things don't come back with it:
+
+- A CAPTCHA that was turned off stays off.
+- Tokens and agent connections that the form was selected for don't get it back.
+- If the new workspace has another owner, the primary recipient stops [following the owner's account email](/dashboard-guide/email-notifications#change-the-primary-recipient).
+
+To move an archived form, [restore it](#restore-an-archived-form) first. Agents and management tokens can't move forms. Both workspaces show the move in **Activity**, without naming each other. What **Activity** showed about the form before stays in the old workspace.
 
 ## Form settings
 

@@ -6,7 +6,7 @@ description: "Catalog of Management API resources and their behavior."
 This page summarizes the Management API resources. For complete request and response schemas, see the endpoint pages in this section or the [Management API OpenAPI document](https://api.formbrew.com/management/v1/openapi.json).
 
 <Note>
-  The dashboard can call every operation here, subject to your role. [Management tokens](/agents/managed-mode) can call the form, form version, field, allowed origin, form status, public form token, email settings, submission, and webhook operations, add notification recipients, get export links, and read usage and the plan, within their permissions. They can't view spam or trash, restore what someone else moved to trash, download an export, read a webhook's signing secret or full URL, confirm a webhook, or approve a recipient. See [Management API overview](/api-reference/management-overview#authentication).
+  The dashboard can call every operation here, subject to your role. [Management tokens](/agents/managed-mode) can call the form, form version, field, allowed origin, form status, public form token, email settings, submission, and webhook operations, add notification recipients, get export links, and read usage and the plan, within their permissions. They can't move a form to another workspace, view spam or trash, restore what someone else moved to trash, download an export, read a webhook's signing secret or full URL, confirm a webhook, or approve a recipient. See [Management API overview](/api-reference/management-overview#authentication).
 </Note>
 
 Paths are relative to `https://api.formbrew.com/management/v1`. Unless noted, operations require the `X-Workspace-ID` header.
@@ -37,6 +37,9 @@ Paths are relative to `https://api.formbrew.com/management/v1`. Unless noted, op
 | `DELETE` | `/forms/{formId}` | Archives a form. |
 | `GET` | `/forms/archived` | Lists archived forms, most recently archived first. |
 | `POST` | `/forms/{formId}/restore` | Restores an archived form as `DEACTIVATED`. |
+| `POST` | `/forms/{formId}/duplicate` | Copies a form into a new `ACTIVE` form. See [Duplicate a form](/agents/managed-mode#duplicate-a-form). |
+| `GET` | `/forms/{formId}/move` | Lists what would work differently for the form in the workspace that `workspaceId` names. Changes nothing. |
+| `POST` | `/forms/{formId}/move` | [Moves the form](/dashboard-guide/forms#move-a-form-to-another-workspace) to the workspace that `workspaceId` names. You need to be an owner or admin of both. |
 
 Creating a form requires `name`; slug, submit-button label, and success message are optional. Formbrew normalizes slugs and makes them unique within the workspace.
 

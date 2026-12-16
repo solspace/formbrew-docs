@@ -80,6 +80,7 @@ Whatever you select, tokens can't:
 
 - Change billing, members, workspace settings, or other tokens.
 - Save the workspace's [CAPTCHA](/dashboard-guide/captcha) keys, or switch a form's CAPTCHA on or off.
+- [Move a form](/dashboard-guide/forms#move-a-form-to-another-workspace) to another workspace.
 - See or rotate webhook signing secrets, or confirm a webhook's URL.
 - Approve, remove, or replace notification recipients, or send them a new confirmation link.
 - Download exports.
@@ -102,6 +103,8 @@ The agent gives you a link to the page for each one. Check that the link opens o
 ## Change or revoke a token
 
 In **Agent access**, click **Edit access** to rename a token or replace its permissions. The new permissions apply to the token's next request. Replacing permissions asks you to confirm it's you, like creating a token, and emails you. Renaming doesn't.
+
+When someone [moves a form](/dashboard-guide/forms#move-a-form-to-another-workspace) to another workspace, the tokens and agent connections of the workspace it leaves lose the form.
 
 Click **Revoke** to stop a token immediately. You can't undo a revocation. Create a new token instead; it doesn't inherit the old token's permissions.
 
