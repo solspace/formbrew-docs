@@ -32,7 +32,7 @@ bun add @formbrew/react
 ```
 </CodeGroup>
 
-The current version is `0.11.0`. It depends on the matching `@formbrew/js` version, which your package manager installs automatically.
+The current version is `0.12.0`. It depends on the matching `@formbrew/js` version, which your package manager installs automatically.
 
 ## Managed form
 
@@ -61,7 +61,8 @@ When the form's [CAPTCHA](/dashboard-guide/captcha) is on, the component also sh
 | --- | --- |
 | `token` | Public form token. Use with optional `baseUrl`, `origin`, and `fetch`. |
 | `client` | A client from `createFormbrewClient()`. Pass either `client` or `token`, never both. |
-| `initialDefinition` | A definition you already fetched. The component validates it and skips its initial fetch. |
+| `previewToken` | Token of a [preview link](#preview-links), for a form with `token`. Browsers read it from the page's address, unless you pass `null`. |
+| `initialDefinition` | A definition you already fetched. The component validates it and skips its initial fetch, except on a page opened with a [preview link](#preview-links). |
 | `metadata` | Metadata object, or a function called at submission time. |
 | `onSuccess` | Called with the submission result and the form handle. |
 | `onSubmitError` | Called with a `FormbrewError` when a submission fails. |
@@ -128,7 +129,7 @@ export function HeadlessForm() {
 
 The `status` property discriminates hook state:
 
-- `useFormbrewDefinition()` returns `idle`, `loading`, `success`, or `error`, plus `reload()` and `abort()`. Pass `enabled: false` to delay loading, or `initialDefinition` to skip the fetch.
+- `useFormbrewDefinition()` returns `idle`, `loading`, `success`, or `error`, plus `reload()` and `abort()`. Pass `enabled: false` to delay loading, or `initialDefinition` to skip the fetch, except on a page opened with a [preview link](#preview-links).
 - `useFormbrewSubmit()` returns `idle`, `submitting`, `success`, or `error`, plus `submit()`, `abort()`, and `reset()`. A second `submit()` call while one is pending returns the pending promise. `submit()` also rejects on failure, so handle its promise.
 
 Both hooks ignore stale responses and abort pending requests when the client changes or the component unmounts.
@@ -282,10 +283,18 @@ export function ContactForm({ definition }: ContactFormProps) {
 Keep these points in mind:
 
 - Pass the same `initialDefinition` to the server render and to hydration. A different definition causes a hydration mismatch.
-- Cache server-fetched definitions with your framework's data caching. Server requests share one IP address and count against the same per-IP [rate limits](/integrations/submissions-and-errors#request-limits).
+- Cache server-fetched definitions with your framework's data caching, except [a preview's](#preview-links). Server requests share one IP address and count against the same per-IP [rate limits](/integrations/submissions-and-errors#request-limits).
 - Do not pass `origin` to a form that loads in the browser. Browsers set `Origin` themselves.
 - Several forms in one React tree keep independent IDs. When you hydrate separate React roots on one page, give each root its own `identifierPrefix` and use the same prefix on the server and the client.
 - The managed form hides its honeypot with an inline `style` attribute and the `.fb-honeypot` class. If your Content Security Policy blocks inline styles, the browser ignores server-rendered inline styles, so import `@formbrew/react/styles.css` or add your own `.fb-honeypot` rule.
+
+## Preview links
+
+On a page opened with a [preview link](/dashboard-guide/form-builder#preview-staged-changes-on-your-site), `FormbrewForm` and the hooks show the form's staged changes, and you don't add any code. A label in a corner of the page says that it's a preview, and what's sent from it is a [test submission](/integrations/public-access#local-development-and-test-submissions). The preview lasts until the page is loaded again, so your router can move to another address or drop the parameter meanwhile.
+
+With an `initialDefinition`, the page shows that form until the browser has fetched the staged one. If the link has ended, the form you passed stays.
+
+To render the staged form on your server too, pass the link's token to the server's client as `previewToken`. Never cache a definition that has `preview`, because every visitor would see the staged changes. See [Preview on a server](/integrations/javascript#preview-on-a-server).
 
 ## Metadata
 

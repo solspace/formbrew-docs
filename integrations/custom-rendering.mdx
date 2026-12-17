@@ -220,6 +220,7 @@ Framework-neutral helpers are available from `@formbrew/js/form`:
 | `resolveFormbrewMetadata(metadata)` | Resolves a metadata object or callback. |
 | `mountFormbrewCaptcha(target, captcha)` | Shows the form's CAPTCHA in an element. See [Show the CAPTCHA](#show-the-captcha). |
 | `createCaptchaClient(client, getWidget)` | Returns a client that adds the CAPTCHA's token to each submission. |
+| `previewNeedsFetch(client, definition)` | Returns whether to fetch a form again because of a preview link. See [Preview links](#preview-links). |
 
 {/* docs-check: typecheck */}
 ```ts
@@ -327,10 +328,38 @@ export function connectForm(
 
 If you show Cloudflare's widget with your own code, pass its token to the client instead: `client.submit(values, { captchaToken })`.
 
+## Preview links
+
+On a page opened with a [preview link](/dashboard-guide/form-builder#preview-staged-changes-on-your-site), `fetchForm()` returns the form with its staged changes, the client shows a label that says so, and what it sends is a test submission. If your renderer fetches the definition in the browser, you don't add any code. The definition's [`preview`](/integrations/javascript#preview-links) says whether the page shows the staged form.
+
+If your server fetches the definition, the browser has to fetch the form again on such a page:
+
+{/* docs-check: typecheck */}
+```ts
+import { createFormbrewClient, type PublicFormDefinition } from "@formbrew/js";
+import { previewNeedsFetch } from "@formbrew/js/form";
+
+const client = createFormbrewClient({ token: "YOUR_PUBLIC_FORM_TOKEN" });
+
+/** `initialDefinition` is the definition your server rendered the form from. */
+export async function loadDefinition(
+  initialDefinition: PublicFormDefinition,
+): Promise<PublicFormDefinition> {
+  if (!previewNeedsFetch(client, initialDefinition)) {
+    return initialDefinition;
+  }
+
+  return client.fetchForm({ initialDefinition });
+}
+```
+
+- Pass `initialDefinition` to `fetchForm()`, as above. If your server rendered the staged form, everything the client sends is then a test submission.
+- If neither definition has a `preview.state` of `active`, the link has ended. Keep the live form that's on the page, with what the visitor typed. Otherwise, render the form again from the definition you got.
+
 ## Honeypot behavior
 
 Managed renderers create the configured honeypot automatically. For a custom renderer, add a visually hidden text input named `definition.honeypotFieldName`. Do not use `type="hidden"`, and do not fill the input programmatically. A filled honeypot returns `400` with the message `Submission rejected.`
 
 ## Definition updates
 
-The public definition always represents the form's current saved definition. `schemaVersion` increases when the definition changes. If your application caches a definition, refresh it after you change the form; otherwise visitors may submit removed fields or outdated option values, which the API rejects.
+The public definition always represents the form's current saved definition, except in a [preview](#preview-links), where it has the form's staged changes. `schemaVersion` increases when the definition changes. If your application caches a definition, refresh it after you change the form; otherwise visitors may submit removed fields or outdated option values, which the API rejects. Never cache a definition that has `preview`.

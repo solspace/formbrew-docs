@@ -32,7 +32,7 @@ bun add @formbrew/js
 ```
 </CodeGroup>
 
-The current version is `0.11.0`. Server-side use requires Node.js 20 or later.
+The current version is `0.12.0`. Server-side use requires Node.js 20 or later.
 
 ## Managed DOM form
 
@@ -73,7 +73,7 @@ When the form's [CAPTCHA](/dashboard-guide/captcha) is on, the renderer also sho
 | Option | Purpose |
 | --- | --- |
 | `client` | Required client created with `createFormbrewClient()`. |
-| `definition` | Optional definition you already fetched. The renderer validates it and skips its own fetch. |
+| `definition` | Optional definition you already fetched. The renderer validates it and skips its own fetch, except on a page opened with a [preview link](#preview-links). |
 | `metadata` | Metadata object, or a function called at submission time. |
 | `onSuccess` | Called with the submission result and the controller. |
 | `onError` | Called with a `FormbrewError` when a submission fails. |
@@ -159,6 +159,7 @@ The result has the submission's `id` and the form's success `message`. `test` is
 | `token` | Required public form token. |
 | `baseUrl` | Public API base URL. Defaults to `https://api.formbrew.com/v1`. |
 | `origin` | Explicit website origin for Node.js, Bun, server rendering, or other non-browser use. |
+| `previewToken` | Token of a [preview link](#preview-links), for code that runs on a server. Browsers read it from the page's address, unless you pass `null`. |
 | `fetch` | Custom Fetch-compatible implementation. |
 
 Browsers send `Origin` automatically. Non-browser requests must supply one of the form's allowed origins:
@@ -172,7 +173,47 @@ const client = createFormbrewClient({
 
 Do not set `origin` in browser code. Browsers do not let JavaScript override the `Origin` header.
 
-Server-side requests from one server share one client IP address, so they count against the same per-IP [rate limits](/integrations/submissions-and-errors#request-limits). Cache definitions you fetch on a server instead of fetching on every page view.
+Server-side requests from one server share one client IP address, so they count against the same per-IP [rate limits](/integrations/submissions-and-errors#request-limits). Cache definitions you fetch on a server instead of fetching on every page view, except [a preview's](#preview-on-a-server).
+
+## Preview links
+
+A [preview link](/dashboard-guide/form-builder#preview-staged-changes-on-your-site) is the address of a page with a token in its `formbrew_preview` parameter. In a browser, the client reads the token, and you don't add any code:
+
+- `fetchForm()` returns the form with its staged changes and without its CAPTCHA, and a label in a corner of the page says that it's a preview.
+- What the client sends is a [test submission](/integrations/public-access#local-development-and-test-submissions).
+- The preview lasts until the page is loaded again. A single-page app can move to another address or drop the parameter meanwhile.
+
+The definition's `preview` says which form the page shows:
+
+| `preview` | Form | Submissions |
+| --- | --- | --- |
+| `{ state: "active", expiresAt }` | The staged changes. | Tests. If the link ends while the page is open, the API refuses them with `PREVIEW_ENDED` until the page is loaded again. |
+| `{ state: "ended" }` | The live form, because the link has ended. The label says so. | Real. |
+| Not set | The live form. | Real, except from a local development origin that the form doesn't list. |
+
+### Preview on a server
+
+Code on a server has no page address, so pass it the token as `previewToken`:
+
+{/* docs-check: typecheck */}
+```ts
+import { createFormbrewClient, type PublicFormDefinition } from "@formbrew/js";
+
+/** `pageUrl` is the address the visitor asked for. */
+export async function fetchContactForm(pageUrl: string): Promise<PublicFormDefinition> {
+  const client = createFormbrewClient({
+    token: "YOUR_PUBLIC_FORM_TOKEN",
+    origin: "https://www.example.com",
+    previewToken: new URL(pageUrl).searchParams.get("formbrew_preview"),
+  });
+
+  return client.fetchForm();
+}
+```
+
+- Never cache a definition that has `preview`, because every visitor would see the staged changes.
+- A server adds no label to the page. If no client runs in the browser, show your own label while the definition has `preview`.
+- If your server also sends the submission, pass `previewToken` to the client that submits only when the page showed a form whose `preview.state` is `active`. The API refuses a submission with the token of a link that has ended, so visitors who open an old link couldn't send the live form.
 
 ## Cancellation
 

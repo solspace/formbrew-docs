@@ -6,6 +6,15 @@ rss: true
 
 `@formbrew/js`, `@formbrew/react`, and `@formbrew/embed` share one version and are released together. Pin an exact version, and read a release's migration notes before you upgrade to it. The [JavaScript](/integrations/javascript), [React](/integrations/react), and [embed](/integrations/embed) pages always show the current version.
 
+<Update label="0.12.0" description="December 17, 2026">
+  - **Preview links:** a page opened with a [preview link](/dashboard-guide/form-builder#preview-staged-changes-on-your-site) shows the form's staged changes, with a label that says it's a preview. Submissions from it are [test submissions](/integrations/public-access#local-development-and-test-submissions). `mountFormbrewForm()`, `FormbrewForm`, the React hooks, and the embed follow the link, and you don't add anything to the page.
+  - **On a server:** `createFormbrewClient()`, `FormbrewForm`, and `useFormbrewClient()` take the link's token as `previewToken`. See [Preview links](/integrations/javascript#preview-links).
+  - **Custom forms:** `@formbrew/js/form` exports `previewNeedsFetch()`, and `fetchForm()` takes the `initialDefinition` that your page already shows. See [Preview links](/integrations/custom-rendering#preview-links).
+  - On a page opened with a preview link, the public form definition has `preview`: `{ state: "active", expiresAt }`, or `{ state: "ended" }` once the link has ended.
+
+  **Migration:** none. If your server passes `previewToken`, never cache a definition that has `preview`, because every visitor would see the staged changes.
+</Update>
+
 <Update label="0.11.0" description="December 15, 2026">
   - **CAPTCHA:** when a form's [CAPTCHA](/dashboard-guide/captcha) is on, `mountFormbrewForm()`, `FormbrewForm`, and the embed show Cloudflare Turnstile above the submit button and send its token with the submission. Cloudflare's script loads only for a form that asks for a CAPTCHA.
   - **Custom forms:** `@formbrew/js/form` exports `mountFormbrewCaptcha()` and `createCaptchaClient()`, and `@formbrew/react` exports `useFormbrewCaptcha()`. If you show the widget yourself, pass its token to `submit()` as `captchaToken`. See [Show the CAPTCHA](/integrations/custom-rendering#show-the-captcha).
