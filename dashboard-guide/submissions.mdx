@@ -83,7 +83,7 @@ After 30 days, Formbrew permanently deletes the submission with its delivery his
 
 ## Test submissions
 
-Submissions from a local development origin that the form doesn't list, such as `http://localhost:5173`, are [test submissions](/integrations/public-access#local-development-and-test-submissions), and so are the ones an agent sends with [`send_test_submission`](/agents/mcp#test-a-form). They don't count toward your plan, and they send no emails or webhooks unless test deliveries are on.
+Submissions from a local development origin that the form doesn't list, such as `http://localhost:5173`, are [test submissions](/integrations/public-access#local-development-and-test-submissions). So are the ones sent from a page opened with a [preview link](/dashboard-guide/form-builder#preview-staged-changes-on-your-site), and the ones an agent sends with [`send_test_submission`](/agents/mcp#test-a-form). They don't count toward your plan, and they send no emails or webhooks unless test deliveries are on.
 
 When a form has test submissions from a local origin, the inbox shows a notice with the origins they came from. Select **Show test submissions**, or switch to **Test**, to see each one with all its values, where it came from, and when it will be deleted. Test submissions are read-only: you can't change their status, add notes, or move them to trash. Formbrew keeps the newest 100 per form and deletes each after 7 days. Those deletions don't appear in **Activity**.
 
@@ -93,7 +93,7 @@ To try the form's webhooks and email notifications from local development, turn 
 
 It turns itself off after 24 hours. The form delivers at most 50 test submissions in 24 hours, and **Test** shows how many it used. Past that, test submissions are kept but send nothing. **Activity** shows who turned test deliveries on or off. See [Test deliveries](/integrations/public-access#test-deliveries).
 
-To make submissions from an origin real, add it to the form's allowed origins in **Public access**.
+To make submissions from a local origin real, add it to the form's allowed origins in **Public access**.
 
 ## Held submissions
 
@@ -112,7 +112,7 @@ Switch to **Refused** to see why submissions from your site didn't arrive. The v
 Each entry shows:
 
 - The message the sender got, with the status and error code, such as `403 FORBIDDEN`. A malformed request also lists its problems.
-- **Test**, when the request came from a local development origin the form doesn't list.
+- **Test**, when the request came from a local development origin the form doesn't list, or from a page opened with a preview link.
 - When the last refusal happened. When one sender got the same answer more than once in the same hour, the entry shows how many times, and since when.
 - The origin the request came from, or **No origin**, the sender's network, and the browser (`User-Agent` header).
 

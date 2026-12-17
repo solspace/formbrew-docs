@@ -35,6 +35,7 @@ An agent connected to Formbrew can stage changes to a form's fields and settings
 Visitors don't see staged changes, and the builder keeps showing the live form. While a form has staged changes, a notice at the top of its pages says what they change, who staged them, and when:
 
 - **Show changes** lists every field and setting they change.
+- **Preview** shows them [on your own site](#preview-staged-changes-on-your-site).
 - **Publish** makes them live at once on every site with the form, as a new [version](/dashboard-guide/forms#form-history). If the builder has unsaved changes, save or undo those first.
 - **Discard** drops them. The live form stays as it is. You can't bring discarded changes back.
 
@@ -42,7 +43,27 @@ A form has one set of staged changes. Everyone who can edit the form shares it, 
 
 Staged changes don't include what changes in the live form after they were first staged, so publishing them overwrites it. The notice tells you when that applies, and **Publish** lists what you would overwrite before you choose **Publish anyway**. To keep both, discard the staged changes and have them staged again.
 
-Owners, admins, and editors can publish and discard staged changes. Viewers can only see them.
+Owners, admins, and editors can preview, publish, and discard staged changes. Viewers can only see them.
+
+### Preview staged changes on your site
+
+A preview link opens a page of your site with the staged changes in its form, in your site's own styles. Everyone who opens the page without the link keeps seeing the live form.
+
+1. Select **Preview** in the notice about the staged changes.
+2. Enter the address of a page with the form, such as `https://www.example.com/contact`. It must be on one of the form's [allowed origins](/integrations/public-access#allowed-origins) or on a [local development origin](/integrations/public-access#local-development-and-test-submissions).
+3. Select **Open preview**. To show the page to someone else, such as a client who approves the change, select **Copy link** and send it to them. They don't need a Formbrew account.
+
+A label on the page says that it's a preview. Everything sent from the preview is a [test submission](/dashboard-guide/submissions#test-submissions), and the form doesn't ask for its [CAPTCHA](/dashboard-guide/captcha). If your site is a single-page app, the preview goes on as you move between its pages. It ends when you load a page that doesn't have `formbrew_preview` in its address.
+
+The page must load the form with version `0.12.0` or later of the [embed](/integrations/embed) or the [JavaScript](/integrations/javascript) or [React](/integrations/react) SDK. With an earlier version, the page shows the live form without the label, and what you send from it is a real submission. [Plain HTML forms](/integrations/html) have no preview, because their fields are in your page's own markup. See [A preview link shows the live form](/integrations/troubleshooting#a-preview-link-shows-the-live-form).
+
+A form has one preview link at a time, and it shows whatever is staged when someone opens it. To see another page with the form, enter that page's address instead. The links you sent before keep working.
+
+A preview link works for 30 days, or until the changes are published or discarded. After that, the page shows the live form, with a label that says the preview has ended.
+
+<Warning>
+  Anyone with the link can see the staged changes, and the link can end up in your site's analytics and server logs. To stop a link that reached the wrong person, select **Make a new link**.
+</Warning>
 
 ## Add and select fields
 

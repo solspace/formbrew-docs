@@ -35806,6 +35806,7 @@
                               "AutoresponderResponseFieldRemoved",
                               "FieldLabelDuplicated",
                               "FormCopyLeftOut",
+                              "FormNotActive",
                               "OwnerNotificationReplyToNotEmail",
                               "OwnerNotificationReplyToRemoved",
                               "StagedChangesOutdated"
@@ -50659,6 +50660,7 @@
                               "AutoresponderResponseFieldRemoved",
                               "FieldLabelDuplicated",
                               "FormCopyLeftOut",
+                              "FormNotActive",
                               "OwnerNotificationReplyToNotEmail",
                               "OwnerNotificationReplyToRemoved",
                               "StagedChangesOutdated"
@@ -59911,6 +59913,7 @@
                               "AutoresponderResponseFieldRemoved",
                               "FieldLabelDuplicated",
                               "FormCopyLeftOut",
+                              "FormNotActive",
                               "OwnerNotificationReplyToNotEmail",
                               "OwnerNotificationReplyToRemoved",
                               "StagedChangesOutdated"
@@ -63023,6 +63026,48 @@
                               ],
                               "description": "What changed in the live form after these changes were first staged and they don't include, or null when there's nothing like that. Publishing them would undo it: STAGED_CHANGES_OUTDATED."
                             },
+                            "previewLink": {
+                              "anyOf": [
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "expiresAt": {
+                                      "type": "string",
+                                      "format": "date-time",
+                                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+                                      "description": "30 days after the link was made. It ends earlier when the changes are published or discarded, or someone makes a new link."
+                                    },
+                                    "lastUsedAt": {
+                                      "anyOf": [
+                                        {
+                                          "type": "string",
+                                          "format": "date-time",
+                                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ],
+                                      "description": "When a page last showed the staged form with it, or null when none has yet. A page that stays on the live form runs a version of the Formbrew SDK or embed before 0.12.0."
+                                    },
+                                    "token": {
+                                      "type": "string",
+                                      "description": "Add it to the address of a page with the form as formbrew_preview, such as https://example.com/contact?formbrew_preview=fbp_example. The page must be on one of the form's allowed origins, or on a local development origin."
+                                    }
+                                  },
+                                  "required": [
+                                    "expiresAt",
+                                    "lastUsedAt",
+                                    "token"
+                                  ],
+                                  "additionalProperties": false
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ],
+                              "description": "The link that shows these changes on the form's own page, or null when there's none that works."
+                            },
                             "revision": {
                               "type": "string",
                               "description": "New with every save. Saving, publishing and discarding name the one you read, so they never act on changes you haven't seen."
@@ -63039,6 +63084,7 @@
                             "createdAt",
                             "form",
                             "liveChanges",
+                            "previewLink",
                             "revision",
                             "updatedAt"
                           ],
@@ -68101,6 +68147,48 @@
                                   ],
                                   "description": "What changed in the live form after these changes were first staged and they don't include, or null when there's nothing like that. Publishing them would undo it: STAGED_CHANGES_OUTDATED."
                                 },
+                                "previewLink": {
+                                  "anyOf": [
+                                    {
+                                      "type": "object",
+                                      "properties": {
+                                        "expiresAt": {
+                                          "type": "string",
+                                          "format": "date-time",
+                                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+                                          "description": "30 days after the link was made. It ends earlier when the changes are published or discarded, or someone makes a new link."
+                                        },
+                                        "lastUsedAt": {
+                                          "anyOf": [
+                                            {
+                                              "type": "string",
+                                              "format": "date-time",
+                                              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                                            },
+                                            {
+                                              "type": "null"
+                                            }
+                                          ],
+                                          "description": "When a page last showed the staged form with it, or null when none has yet. A page that stays on the live form runs a version of the Formbrew SDK or embed before 0.12.0."
+                                        },
+                                        "token": {
+                                          "type": "string",
+                                          "description": "Add it to the address of a page with the form as formbrew_preview, such as https://example.com/contact?formbrew_preview=fbp_example. The page must be on one of the form's allowed origins, or on a local development origin."
+                                        }
+                                      },
+                                      "required": [
+                                        "expiresAt",
+                                        "lastUsedAt",
+                                        "token"
+                                      ],
+                                      "additionalProperties": false
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ],
+                                  "description": "The link that shows these changes on the form's own page, or null when there's none that works."
+                                },
                                 "revision": {
                                   "type": "string",
                                   "description": "New with every save. Saving, publishing and discarding name the one you read, so they never act on changes you haven't seen."
@@ -68117,6 +68205,7 @@
                                 "createdAt",
                                 "form",
                                 "liveChanges",
+                                "previewLink",
                                 "revision",
                                 "updatedAt"
                               ],
@@ -68147,6 +68236,7 @@
                               "AutoresponderResponseFieldRemoved",
                               "FieldLabelDuplicated",
                               "FormCopyLeftOut",
+                              "FormNotActive",
                               "OwnerNotificationReplyToNotEmail",
                               "OwnerNotificationReplyToRemoved",
                               "StagedChangesOutdated"
@@ -71268,6 +71358,48 @@
                               ],
                               "description": "What changed in the live form after these changes were first staged and they don't include, or null when there's nothing like that. Publishing them would undo it: STAGED_CHANGES_OUTDATED."
                             },
+                            "previewLink": {
+                              "anyOf": [
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "expiresAt": {
+                                      "type": "string",
+                                      "format": "date-time",
+                                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+                                      "description": "30 days after the link was made. It ends earlier when the changes are published or discarded, or someone makes a new link."
+                                    },
+                                    "lastUsedAt": {
+                                      "anyOf": [
+                                        {
+                                          "type": "string",
+                                          "format": "date-time",
+                                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ],
+                                      "description": "When a page last showed the staged form with it, or null when none has yet. A page that stays on the live form runs a version of the Formbrew SDK or embed before 0.12.0."
+                                    },
+                                    "token": {
+                                      "type": "string",
+                                      "description": "Add it to the address of a page with the form as formbrew_preview, such as https://example.com/contact?formbrew_preview=fbp_example. The page must be on one of the form's allowed origins, or on a local development origin."
+                                    }
+                                  },
+                                  "required": [
+                                    "expiresAt",
+                                    "lastUsedAt",
+                                    "token"
+                                  ],
+                                  "additionalProperties": false
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ],
+                              "description": "The link that shows these changes on the form's own page, or null when there's none that works."
+                            },
                             "revision": {
                               "type": "string",
                               "description": "New with every save. Saving, publishing and discarding name the one you read, so they never act on changes you haven't seen."
@@ -71284,6 +71416,7 @@
                             "createdAt",
                             "form",
                             "liveChanges",
+                            "previewLink",
                             "revision",
                             "updatedAt"
                           ],
@@ -71293,6 +71426,323 @@
                           "type": "null"
                         }
                       ]
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "details": {},
+                    "error": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "requestId": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error",
+                    "message"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "details": {},
+                    "error": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "requestId": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error",
+                    "message"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "details": {},
+                    "error": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "requestId": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error",
+                    "message"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "details": {},
+                    "error": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "requestId": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error",
+                    "message"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "details": {},
+                    "error": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "requestId": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error",
+                    "message"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "details": {},
+                    "error": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "requestId": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error",
+                    "message"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "details": {},
+                    "error": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "requestId": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error",
+                    "message"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "details": {},
+                    "error": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "requestId": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error",
+                    "message"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/management/v1/forms/{formId}/staged-changes/preview-link": {
+      "post": {
+        "operationId": "createPreviewLink",
+        "summary": "Get a link that previews the staged changes",
+        "tags": [
+          "Staged changes"
+        ],
+        "description": "Returns a token that makes the form show its staged changes on a page of yours: add it to the page's address as formbrew_preview. Everyone without it keeps seeing the live form, and whatever is sent with it is a test submission. A form has one such link, and this returns the one that still works, or makes one. It works for 30 days, or until the changes are published or discarded. Pages that show the form with the Formbrew SDK or embed can preview it; plain HTML forms can't.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "replace": {
+                    "description": "Makes a new link although one still works. The old one stops working at once.",
+                    "type": "boolean"
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "in": "path",
+            "name": "formId",
+            "required": true
+          },
+          {
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Immutable workspace ID"
+            },
+            "in": "header",
+            "name": "x-workspace-id",
+            "required": true,
+            "description": "Immutable workspace ID"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "expiresAt": {
+                          "type": "string",
+                          "format": "date-time",
+                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+                          "description": "30 days after the link was made. It ends earlier when the changes are published or discarded, or someone makes a new link."
+                        },
+                        "lastUsedAt": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "format": "date-time",
+                              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ],
+                          "description": "When a page last showed the staged form with it, or null when none has yet. A page that stays on the live form runs a version of the Formbrew SDK or embed before 0.12.0."
+                        },
+                        "token": {
+                          "type": "string",
+                          "description": "Add it to the address of a page with the form as formbrew_preview, such as https://example.com/contact?formbrew_preview=fbp_example. The page must be on one of the form's allowed origins, or on a local development origin."
+                        }
+                      },
+                      "required": [
+                        "expiresAt",
+                        "lastUsedAt",
+                        "token"
+                      ],
+                      "additionalProperties": false
                     }
                   },
                   "required": [
@@ -73842,6 +74292,7 @@
                               "AutoresponderResponseFieldRemoved",
                               "FieldLabelDuplicated",
                               "FormCopyLeftOut",
+                              "FormNotActive",
                               "OwnerNotificationReplyToNotEmail",
                               "OwnerNotificationReplyToRemoved",
                               "StagedChangesOutdated"
@@ -79374,6 +79825,7 @@
                               "AutoresponderResponseFieldRemoved",
                               "FieldLabelDuplicated",
                               "FormCopyLeftOut",
+                              "FormNotActive",
                               "OwnerNotificationReplyToNotEmail",
                               "OwnerNotificationReplyToRemoved",
                               "StagedChangesOutdated"
@@ -85255,6 +85707,7 @@
                               "AutoresponderResponseFieldRemoved",
                               "FieldLabelDuplicated",
                               "FormCopyLeftOut",
+                              "FormNotActive",
                               "OwnerNotificationReplyToNotEmail",
                               "OwnerNotificationReplyToRemoved",
                               "StagedChangesOutdated"
@@ -87676,6 +88129,7 @@
                               "AutoresponderResponseFieldRemoved",
                               "FieldLabelDuplicated",
                               "FormCopyLeftOut",
+                              "FormNotActive",
                               "OwnerNotificationReplyToNotEmail",
                               "OwnerNotificationReplyToRemoved",
                               "StagedChangesOutdated"
@@ -89048,7 +89502,7 @@
           },
           {
             "schema": {
-              "description": "true: only test submissions, from local development origins the form doesn't list; they are left out otherwise.",
+              "description": "true: only test submissions, such as those from local development origins the form doesn't list; they are left out otherwise.",
               "type": "string",
               "enum": [
                 "true",
@@ -89057,7 +89511,7 @@
             },
             "in": "query",
             "name": "test",
-            "description": "true: only test submissions, from local development origins the form doesn't list; they are left out otherwise."
+            "description": "true: only test submissions, such as those from local development origins the form doesn't list; they are left out otherwise."
           },
           {
             "schema": {
@@ -89247,6 +89701,10 @@
                                   "null"
                                 ]
                               },
+                              "preview": {
+                                "type": "boolean",
+                                "description": "True for a test submission from a page opened with a preview link. Its values have the keys of the form's staged fields at the time, which the live form may not have."
+                              },
                               "processingState": {
                                 "type": "string",
                                 "enum": [
@@ -89293,7 +89751,7 @@
                               },
                               "test": {
                                 "type": "boolean",
-                                "description": "True for a test submission: one from a local development origin (localhost, *.localhost, 127.0.0.1 or [::1]) that the form doesn't list, or one send_test_submission made. It isn't counted, isn't checked by AI, is left out of the inbox, and is deleted after 7 days. It goes to webhooks and owner notifications only while the form's test deliveries are on, or when send_test_submission asks, and never to an autoresponder. List the origin on the form to make its submissions real."
+                                "description": "True for a test submission: one from a local development origin (localhost, *.localhost, 127.0.0.1 or [::1]) that the form doesn't list, one from a page opened with a preview link, or one send_test_submission made. It isn't counted, isn't checked by AI, is left out of the inbox, and is deleted after 7 days. It goes to webhooks and owner notifications only while the form's test deliveries are on, or when send_test_submission asks, and never to an autoresponder. Listing a local origin on the form makes its submissions real."
                               },
                               "updatedAt": {
                                 "type": "string"
@@ -89385,6 +89843,7 @@
                               "metadataJson",
                               "notes",
                               "origin",
+                              "preview",
                               "processingState",
                               "releasedAt",
                               "spamMarkedAt",
@@ -89735,7 +90194,7 @@
           },
           {
             "schema": {
-              "description": "true: only test submissions, from local development origins the form doesn't list; they are left out otherwise.",
+              "description": "true: only test submissions, such as those from local development origins the form doesn't list; they are left out otherwise.",
               "type": "string",
               "enum": [
                 "true",
@@ -89744,7 +90203,7 @@
             },
             "in": "query",
             "name": "test",
-            "description": "true: only test submissions, from local development origins the form doesn't list; they are left out otherwise."
+            "description": "true: only test submissions, such as those from local development origins the form doesn't list; they are left out otherwise."
           },
           {
             "schema": {
@@ -90116,7 +90575,7 @@
           },
           {
             "schema": {
-              "description": "true: only test submissions, from local development origins the form doesn't list. They are left out otherwise.",
+              "description": "true: only test submissions, such as those from local development origins the form doesn't list. They are left out otherwise.",
               "type": "string",
               "enum": [
                 "true",
@@ -90125,7 +90584,7 @@
             },
             "in": "query",
             "name": "test",
-            "description": "true: only test submissions, from local development origins the form doesn't list. They are left out otherwise."
+            "description": "true: only test submissions, such as those from local development origins the form doesn't list. They are left out otherwise."
           },
           {
             "schema": {
@@ -90275,6 +90734,10 @@
                               "null"
                             ]
                           },
+                          "preview": {
+                            "type": "boolean",
+                            "description": "True for a test submission from a page opened with a preview link. Its values have the keys of the form's staged fields at the time, which the live form may not have."
+                          },
                           "processingState": {
                             "type": "string",
                             "enum": [
@@ -90321,7 +90784,7 @@
                           },
                           "test": {
                             "type": "boolean",
-                            "description": "True for a test submission: one from a local development origin (localhost, *.localhost, 127.0.0.1 or [::1]) that the form doesn't list, or one send_test_submission made. It isn't counted, isn't checked by AI, is left out of the inbox, and is deleted after 7 days. It goes to webhooks and owner notifications only while the form's test deliveries are on, or when send_test_submission asks, and never to an autoresponder. List the origin on the form to make its submissions real."
+                            "description": "True for a test submission: one from a local development origin (localhost, *.localhost, 127.0.0.1 or [::1]) that the form doesn't list, one from a page opened with a preview link, or one send_test_submission made. It isn't counted, isn't checked by AI, is left out of the inbox, and is deleted after 7 days. It goes to webhooks and owner notifications only while the form's test deliveries are on, or when send_test_submission asks, and never to an autoresponder. Listing a local origin on the form makes its submissions real."
                           },
                           "updatedAt": {
                             "type": "string"
@@ -90400,6 +90863,7 @@
                           "metadataJson",
                           "notes",
                           "origin",
+                          "preview",
                           "processingState",
                           "releasedAt",
                           "spamMarkedAt",
@@ -90771,6 +91235,10 @@
                               "null"
                             ]
                           },
+                          "preview": {
+                            "type": "boolean",
+                            "description": "True for a test submission from a page opened with a preview link. Its values have the keys of the form's staged fields at the time, which the live form may not have."
+                          },
                           "processingState": {
                             "type": "string",
                             "enum": [
@@ -90809,7 +91277,7 @@
                           },
                           "test": {
                             "type": "boolean",
-                            "description": "True for a test submission: one from a local development origin (localhost, *.localhost, 127.0.0.1 or [::1]) that the form doesn't list, or one send_test_submission made. It isn't counted, isn't checked by AI, is left out of the inbox, and is deleted after 7 days. It goes to webhooks and owner notifications only while the form's test deliveries are on, or when send_test_submission asks, and never to an autoresponder. List the origin on the form to make its submissions real."
+                            "description": "True for a test submission: one from a local development origin (localhost, *.localhost, 127.0.0.1 or [::1]) that the form doesn't list, one from a page opened with a preview link, or one send_test_submission made. It isn't counted, isn't checked by AI, is left out of the inbox, and is deleted after 7 days. It goes to webhooks and owner notifications only while the form's test deliveries are on, or when send_test_submission asks, and never to an autoresponder. Listing a local origin on the form makes its submissions real."
                           },
                           "updatedAt": {
                             "type": "string"
@@ -91027,6 +91495,7 @@
                           "metadataJson",
                           "notes",
                           "origin",
+                          "preview",
                           "processingState",
                           "releasedAt",
                           "spamMarkedAt",
@@ -91700,6 +92169,10 @@
                               "null"
                             ]
                           },
+                          "preview": {
+                            "type": "boolean",
+                            "description": "True for a test submission from a page opened with a preview link. Its values have the keys of the form's staged fields at the time, which the live form may not have."
+                          },
                           "processingState": {
                             "type": "string",
                             "enum": [
@@ -91746,7 +92219,7 @@
                           },
                           "test": {
                             "type": "boolean",
-                            "description": "True for a test submission: one from a local development origin (localhost, *.localhost, 127.0.0.1 or [::1]) that the form doesn't list, or one send_test_submission made. It isn't counted, isn't checked by AI, is left out of the inbox, and is deleted after 7 days. It goes to webhooks and owner notifications only while the form's test deliveries are on, or when send_test_submission asks, and never to an autoresponder. List the origin on the form to make its submissions real."
+                            "description": "True for a test submission: one from a local development origin (localhost, *.localhost, 127.0.0.1 or [::1]) that the form doesn't list, one from a page opened with a preview link, or one send_test_submission made. It isn't counted, isn't checked by AI, is left out of the inbox, and is deleted after 7 days. It goes to webhooks and owner notifications only while the form's test deliveries are on, or when send_test_submission asks, and never to an autoresponder. Listing a local origin on the form makes its submissions real."
                           },
                           "updatedAt": {
                             "type": "string"
@@ -91957,6 +92430,7 @@
                           "metadataJson",
                           "notes",
                           "origin",
+                          "preview",
                           "processingState",
                           "releasedAt",
                           "spamMarkedAt",
@@ -92572,7 +93046,7 @@
                           },
                           "test": {
                             "type": "boolean",
-                            "description": "Whether the request came from a local development origin the form doesn't list, which makes test submissions."
+                            "description": "Whether it would have been a test submission: the request came from a local development origin the form doesn't list, or from a page opened with a preview link."
                           },
                           "userAgent": {
                             "description": "The sender's User-Agent header, cut to 300 characters.",
@@ -93536,6 +94010,10 @@
                             "null"
                           ]
                         },
+                        "preview": {
+                          "type": "boolean",
+                          "description": "True for a test submission from a page opened with a preview link. Its values have the keys of the form's staged fields at the time, which the live form may not have."
+                        },
                         "processingState": {
                           "type": "string",
                           "enum": [
@@ -93582,7 +94060,7 @@
                         },
                         "test": {
                           "type": "boolean",
-                          "description": "True for a test submission: one from a local development origin (localhost, *.localhost, 127.0.0.1 or [::1]) that the form doesn't list, or one send_test_submission made. It isn't counted, isn't checked by AI, is left out of the inbox, and is deleted after 7 days. It goes to webhooks and owner notifications only while the form's test deliveries are on, or when send_test_submission asks, and never to an autoresponder. List the origin on the form to make its submissions real."
+                          "description": "True for a test submission: one from a local development origin (localhost, *.localhost, 127.0.0.1 or [::1]) that the form doesn't list, one from a page opened with a preview link, or one send_test_submission made. It isn't counted, isn't checked by AI, is left out of the inbox, and is deleted after 7 days. It goes to webhooks and owner notifications only while the form's test deliveries are on, or when send_test_submission asks, and never to an autoresponder. Listing a local origin on the form makes its submissions real."
                         },
                         "updatedAt": {
                           "type": "string"
@@ -93661,6 +94139,7 @@
                         "metadataJson",
                         "notes",
                         "origin",
+                        "preview",
                         "processingState",
                         "releasedAt",
                         "spamMarkedAt",
@@ -94065,6 +94544,10 @@
                             "null"
                           ]
                         },
+                        "preview": {
+                          "type": "boolean",
+                          "description": "True for a test submission from a page opened with a preview link. Its values have the keys of the form's staged fields at the time, which the live form may not have."
+                        },
                         "processingState": {
                           "type": "string",
                           "enum": [
@@ -94111,7 +94594,7 @@
                         },
                         "test": {
                           "type": "boolean",
-                          "description": "True for a test submission: one from a local development origin (localhost, *.localhost, 127.0.0.1 or [::1]) that the form doesn't list, or one send_test_submission made. It isn't counted, isn't checked by AI, is left out of the inbox, and is deleted after 7 days. It goes to webhooks and owner notifications only while the form's test deliveries are on, or when send_test_submission asks, and never to an autoresponder. List the origin on the form to make its submissions real."
+                          "description": "True for a test submission: one from a local development origin (localhost, *.localhost, 127.0.0.1 or [::1]) that the form doesn't list, one from a page opened with a preview link, or one send_test_submission made. It isn't counted, isn't checked by AI, is left out of the inbox, and is deleted after 7 days. It goes to webhooks and owner notifications only while the form's test deliveries are on, or when send_test_submission asks, and never to an autoresponder. Listing a local origin on the form makes its submissions real."
                         },
                         "updatedAt": {
                           "type": "string"
@@ -94190,6 +94673,7 @@
                         "metadataJson",
                         "notes",
                         "origin",
+                        "preview",
                         "processingState",
                         "releasedAt",
                         "spamMarkedAt",
@@ -96160,6 +96644,10 @@
                               "null"
                             ]
                           },
+                          "preview": {
+                            "type": "boolean",
+                            "description": "True for a test submission from a page opened with a preview link. Its values have the keys of the form's staged fields at the time, which the live form may not have."
+                          },
                           "processingState": {
                             "type": "string",
                             "enum": [
@@ -96206,7 +96694,7 @@
                           },
                           "test": {
                             "type": "boolean",
-                            "description": "True for a test submission: one from a local development origin (localhost, *.localhost, 127.0.0.1 or [::1]) that the form doesn't list, or one send_test_submission made. It isn't counted, isn't checked by AI, is left out of the inbox, and is deleted after 7 days. It goes to webhooks and owner notifications only while the form's test deliveries are on, or when send_test_submission asks, and never to an autoresponder. List the origin on the form to make its submissions real."
+                            "description": "True for a test submission: one from a local development origin (localhost, *.localhost, 127.0.0.1 or [::1]) that the form doesn't list, one from a page opened with a preview link, or one send_test_submission made. It isn't counted, isn't checked by AI, is left out of the inbox, and is deleted after 7 days. It goes to webhooks and owner notifications only while the form's test deliveries are on, or when send_test_submission asks, and never to an autoresponder. Listing a local origin on the form makes its submissions real."
                           },
                           "updatedAt": {
                             "type": "string"
@@ -96285,6 +96773,7 @@
                           "metadataJson",
                           "notes",
                           "origin",
+                          "preview",
                           "processingState",
                           "releasedAt",
                           "spamMarkedAt",

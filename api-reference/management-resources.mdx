@@ -92,16 +92,19 @@ Any member can read versions, including an archived form's. Restoring requires t
 | --- | --- | --- |
 | `GET` | `/forms/{formId}/staged-changes` | Gets the form's staged changes, or `null` when it has none. |
 | `PUT` | `/forms/{formId}/staged-changes` | Stages the complete field list, with the settings you give. |
+| `POST` | `/forms/{formId}/staged-changes/preview-link` | Gets the link that previews the staged changes, or makes one. |
 | `POST` | `/forms/{formId}/staged-changes/publish` | Makes the staged changes live, as one new version. |
 | `DELETE` | `/forms/{formId}/staged-changes` | Discards the staged changes that `expectedRevision` names. |
 
-Staged changes are changes to a form's fields and settings that stay beside the live form until someone publishes or discards them. The [Public API](/api-reference/public-overview) keeps serving the live form. A form has at most one set, shared by everyone who can edit it.
+Staged changes are changes to a form's fields and settings that stay beside the live form until someone publishes or discards them. The [Public API](/api-reference/public-overview) keeps serving the live form, except to a page opened with a preview link. A form has at most one set, shared by everyone who can edit it.
 
 The save takes `fields` the way the definition operation does, so a field you leave out is staged for removal. `form` takes only the settings a [form version](#form-versions) records: the name, slug, submit-button label, success message, success redirect URL, and honeypot field name. Settings you leave out stay as they're staged, or else as the live form has them. A save gets the same validation, plan checks, and `warnings` as a live save. A new field gets its ID when it's staged and keeps it once published.
 
 Every save gives the staged changes a new `revision`. Saving, publishing, and discarding require `expectedRevision`, the `revision` you read, or `null` to stage a form's first changes. If someone staged, published, or discarded changes since, the request returns `409` with `STAGED_CHANGES_CONFLICT`. The first save also checks `expectedSchemaVersion` against the live form, and returns `409` with `SCHEMA_VERSION_CONFLICT` if the form changed since you read it.
 
 `form` is the form as publishing would leave it, `changes` lists what publishing changes in the live form, the way versions do, and `actor` is who staged them last. `liveChanges` lists what changed in the live form after the first changes were staged and they don't include, or is `null`. Publishing would undo it, so it returns `409` with `STAGED_CHANGES_OUTDATED` unless you pass `overwriteSchemaVersion`, the live form's `schemaVersion` as you read it. A save that leaves nothing different from the live form removes the staged changes.
+
+A [preview link](/dashboard-guide/form-builder#preview-staged-changes-on-your-site) shows the staged changes on a page of your site. The response holds its `token`, when it ends (`expiresAt`, 30 days after it was made), and when a page last loaded the staged form with it (`lastUsedAt`, or `null`). Add the token to the page's address as `formbrew_preview`, such as `https://www.example.com/contact?formbrew_preview=YOUR_PREVIEW_TOKEN`. The page needs version `0.12.0` or later of the embed or an SDK. Pass `replace` as `true` to make a new link, which stops the old one at once. `previewLink` in the staged changes is the link that works now, or `null`.
 
 Publishing saves the changes the same way as the definition operation. The response holds the `form` and the new `version` number, which is `null` when the live form already matched. Staged changes that hold settings Formbrew no longer accepts return `400` with `STAGED_CHANGES_NOT_PUBLISHABLE`.
 
@@ -137,7 +140,7 @@ Each submission has `ignoredFields`, the keys it sent that the form has no field
 
 You can't change submitted values, metadata, request origin, user agent, or form schema version. Status accepts `NEW`, `REVIEWED`, `SPAM`, or `ARCHIVED`. Archiving hides a submission from the list and export but doesn't prevent direct retrieval.
 
-[Test submissions](/integrations/public-access#local-development-and-test-submissions), from local development origins the form doesn't list, have `test: true`. Lists, exports, the spam and trash views, search, and count leave them out; pass `test=true` to the submission list, search, or count to get only them. They're read-only: changing their status or notes, or moving them to trash, returns `409` with `TEST_SUBMISSION_READ_ONLY`. Formbrew deletes them after 7 days and keeps the newest 100 per form.
+[Test submissions](/integrations/public-access#local-development-and-test-submissions), from local development origins the form doesn't list or from a page opened with a [preview link](/dashboard-guide/form-builder#preview-staged-changes-on-your-site), have `test: true`. Those from a preview link also have `preview: true`. Lists, exports, the spam and trash views, search, and count leave them out; pass `test=true` to the submission list, search, or count to get only them. They're read-only: changing their status or notes, or moving them to trash, returns `409` with `TEST_SUBMISSION_READ_ONLY`. Formbrew deletes them after 7 days and keeps the newest 100 per form.
 
 {/* docs-check: production-setting billing.quota-enforcement */}
 
@@ -153,7 +156,7 @@ The refused list shows why the form's public submissions didn't arrive. Formbrew
 
 - `statusCode`, `code`, and `message`: what the sender got, such as `403`, `FORBIDDEN`, and `Origin is not allowed for this form.`
 - `issues`: the problems behind a `VALIDATION_ERROR` for a malformed request, or an empty list.
-- `test`: `true` when the request came from a local development origin the form doesn't list.
+- `test`: `true` when the request came from a local development origin the form doesn't list, or from a page opened with a [preview link](/dashboard-guide/form-builder#preview-staged-changes-on-your-site).
 - `origin`: the request's `Origin` header as sent, which can be the text `null`, or else the origin of its `Referer`.
 - `ipPrefix`: the sender's network with its last part zeroed, such as `203.0.113.0/24` or `2001:db8:abcd::/48`.
 - `userAgent`: the sender's `User-Agent` header, up to 300 characters.

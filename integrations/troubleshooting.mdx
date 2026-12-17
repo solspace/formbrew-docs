@@ -169,7 +169,23 @@ Open the form's **Submissions** tab and look in its other views:
 
 - **Held**: the workspace reached its plan's monthly limit. Formbrew releases the submissions when the plan has room again, or when the next month starts. See [Held submissions](/dashboard-guide/submissions#held-submissions).
 - **Spam**: the [AI spam check](/dashboard-guide/ai-spam-check) marked the submission as spam. If it's wrong, mark the submission **Not spam** to send its emails and webhooks.
-- **Test**: the site runs on a local development server. See [Local development and test submissions](/integrations/public-access#local-development-and-test-submissions).
+- **Test**: the site runs on a local development server, or the page was opened with a preview link. See [Local development and test submissions](/integrations/public-access#local-development-and-test-submissions).
+
+### A preview link shows the live form
+
+**Symptom:** A page opened with a [preview link](/dashboard-guide/form-builder#preview-staged-changes-on-your-site) shows the form without the staged changes
+
+A page without the preview label has the live form, so submissions from it are real.
+
+| Cause | Fix |
+| --- | --- |
+| The page loads an earlier version of the embed or an SDK | Update it to version `0.12.0` or later. Pages that bundle an SDK need a new build. |
+| The page has a plain HTML form | Plain HTML forms have no preview. Their fields are in your page's own markup, so you change that markup yourself when you publish. |
+| The site redirects to another address and drops `formbrew_preview` | Make the link with the address the redirect leads to. |
+| The form is in an iframe | Make the link with the address of the page inside the iframe. |
+| A label says that the preview has ended | The link is older than 30 days, someone made a new one, or the changes were published or discarded. Copy the current link from the notice at the top of the form's pages. |
+
+If a preview ends while its page is open, submissions from that page get `409` with `PREVIEW_ENDED`, and nothing is sent. Reload the page to see the live form.
 
 ### SDK cannot read the definition
 

@@ -42,7 +42,7 @@ curl 'https://api.formbrew.com/v1/forms/YOUR_PUBLIC_FORM_TOKEN' \
   --header 'Origin: https://www.example.com'
 ```
 
-The `data` object contains the form's display settings, `schemaVersion`, `honeypotFieldName`, `webMcpEnabled` (the form's WebMCP setting), `captcha` (the [CAPTCHA](/integrations/submissions-and-errors#captcha-token) visitors must pass, or `null`), and ordered field definitions. It excludes workspace details, allowed origins, token records, submissions, and timestamps.
+The `data` object contains the form's display settings, `schemaVersion`, `honeypotFieldName`, `webMcpEnabled` (the form's WebMCP setting), `captcha` (the [CAPTCHA](/integrations/submissions-and-errors#captcha-token) visitors must pass, or `null`), and ordered field definitions. It excludes workspace details, allowed origins, token records, submissions, and timestamps. Only a definition fetched with a [preview token](/api-reference/public-requests#preview-tokens) also has `preview`.
 
 ```json
 {
@@ -79,7 +79,7 @@ curl 'https://api.formbrew.com/v1/forms/YOUR_PUBLIC_FORM_TOKEN/submit' \
 
 When the definition has a `captcha`, also send the visitor's token as `captchaToken`.
 
-An accepted request returns `201`. The `message` value is the form's success message. `test` is `true` for a [test submission](/integrations/public-access#local-development-and-test-submissions), one sent from a local development origin the form doesn't list. `ignoredFields` appears only when the request sent keys the form has no field for, whose values Formbrew dropped. See [Fields the form doesn't have](/integrations/submissions-and-errors#fields-the-form-doesnt-have).
+An accepted request returns `201`. The `message` value is the form's success message. `test` is `true` for a [test submission](/integrations/public-access#local-development-and-test-submissions), one sent from a local development origin the form doesn't list or with a preview token. `ignoredFields` appears only when the request sent keys the form has no field for, whose values Formbrew dropped. See [Fields the form doesn't have](/integrations/submissions-and-errors#fields-the-form-doesnt-have).
 
 ```json
 {

@@ -53,7 +53,7 @@ An accepted submission returns `201`:
 }
 ```
 
-`test` is `true` when Formbrew kept the submission as a [test submission](/integrations/public-access#local-development-and-test-submissions), because it came from a local development origin that the form doesn't list.
+`test` is `true` when Formbrew kept the submission as a [test submission](/integrations/public-access#local-development-and-test-submissions), because it came from a local development origin that the form doesn't list, or from a page opened with a [preview link](/dashboard-guide/form-builder#preview-staged-changes-on-your-site).
 
 `ignoredFields` appears only when the request sent keys the form has no field for. It lists those keys, whose values Formbrew dropped. See [Fields the form doesn't have](#fields-the-form-doesnt-have).
 
@@ -102,6 +102,7 @@ A native HTML form gets a hosted error page instead of JSON, with the same statu
 | `403` | `FORM_DEACTIVATED` | The form is deactivated. The message is `This form is not accepting submissions.` |
 | `404` | `NOT_FOUND` | The token is unknown, or the form is archived |
 | `409` | `SCHEMA_VERSION_CONFLICT` | The form changed while the submission was being processed. Submissions only. Reload the definition and try again. |
+| `409` | `PREVIEW_ENDED` | The submission came from a page opened with a [preview link](/dashboard-guide/form-builder#preview-staged-changes-on-your-site) that has ended. Nothing was sent. Reload the page to see the live form. |
 | `413` | `FST_ERR_CTP_BODY_TOO_LARGE` | The body is larger than 1 MiB |
 | `415` | `FST_ERR_CTP_INVALID_MEDIA_TYPE` | The content type is not supported |
 | `429` | `RATE_LIMIT_EXCEEDED` | A request limit was exceeded |
@@ -173,7 +174,7 @@ A form whose [CAPTCHA](/dashboard-guide/captcha) is on has its provider and site
 }
 ```
 
-`captcha` is `null` when the form asks for none. It's also `null` on local development origins the form doesn't list, because [test submissions](/integrations/public-access#local-development-and-test-submissions) never need one.
+`captcha` is `null` when the form asks for none. It's also `null` in a preview and on local development origins the form doesn't list, because [test submissions](/integrations/public-access#local-development-and-test-submissions) never need one.
 
 The embed and the SDKs, from version `0.11.0`, show the CAPTCHA and send its token for you. The SDKs also have [helpers for custom forms](/integrations/custom-rendering#show-the-captcha). In your own code, render [Cloudflare's widget](https://developers.cloudflare.com/turnstile/get-started/client-side-rendering/) with the site key and send the token it gives:
 
@@ -201,7 +202,7 @@ Formbrew answers a repeat as it answered the first submission: `201` with the fi
 
 To recognize a repeat, Formbrew keeps a one-way hash of these details with the submission, not the IP address itself.
 
-Test submissions from local development are checked the same way. To send the same test twice within 10 minutes, change a value.
+Test submissions are checked the same way, but a test and a real submission are never repeats of each other. To send the same test twice within 10 minutes, change a value.
 
 The check is on by default. Turn it off when identical answers are normal, as in a poll: clear **Keep one copy when the same submission arrives twice** under **Duplicate submissions** in the [form settings](/dashboard-guide/forms#form-settings), or set `duplicateDetectionEnabled` to `false` with the Management API.
 

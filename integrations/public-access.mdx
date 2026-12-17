@@ -61,7 +61,7 @@ You don't need to list your development server. An active form loads and takes s
 - `127.0.0.1`
 - `[::1]`
 
-Submissions from an unlisted local origin are **test submissions**:
+Submissions from an unlisted local origin are **test submissions**. So are submissions from a page opened with a [preview link](/dashboard-guide/form-builder#preview-staged-changes-on-your-site), on any of the form's origins:
 
 - They don't count toward your plan's submissions.
 - They go to the form's webhooks and owner notifications only while [test deliveries](#test-deliveries) are on. Autoresponders never answer them.
@@ -76,7 +76,7 @@ The submit response includes `"test": true` for a test submission, and the JavaS
 
 A workspace at its plan's monthly limit still takes test submissions. It refuses them only when it can't [hold](/dashboard-guide/usage#at-the-monthly-limit) more real ones either.
 
-Add a local origin to the allowed origins only when your site runs there in production, for example in a desktop app. Submissions from a listed origin are always real.
+Add a local origin to the allowed origins only when your site runs there in production, for example in a desktop app. Submissions from a listed origin are real, except from a page opened with a preview link.
 
 Other local addresses, such as `192.168.1.10` or a hostname ending in `.local`, aren't treated as local development. Add them as allowed origins, and their submissions are real.
 
@@ -106,7 +106,7 @@ To check how your site handles a refused submission, a test submission can ask f
 | `invalid` | `400` with `VALIDATION_ERROR`, naming the form's first input field as required |
 | `spam` | `400` with `VALIDATION_ERROR` and `Submission rejected.`, as for a filled-in honeypot |
 
-The answer comes only after every real check passed, so a real refusal still answers first. It has the real status, code, and message, plus `details.testOutcome`, and Formbrew stores no submission. The request still counts toward the [request limits](/integrations/submissions-and-errors#request-limits), and an unknown value returns `400`. Submissions from allowed origins ignore `testOutcome`, so a parameter left in your site's code changes nothing in production. Like other refusals, these answers appear in the form's [**Refused**](/dashboard-guide/submissions#refused-submissions) view, marked **Test**.
+The answer comes only after every real check passed, so a real refusal still answers first. It has the real status, code, and message, plus `details.testOutcome`, and Formbrew stores no submission. The request still counts toward the [request limits](/integrations/submissions-and-errors#request-limits), and an unknown value returns `400`. Real submissions ignore `testOutcome`, so a parameter left in your site's code changes nothing in production. Like other refusals, these answers appear in the form's [**Refused**](/dashboard-guide/submissions#refused-submissions) view, marked **Test**.
 
 <CodeGroup>
 
