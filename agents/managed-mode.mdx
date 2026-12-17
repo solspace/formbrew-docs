@@ -145,7 +145,7 @@ Restoring needs `forms:edit`. It also needs `forms:origins` when the version's a
 
 ## Staged changes
 
-When the user wants to check a change to a form's fields or settings before visitors see it, stage it. `PUT /forms/{formId}/staged-changes` keeps it beside the live form, and people see it [on formbrew.com](/dashboard-guide/form-builder#staged-changes), where they can publish or discard it. Tell the user what the change does and that it isn't live. Publish with `POST /forms/{formId}/staged-changes/publish` only once they agree.
+When the user wants to check a change to a form's fields or settings before visitors see it, stage it. `PUT /forms/{formId}/staged-changes` keeps it beside the live form, and people see it [on formbrew.com](/dashboard-guide/form-builder#staged-changes), where they can edit, publish, or discard it. Tell the user what the change does and that it isn't live. Publish with `POST /forms/{formId}/staged-changes/publish` only once they agree.
 
 To let the user see it on their own site, `POST /forms/{formId}/staged-changes/preview-link` returns a token. Add it to the address of a page with the form as `formbrew_preview`, and give them that [preview link](/dashboard-guide/form-builder#preview-staged-changes-on-your-site). The page must be on one of the form's allowed origins or a local development origin, and use version `0.12.0` or later of the embed or an SDK. Everything sent from it is a test submission.
 

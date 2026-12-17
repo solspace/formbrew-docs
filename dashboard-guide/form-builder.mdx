@@ -23,27 +23,42 @@ Select **Save changes** at the top of the page, or press ⌘S on macOS or Ctrl +
 When a save fails validation, the builder selects the first field with an error and shows each error next to its setting. Fix the errors and save again.
 
 <Warning>
-  Saved changes to an active form are live immediately. There is no separate publish step for edits you make in the builder. An agent can [stage its changes](#staged-changes) for you to check first.
+  Saved changes to an active form are live immediately. To check them before your visitors see them, select **Stage changes** instead. See [Staged changes](#staged-changes).
 </Warning>
 
 If someone else saves the form while you edit it, Formbrew rejects your save. Reload the page to load their changes, then apply your edits again.
 
 ## Staged changes
 
-An agent connected to Formbrew can stage changes to a form's fields and settings instead of making them live. Ask for it, such as with "Let me check the change before it goes live." Your own code can stage changes with the [Management API](/api-reference/management-resources#staged-changes). You can't stage changes in the builder yourself.
+Stage changes to a form's fields and settings when you want to check them before they go live. Visitors don't see staged changes until someone publishes them.
 
-Visitors don't see staged changes, and the builder keeps showing the live form. While a form has staged changes, a notice at the top of its pages says what they change, who staged them, and when:
+You can stage changes in three ways:
+
+- In the builder, select **Stage changes** instead of **Save changes**.
+- Ask an agent connected to Formbrew, such as with "Let me check the change before it goes live."
+- Call the [Management API](/api-reference/management-resources#staged-changes) from your own code.
+
+While a form has staged changes, a notice at the top of its pages says what they change, who staged them, and when:
 
 - **Show changes** lists every field and setting they change.
+- **Edit** opens them [in the builder](#edit-staged-changes).
 - **Preview** shows them [on your own site](#preview-staged-changes-on-your-site).
 - **Publish** makes them live at once on every site with the form, as a new [version](/dashboard-guide/forms#form-history). If the builder has unsaved changes, save or undo those first.
 - **Discard** drops them. The live form stays as it is. You can't bring discarded changes back.
 
-A form has one set of staged changes. Everyone who can edit the form shares it, and staging again adds to it. It can hold the form's fields and layout, name, slug, submit button, success message, success redirect URL, and honeypot input name. Every other setting changes live only.
+A form has one set of staged changes, and everyone who can edit the form shares it. It can hold the form's fields and layout, name, slug, submit button, success message, success redirect URL, and honeypot input name. Every other setting changes live only. If you also changed the status, WebMCP, or duplicate submissions, undo that before you select **Stage changes**, and change it on the live form afterward. **Save changes** would make all your edits live.
 
-Staged changes don't include what changes in the live form after they were first staged, so publishing them overwrites it. The notice tells you when that applies, and **Publish** lists what you would overwrite before you choose **Publish anyway**. To keep both, discard the staged changes and have them staged again.
+Staged changes don't include what changes in the live form after they were first staged, so publishing them overwrites it. The notice tells you when that applies, and **Publish** lists what you would overwrite before you choose **Publish anyway**. To keep both, discard the staged changes and stage them again.
 
-Owners, admins, and editors can preview, publish, and discard staged changes. Viewers can only see them.
+Owners, admins, and editors can stage changes, and edit, preview, publish, and discard them. Viewers can only see them.
+
+### Edit staged changes
+
+After you select **Stage changes**, the builder shows the form with its staged changes. **Save staged changes** updates them, and the live form stays as it is.
+
+To work on the live form again, select **Back to the live form** in the notice. While something is staged, the live form has no **Stage changes** button. To stage more, select **Edit** in the notice and make the change there. Unsaved edits to the live form don't move with you.
+
+Someone else can change, publish, or discard the staged changes while you have unsaved edits to them. The builder then tells you, and keeps your edits on the page, but you can't save them any more. Drop them, and make them again in the latest version.
 
 ### Preview staged changes on your site
 
