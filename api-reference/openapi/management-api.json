@@ -36163,6 +36163,7 @@
                                   "CAPTCHA_KEYS",
                                   "SUBMISSION_LIMIT",
                                   "HELD_SUBMISSIONS",
+                                  "ZAPS_PAUSED",
                                   "WEBHOOKS_PAUSED",
                                   "RECIPIENTS_PAUSED",
                                   "RECIPIENTS_SUPPRESSED",
@@ -97695,7 +97696,14 @@
                           },
                           "url": {
                             "type": "string",
-                            "description": "Where deliveries go. Responses to management tokens mask it, because many webhook URLs work as credentials: the scheme and host, then /…/ and the path's last 4 characters (none of a path under 8 characters), never the query string."
+                            "description": "Where deliveries go. Responses to management tokens mask it, because many webhook URLs work as credentials: the scheme and host, then /…/ and the path's last 4 characters (none of a path under 8 characters), never the query string. A Zapier webhook's is masked for everyone."
+                          },
+                          "zapierKeyId": {
+                            "description": "Set when Formbrew's Zapier app created the webhook for a Zap, with this Zapier key. Such a webhook can only be deleted, which pauses the Zap.",
+                            "type": [
+                              "string",
+                              "null"
+                            ]
                           }
                         },
                         "required": [
@@ -97709,7 +97717,8 @@
                           "planPaused",
                           "secretHint",
                           "updatedAt",
-                          "url"
+                          "url",
+                          "zapierKeyId"
                         ],
                         "additionalProperties": false
                       }
@@ -98033,7 +98042,14 @@
                             },
                             "url": {
                               "type": "string",
-                              "description": "Where deliveries go. Responses to management tokens mask it, because many webhook URLs work as credentials: the scheme and host, then /…/ and the path's last 4 characters (none of a path under 8 characters), never the query string."
+                              "description": "Where deliveries go. Responses to management tokens mask it, because many webhook URLs work as credentials: the scheme and host, then /…/ and the path's last 4 characters (none of a path under 8 characters), never the query string. A Zapier webhook's is masked for everyone."
+                            },
+                            "zapierKeyId": {
+                              "description": "Set when Formbrew's Zapier app created the webhook for a Zap, with this Zapier key. Such a webhook can only be deleted, which pauses the Zap.",
+                              "type": [
+                                "string",
+                                "null"
+                              ]
                             }
                           },
                           "required": [
@@ -98047,7 +98063,8 @@
                             "planPaused",
                             "secretHint",
                             "updatedAt",
-                            "url"
+                            "url",
+                            "zapierKeyId"
                           ],
                           "additionalProperties": false
                         },
@@ -98423,7 +98440,14 @@
                         },
                         "url": {
                           "type": "string",
-                          "description": "Where deliveries go. Responses to management tokens mask it, because many webhook URLs work as credentials: the scheme and host, then /…/ and the path's last 4 characters (none of a path under 8 characters), never the query string."
+                          "description": "Where deliveries go. Responses to management tokens mask it, because many webhook URLs work as credentials: the scheme and host, then /…/ and the path's last 4 characters (none of a path under 8 characters), never the query string. A Zapier webhook's is masked for everyone."
+                        },
+                        "zapierKeyId": {
+                          "description": "Set when Formbrew's Zapier app created the webhook for a Zap, with this Zapier key. Such a webhook can only be deleted, which pauses the Zap.",
+                          "type": [
+                            "string",
+                            "null"
+                          ]
                         }
                       },
                       "required": [
@@ -98437,7 +98461,8 @@
                         "planPaused",
                         "secretHint",
                         "updatedAt",
-                        "url"
+                        "url",
+                        "zapierKeyId"
                       ],
                       "additionalProperties": false
                     }
@@ -98765,7 +98790,14 @@
                         },
                         "url": {
                           "type": "string",
-                          "description": "Where deliveries go. Responses to management tokens mask it, because many webhook URLs work as credentials: the scheme and host, then /…/ and the path's last 4 characters (none of a path under 8 characters), never the query string."
+                          "description": "Where deliveries go. Responses to management tokens mask it, because many webhook URLs work as credentials: the scheme and host, then /…/ and the path's last 4 characters (none of a path under 8 characters), never the query string. A Zapier webhook's is masked for everyone."
+                        },
+                        "zapierKeyId": {
+                          "description": "Set when Formbrew's Zapier app created the webhook for a Zap, with this Zapier key. Such a webhook can only be deleted, which pauses the Zap.",
+                          "type": [
+                            "string",
+                            "null"
+                          ]
                         }
                       },
                       "required": [
@@ -98779,7 +98811,8 @@
                         "planPaused",
                         "secretHint",
                         "updatedAt",
-                        "url"
+                        "url",
+                        "zapierKeyId"
                       ],
                       "additionalProperties": false
                     }
@@ -99104,7 +99137,14 @@
                         },
                         "url": {
                           "type": "string",
-                          "description": "Where deliveries go. Responses to management tokens mask it, because many webhook URLs work as credentials: the scheme and host, then /…/ and the path's last 4 characters (none of a path under 8 characters), never the query string."
+                          "description": "Where deliveries go. Responses to management tokens mask it, because many webhook URLs work as credentials: the scheme and host, then /…/ and the path's last 4 characters (none of a path under 8 characters), never the query string. A Zapier webhook's is masked for everyone."
+                        },
+                        "zapierKeyId": {
+                          "description": "Set when Formbrew's Zapier app created the webhook for a Zap, with this Zapier key. Such a webhook can only be deleted, which pauses the Zap.",
+                          "type": [
+                            "string",
+                            "null"
+                          ]
                         }
                       },
                       "required": [
@@ -99118,7 +99158,8 @@
                         "planPaused",
                         "secretHint",
                         "updatedAt",
-                        "url"
+                        "url",
+                        "zapierKeyId"
                       ],
                       "additionalProperties": false
                     }
