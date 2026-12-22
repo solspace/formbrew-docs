@@ -1,0 +1,88 @@
+---
+title: "Connect Formbrew's Zapier app"
+description: "Start a Zap with each new submission, connected once with a Zapier key instead of a webhook URL for each form."
+---
+
+Formbrew's Zapier app starts a Zap with each new submission to a form you choose. You connect it once with a Zapier key, and every Zap you turn on gets that form's submissions. It works on every Zapier plan, including the free one.
+
+## Add the app to Zapier
+
+Formbrew's app isn't in Zapier's app directory yet. Open [the invitation](https://zapier.com/developer/public-invite/253781/967f29c756b68ddc98bac62ac386157c/) while signed in to Zapier, and accept it. Formbrew then shows up when you choose a Zap's trigger.
+
+## Make a Zapier key
+
+{/* docs-check: production-setting zapier.keys */}
+Owners, admins, and editors can make a Zapier key.
+
+1. Open a form and select **Webhooks**.
+2. Select **Connect Zapier**.
+3. Name the key, and choose the forms whose submissions it can send to your Zaps. The form you opened is already selected.
+4. Select **Make Zapier key**. Formbrew may ask you to confirm it's you first.
+5. Copy the key. Formbrew shows it only once.
+
+Formbrew emails you when a key is made with your account.
+
+<Warning>
+  Anyone with the key, or with the Zapier account you connect it to, gets the submissions and files of the forms you chose. Share the connection in Zapier only with people who may see them.
+</Warning>
+
+## Connect Zapier
+
+1. In Zapier, create a Zap and choose **Formbrew** as its trigger, with the **New Submission** event.
+2. When Zapier asks you to connect Formbrew, paste the key.
+3. Choose the form. Leave **Include test submissions** off unless you want them to start the Zap too.
+4. Test the trigger. Zapier shows the form's newest submissions, so you can pick the answers your actions use. If the form has none yet, send one, or skip the test: you can still pick every field.
+5. Add your actions, and publish the Zap.
+
+Each Zap you turn on adds a webhook to the form's **Webhooks** tab, named after the key and marked **Zapier**. It counts toward the form's [active endpoint limit](/dashboard-guide/webhooks#active-endpoint-limit). When the form has no room left, Zapier can't turn the Zap on and shows you why.
+
+## What each Zap gets
+
+For each new submission, a Zap gets:
+
+- each answer, named after its field's label;
+- the submission's ID, when it arrived, its origin, and whether it's a test submission;
+- for each file, its name, type, size, and scan result, and the file itself.
+
+Files blocked by the malware scan come without the file.
+
+### Use a file
+
+A field that takes several files offers each one on its own, such as **Photos 1** and **Photos 2**, and all of them together as **Photos: all files**.
+
+- **As a file:** map one file into a field that takes files, such as an email attachment, a Google Drive upload, or **File** in Slack's message actions.
+- **As a link:** map one file into text. The link opens Zapier's copy of the file.
+- **All of them:** map **all files** into a step that takes a list. Don't map it into text: Zapier joins the links with commas, and the result doesn't open.
+
+<Warning>
+  Anyone who has a file's link can open it, without signing in, for about a week. Where that's too open, map the file itself instead.
+</Warning>
+
+[Test submissions](/integrations/public-access#local-development-and-test-submissions) start the Zap only when **Include test submissions** is on in the trigger and the form's [test deliveries](/integrations/public-access#test-deliveries) are on.
+
+## What a key can do
+
+A Zapier key can only:
+
+- list the forms you chose, and their fields;
+- read their newest submissions, so Zapier can show examples;
+- send their new submissions, and their files, to your Zaps.
+
+It can't change a form, reach other forms, or send submissions anywhere but Zapier. It works only with Formbrew's Zapier app: the Management API and the MCP server refuse it.
+
+## When a Zap stops
+
+Turning a Zap off in Zapier deletes its webhook in Formbrew. Formbrew also deletes a Zap's webhook, and tells Zapier, which pauses the Zap, when:
+
+- someone deletes the webhook in the form's **Webhooks** tab;
+- someone revokes the key;
+- the form is archived, or moved to another workspace;
+- the person who made the key leaves the workspace, or can no longer edit forms.
+
+You can't edit a Zap's webhook in Formbrew. To change what a Zap does, edit the Zap in Zapier.
+
+## Revoke a key
+
+On the form's **Webhooks** tab, find the key on the **Zapier** card and select **Revoke**. Owners, admins, and editors can revoke any key in the workspace. Revoking pauses every Zap connected with the key, on all its forms, and can't be undone. To connect again, make a new key.
+
+Each key shows who made it, when it was last used, and how many other forms it reaches.

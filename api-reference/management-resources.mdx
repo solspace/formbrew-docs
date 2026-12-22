@@ -257,6 +257,23 @@ Delivery statuses are `PENDING`, `PROCESSING`, `FAILED`, `SUCCEEDED`, `ABANDONED
 
 `SUPPRESSED` means the AI spam check marked the submission as spam, so Formbrew held the delivery back. If someone marks it **Not spam**, the delivery is sent.
 
+## Zapier
+
+These operations serve [Formbrew's Zapier app](/dashboard-guide/zapier). The dashboard makes, lists, and revokes Zapier keys. The app calls the others with a Zapier key, which starts with `fbz_`, in an `Authorization: Bearer` header, and without `X-Workspace-ID`: the key belongs to one workspace and reaches only the forms chosen for it. No other operation takes a Zapier key, and these take no other credential.
+
+| Method | Path | Behavior |
+| --- | --- | --- |
+| `GET` | `/workspace/zapier-keys` | Lists the workspace's Zapier keys that aren't revoked, with their forms. Dashboard only. |
+| `POST` | `/workspace/zapier-keys` | Makes a Zapier key for the forms you choose and returns it once. Dashboard only. |
+| `POST` | `/workspace/zapier-keys/{keyId}/revoke` | Revokes a key and deletes the webhooks its Zaps made. Dashboard only. |
+| `GET` | `/zapier/me` | Describes the key and its workspace. |
+| `GET` | `/zapier/forms` | Lists the key's forms that aren't archived. |
+| `GET` | `/zapier/forms/{formId}/fields` | Lists the form's fields that hold answers. |
+| `GET` | `/zapier/forms/{formId}/samples` | Returns the form's newest submissions in the webhook event's shape, without file links. |
+| `POST` | `/zapier/forms/{formId}/hooks` | Adds a webhook that sends the form's new submissions to a Zap's `https://hooks.zapier.com/` address. |
+| `DELETE` | `/zapier/hooks/{hookId}` | Deletes a webhook the key's Zap made. |
+| `GET` | `/zapier/forms/{formId}/submissions/{submissionId}/uploads/{uploadId}` | Returns a five-minute link to a submitted file that passed the malware scan. |
+
 ## Email settings
 
 | Method | Path | Behavior |

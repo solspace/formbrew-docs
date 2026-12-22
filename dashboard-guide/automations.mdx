@@ -15,7 +15,10 @@ It works the same way in every tool: the tool gives you a webhook URL, you add t
 
 <Tabs>
   <Tab title="Zapier">
-    Receiving webhooks uses **Webhooks by Zapier**, which needs a paid Zapier plan.
+    {/* docs-check: production-setting zapier.keys */}
+    Use [Formbrew's Zapier app](/dashboard-guide/zapier). It works on every Zapier plan, names each answer after its field, and gives your Zap the submitted files. You connect it once with a key instead of copying a URL for each form.
+
+    To use a webhook instead, you need **Webhooks by Zapier**, which takes a paid Zapier plan:
 
     1. In Zapier, create a Zap and choose **Webhooks by Zapier** as its trigger, with the **Catch Hook** event.
     2. On the trigger's **Test** tab, copy the webhook URL. It starts with `https://hooks.zapier.com/hooks/catch/`.

@@ -30,6 +30,8 @@ Except for the health checks, the OpenAPI document, and an internal billing call
 - A management token, which starts with `fbm_`, in an `Authorization: Bearer` header. It works only on the operations listed in the note above, within its permissions. Other operations return `403` with `MANAGEMENT_TOKEN_OPERATION_NOT_ALLOWED`. See [Managed mode](/agents/managed-mode#authenticate-requests) for permissions and errors.
 - The dashboard's sign-in session, a cookie that only the Formbrew dashboard can use. It isn't a supported credential for integrations.
 
+A [Zapier key](/dashboard-guide/zapier#make-a-zapier-key), which starts with `fbz_`, works only on the [Zapier operations](/api-reference/management-resources#zapier), for Formbrew's Zapier app, and on no other operation.
+
 A missing or invalid credential returns `401`. Browsers can call the API only from the dashboard.
 
 ## Workspace selection

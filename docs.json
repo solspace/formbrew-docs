@@ -39,7 +39,8 @@
               "dashboard-guide/captcha",
               "dashboard-guide/ai-spam-check",
               "dashboard-guide/webhooks",
-              "dashboard-guide/automations"
+              "dashboard-guide/automations",
+              "dashboard-guide/zapier"
             ]
           },
           {
