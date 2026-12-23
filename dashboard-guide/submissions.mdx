@@ -119,10 +119,16 @@ Formbrew releases held submissions when the plan has room again, for example aft
 
 ## Refused submissions
 
-Switch to **Refused** to see why submissions from your site didn't arrive. The view lists the submissions Formbrew refused in the last 30 days, most recent first. Common reasons are an origin the form doesn't allow, a failed field rule, a missing [CAPTCHA](/dashboard-guide/captcha), and too many requests.
+Switch to **Refused** to see why your site's form didn't show, or why its submissions didn't arrive. The view lists what Formbrew refused in the last 30 days, most recent first:
+
+- **Form didn't load**: a page asked for the form, through the [embed](/integrations/embed) or an SDK, and Formbrew refused it. The visitor saw no form. Common reasons are an origin the form doesn't allow, a deactivated form, a revoked token, and too many requests.
+- **Submission refused**: a visitor sent the form and Formbrew turned the submission away. Common reasons are an origin the form doesn't allow, a failed field rule, a missing [CAPTCHA](/dashboard-guide/captcha), and too many requests.
+
+Choose **Form didn't load** or **Submission refused** next to **Refresh** to list only one kind.
 
 Each entry shows:
 
+- Whether the form didn't load or a submission was refused.
 - The message the sender got, with the status and error code, such as `403 FORBIDDEN`. A malformed request also lists its problems.
 - **Test**, when the request came from a local development origin the form doesn't list, or from a page opened with a preview link.
 - When the last refusal happened. When one sender got the same answer more than once in the same hour, the entry shows how many times, and since when.
@@ -132,14 +138,15 @@ Formbrew never keeps what a refused submission sent: no values and no metadata. 
 
 The view includes:
 
-- Every refused submission whose public form token belongs to the form, including revoked and expired tokens.
+- Every refused request whose public form token belongs to the form, including revoked and expired tokens.
 - Refused submissions from plain HTML forms. The visitor still sees the hosted error page.
 
 The view doesn't include:
 
 - Requests with an unknown token, to an archived form, or to a workspace that is no longer active. They get `404`.
 - Accepted submissions, including [repeats](/integrations/submissions-and-errors#duplicate-submissions) that Formbrew answers as the first submission.
-- Requests for the form's definition, and hosted success page views.
+- Forms that loaded, hosted success page views, and refused file uploads.
+- Forms that didn't load before Formbrew started counting them, in December 2026.
 
 A new refusal can take a few seconds to appear. Select **Refresh** to load new entries. The view shows the 200 most recent entries. Formbrew deletes an entry 30 days after its last refusal, and deletes a form's entries with the form.
 

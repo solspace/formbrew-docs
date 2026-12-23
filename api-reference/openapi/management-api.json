@@ -96019,8 +96019,21 @@
         "tags": [
           "Submissions"
         ],
-        "description": "Public submissions the form refused in the last 30 days, grouped per sender, answer and hour, most recent first, at most 200. Submitted values are never kept, and senders' addresses are kept with their last part zeroed.",
+        "description": "Public requests the form refused in the last 30 days: submissions, and loads of its definition (stage load, such as from an origin the form doesn't allow). Grouped per sender, answer and hour, most recent first, at most 200. Submitted values are never kept, and senders' addresses are kept with their last part zeroed.",
         "parameters": [
+          {
+            "schema": {
+              "description": "Only refused loads, or only refused submissions. Both when left out.",
+              "type": "string",
+              "enum": [
+                "load",
+                "submit"
+              ]
+            },
+            "in": "query",
+            "name": "stage",
+            "description": "Only refused loads, or only refused submissions. Both when left out."
+          },
           {
             "schema": {
               "type": "string",
@@ -96103,6 +96116,14 @@
                               "null"
                             ]
                           },
+                          "stage": {
+                            "type": "string",
+                            "enum": [
+                              "load",
+                              "submit"
+                            ],
+                            "description": "What was refused: load when a page couldn't load the form's definition (the embed, an SDK or GET /forms/{token}), submit when a submission was turned away."
+                          },
                           "statusCode": {
                             "type": "integer",
                             "minimum": -9007199254740991,
@@ -96110,7 +96131,7 @@
                           },
                           "test": {
                             "type": "boolean",
-                            "description": "Whether it would have been a test submission: the request came from a local development origin the form doesn't list, or from a page opened with a preview link."
+                            "description": "Whether it would have been a test: the request came from a local development origin the form doesn't list, or from a page opened with a preview link."
                           },
                           "userAgent": {
                             "description": "The sender's User-Agent header, cut to 300 characters.",
@@ -96130,12 +96151,13 @@
                           "lastSeenAt",
                           "message",
                           "origin",
+                          "stage",
                           "statusCode",
                           "test",
                           "userAgent"
                         ],
                         "additionalProperties": false,
-                        "description": "Public submissions the form refused from one sender with one answer in one hour. Submitted values are never kept. Kept 30 days."
+                        "description": "Public requests the form refused from one sender with one answer in one hour: loads of its definition, or submissions. Submitted values are never kept. Kept 30 days."
                       }
                     }
                   },
