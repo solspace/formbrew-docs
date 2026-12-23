@@ -198,7 +198,7 @@ If the widget can't load, send the submission without a token. Formbrew accepts 
 
 When the same submission arrives twice within 10 minutes, Formbrew keeps one copy. A repeat is a submission to the same form with the same values, from the same origin, IP address, and browser (`User-Agent` header). This catches double clicks, a visitor who submits again on a slow connection, and clients that retry after a timeout.
 
-Formbrew answers a repeat as it answered the first submission: `201` with the first submission's `id` and the success message, or the same redirect for a [native HTML form](/integrations/html#after-a-native-submission). It stores nothing new, doesn't count the repeat toward your plan, and sends no emails or webhooks for it. The first submission's `duplicateCount` goes up by one, and its page in the dashboard shows how many times it was sent. If you move the first submission to trash, a repeat is stored as a new submission.
+Formbrew answers a repeat as it answered the first submission: `201` with the first submission's `id` and the success message, or the same redirect for a [native HTML form](/integrations/html#after-a-native-submission). It stores nothing new, doesn't count the repeat toward your plan, and sends no emails or webhooks for it. The first submission's `duplicateCount` goes up by one, and its page in the dashboard shows how many times it was sent again and when last, under [**Delivery**](/dashboard-guide/submissions#delivery). If you move the first submission to trash, a repeat is stored as a new submission.
 
 To recognize a repeat, Formbrew keeps a one-way hash of these details with the submission, not the IP address itself.
 

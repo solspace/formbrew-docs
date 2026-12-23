@@ -27,8 +27,7 @@ Select a submission to open its details. The page shows:
 - Values matched to the field labels and keys.
 - Created and updated timestamps.
 - Submission ID and request origin.
-- **Sent**, when the same submission arrived more than once within 10 minutes. Formbrew kept the repeats as this one. See [Duplicate submissions](/integrations/submissions-and-errors#duplicate-submissions).
-- **Held until**, when the submission arrived past the plan's monthly limit and was [held](#held-submissions) first.
+- **Delivery**, what happened after the submission arrived. See [Delivery](#delivery).
 - **Dropped fields**, when the submission sent keys the form has no field for. Formbrew didn't keep their values. See [Fields the form doesn't have](/integrations/submissions-and-errors#fields-the-form-doesnt-have).
 - Editable status and internal notes.
 
@@ -37,6 +36,19 @@ Hidden field values appear with the other values. Confirm and Content fields nev
 Change the **Status** or **Notes**, then select **Save details**. Submitted values are read-only. Owners, admins, and editors can change status and notes.
 
 Select **Mark as spam** to move the submission to the **Spam** view in one step, and go back to the inbox.
+
+### Delivery
+
+**Delivery**, below the values, lists what happened to the submission after it arrived, oldest first. Use it to show that a form works: when the submission arrived and from which origin, and whether its emails and webhooks got through.
+
+- **Arrived**, with the request origin and the browser.
+- **Held** and **Released**, when the submission arrived past the plan's monthly limit and was [held](#held-submissions) first.
+- **Sent again**, when the same submission arrived more than once within 10 minutes. Formbrew answered the repeats as this one and neither stored nor sent them. See [Duplicate submissions](/integrations/submissions-and-errors#duplicate-submissions).
+- The [AI spam check](/dashboard-guide/ai-spam-check) verdict and its category, when the workspace checks the form.
+- Each owner notification and autoresponder, with its recipient: sent, delivered to the recipient's mail server, bounced and why, reported as spam, still being retried, or not sent and why. An email Formbrew skips because the address bounced or reported spam before, or because the address already got as many autoresponders as it may, shows as not sent.
+- Each webhook, with its masked address: delivered, still being retried with its last answer, or given up after its last try.
+
+Deliveries still waiting come last and update while the page is open: often while something is about to change, less often while nothing does. The trail is kept as long as the submission. Anyone who can read the form's submissions can see it.
 
 ## Spam
 
@@ -103,7 +115,7 @@ When a workspace reaches its plan's [monthly limit](/dashboard-guide/usage#at-th
 
 Select **Show held submissions**, or switch to **Held**, to see when each one arrived, with its ID. The view lists the 200 most recent. You can't open, change, or export a held submission.
 
-Formbrew releases held submissions when the plan has room again, for example after an upgrade, or when the next month starts. They then appear in the inbox, sorted by when they arrived. Open one to see **Held until**, the time Formbrew released it.
+Formbrew releases held submissions when the plan has room again, for example after an upgrade, or when the next month starts. They then appear in the inbox, sorted by when they arrived. Open one to see when Formbrew released it under **Delivery**.
 
 ## Refused submissions
 
