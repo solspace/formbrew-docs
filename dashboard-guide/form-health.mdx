@@ -1,0 +1,41 @@
+---
+title: "Form health"
+description: "See whether a form is working: what's failing now, what failed recently, and what happened to its submissions, emails, webhooks, and refused requests by day."
+---
+
+Formbrew checks each form about every 15 minutes and keeps a daily count of what happened to its submissions. Use it to see that a form works, and to show a client that it does, without reading submissions one by one.
+
+Anyone who can read a form's submissions can see its health, including viewers.
+
+## On the Forms page
+
+Each row on the **Forms** page shows a dot with the form's health:
+
+| Dot | Means |
+| --- | --- |
+| Red, **Failing now** | Something fails now: a webhook's latest delivery failed, a notification recipient's latest email bounced or was reported as spam, or Formbrew stopped sending to the recipient, or a website was refused in the last 24 hours because the form doesn't allow its origin. |
+| Amber, **Failed recently** | One of those happened in the last 7 days, and has since recovered. |
+| Green | Nothing failed in the last 7 days. |
+| Grey | The form is deactivated, or has had no submissions or refused requests yet. |
+
+Hover the dot to see why. Select it to open the form's **Health** tab. A form you just fixed stays red until the next check, at most 15 minutes later.
+
+## The Health tab
+
+Open a form and select **Health**. The tab shows:
+
+- The form's health, when Formbrew last checked it, and each problem. A problem links to the submission whose delivery shows it, or to the form's [refused requests](/dashboard-guide/submissions#refused-submissions), webhooks, or email settings.
+- Counts for the last 30 days, 90 days, or 12 months, chosen next to **Refresh**:
+  - **Submissions**: received, spam, [held](/dashboard-guide/submissions#held-submissions) and released, repeats folded into one [duplicate](/integrations/submissions-and-errors#duplicate-submissions), and files the malware scan found infected.
+  - **Emails**: owner notifications and autoresponders sent, delivered to the recipient's mail server, bounced, reported as spam, skipped (an address that bounced or complained before, or the autoresponder limit), and not sent after every retry.
+  - **Webhooks**: deliveries that succeeded, and those given up after every retry, with the share delivered.
+  - **Refused requests**: pages that couldn't load the form, and submissions refused, with a table of the reasons.
+- When the latest submission arrived.
+
+Formbrew counts each email, webhook, and file on the day its submission arrived, in UTC, so a month's numbers match that month's submissions. Test submissions and test refusals aren't counted. A day stays as counted once it's 3 days old: trashing or deleting submissions later doesn't change it, and an email that bounces more than 3 days after its submission isn't counted.
+
+Formbrew keeps the daily counts for 13 months. Refused requests themselves are kept for 30 days, so a form's refused counts start at most 30 days before Formbrew first counted the form. To see one submission's emails and webhooks in full, open it and look at [**Delivery**](/dashboard-guide/submissions#delivery).
+
+## For agents and the API
+
+Agents read the same health with the MCP tool [`get_form_health`](/agents/mcp#submissions), and the Management API returns it from `GET /forms/{formId}/health` and, for every form in the workspace, `GET /forms/health`. See [Management API resources](/api-reference/management-resources#form-health).

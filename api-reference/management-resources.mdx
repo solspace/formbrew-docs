@@ -86,6 +86,19 @@ Restoring requires `expectedSchemaVersion`, the form's `schemaVersion` as you re
 
 Any member can read versions, including an archived form's. Restoring requires the owner, admin, or editor role, and the form can't be archived. Management tokens need `forms:read` to read versions. To restore, they need `forms:edit`, plus `forms:origins` when the version's allowed origins differ from the current ones, and `security:edit` when its honeypot field name differs.
 
+## Form health
+
+| Method | Path | Behavior |
+| --- | --- | --- |
+| `GET` | `/forms/health` | Lists the health of every form in the workspace that isn't archived. |
+| `GET` | `/forms/{formId}/health` | Gets the form's health and its counts for `range`: `30d` (the default), `90d`, or `12m`. |
+
+`level` is `red` while something fails now, `amber` when something failed in the last 7 days and has since recovered, `green` when nothing did, and `grey` when the form is deactivated or has had no traffic yet. `reasons` says why, each with a `code`, a `message`, and a `target` to look at: a submission (`submissionId`), or the form's `webhooks`, `emails`, or `refused` requests. `computedAt` is when Formbrew last worked it out, about every 15 minutes.
+
+The form's response adds `counts` for whole UTC days up to today: submissions received, spam, held, released, and repeated; emails sent, delivered, bounced, complained, skipped, and failed; webhooks succeeded and given up; infected files; and refused loads and submissions. `refusals` lists the refused requests by `stage` and `code`. Each outcome counts on the day its submission arrived, and test submissions aren't counted. `countedFrom` is the first day with counts, and `lastSubmissionAt` when the latest submission arrived. See [Form health](/dashboard-guide/form-health).
+
+Any member who can read the form's submissions can read its health. Management tokens need `submissions:read` on the form; the list leaves out forms the token can't read submissions on.
+
 ## Staged changes
 
 | Method | Path | Behavior |

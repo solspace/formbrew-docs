@@ -35,6 +35,7 @@
             "pages": [
               "dashboard-guide/public-access",
               "dashboard-guide/submissions",
+              "dashboard-guide/form-health",
               "dashboard-guide/email-notifications",
               "dashboard-guide/captcha",
               "dashboard-guide/ai-spam-check",
