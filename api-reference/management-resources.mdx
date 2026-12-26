@@ -45,6 +45,8 @@ Creating a form requires `name`; slug, submit-button label, and success message 
 
 `duplicateDetectionEnabled`, on by default, decides whether a repeat of a submission within 10 minutes is answered as the first one instead of being stored again. See [Duplicate submissions](/integrations/submissions-and-errors#duplicate-submissions). `POST /forms`, `PATCH /forms/{formId}`, and the definition operation's `form` accept it, and it needs `forms:edit`.
 
+`silenceAlertDays`, `null` (off) by default, alerts the workspace's owner and admins when the form goes that many days without a submission, from 1 to 90. Test submissions and spam don't count. `PATCH /forms/{formId}` accepts it, and it needs `forms:edit`. See [Form health](/dashboard-guide/form-health#alerts).
+
 A form's `status` is `ACTIVE`, `DEACTIVATED`, or `ARCHIVED`. Only an `ACTIVE` form serves its definition and accepts submissions through the [Public API](/api-reference/public-overview#access-model). It also needs a matching allowed origin and a usable public form token. A `DEACTIVATED` form keeps its fields, allowed origins, and public form tokens.
 
 Setting `status` to `ACTIVE` checks that every field definition is valid. It doesn't require an allowed origin. You can replace origins with an empty array at any time, including on an active form. An empty body (`{}`) also clears the origins.
@@ -93,7 +95,7 @@ Any member can read versions, including an archived form's. Restoring requires t
 | `GET` | `/forms/health` | Lists the health of every form in the workspace that isn't archived. |
 | `GET` | `/forms/{formId}/health` | Gets the form's health and its counts for `range`: `30d` (the default), `90d`, or `12m`. |
 
-`level` is `red` while something fails now, `amber` when something failed in the last 7 days and has since recovered, `green` when nothing did, and `grey` when the form is deactivated or has had no traffic yet. `reasons` says why, each with a `code`, a `message`, and a `target` to look at: a submission (`submissionId`), or the form's `webhooks`, `emails`, or `refused` requests. `computedAt` is when Formbrew last worked it out, about every 15 minutes.
+`level` is `red` while something fails now (including `no_submissions`, a form that went longer without a submission than its `silenceAlertDays`), `amber` when something failed in the last 7 days and has since recovered, `green` when nothing did, and `grey` when the form is deactivated or has had no traffic yet. `reasons` says why, each with a `code`, a `message`, and a `target` to look at: a submission (`submissionId`), or the form's `webhooks`, `emails`, or `refused` requests. `computedAt` is when Formbrew last worked it out, about every 15 minutes.
 
 The form's response adds `counts` for whole UTC days up to today: submissions received, spam, held, released, and repeated; emails sent, delivered, bounced, complained, skipped, and failed; webhooks succeeded and given up; infected files; and refused loads and submissions. `refusals` lists the refused requests by `stage` and `code`. Each outcome counts on the day its submission arrived, and test submissions aren't counted. `countedFrom` is the first day with counts, and `lastSubmissionAt` when the latest submission arrived. See [Form health](/dashboard-guide/form-health).
 

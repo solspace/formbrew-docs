@@ -3746,6 +3746,553 @@
         }
       }
     },
+    "/management/v1/me/alert-preferences": {
+      "get": {
+        "operationId": "listAlertPreferences",
+        "summary": "List your switches for form alerts",
+        "tags": [
+          "Identity"
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "email": {
+                            "type": "boolean",
+                            "description": "Whether this alert is emailed to you."
+                          },
+                          "inApp": {
+                            "type": "boolean",
+                            "description": "Whether this alert appears in your notifications."
+                          },
+                          "kind": {
+                            "type": "string",
+                            "enum": [
+                              "webhook_failing",
+                              "email_bouncing",
+                              "origin_refused",
+                              "form_silent"
+                            ],
+                            "description": "webhook_failing: a webhook's delivery was given up, or 5 in a row failed. email_bouncing: a notification recipient bounced or complained. origin_refused: requests from an origin the form doesn't allow were refused 3 or more times in a day. form_silent: no submissions for the days the form's silenceAlertDays sets."
+                          }
+                        },
+                        "required": [
+                          "email",
+                          "inApp",
+                          "kind"
+                        ],
+                        "additionalProperties": false,
+                        "description": "Your switches for one kind of form alert. Both are on by default."
+                      }
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "details": {},
+                    "error": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "requestId": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error",
+                    "message"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "details": {},
+                    "error": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "requestId": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error",
+                    "message"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "details": {},
+                    "error": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "requestId": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error",
+                    "message"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "details": {},
+                    "error": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "requestId": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error",
+                    "message"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "details": {},
+                    "error": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "requestId": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error",
+                    "message"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "details": {},
+                    "error": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "requestId": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error",
+                    "message"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "details": {},
+                    "error": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "requestId": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error",
+                    "message"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "operationId": "updateAlertPreferences",
+        "summary": "Change your switches for form alerts",
+        "tags": [
+          "Identity"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "preferences": {
+                    "minItems": 1,
+                    "maxItems": 4,
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "email": {
+                          "type": "boolean",
+                          "description": "Whether this alert is emailed to you."
+                        },
+                        "inApp": {
+                          "type": "boolean",
+                          "description": "Whether this alert appears in your notifications."
+                        },
+                        "kind": {
+                          "type": "string",
+                          "enum": [
+                            "webhook_failing",
+                            "email_bouncing",
+                            "origin_refused",
+                            "form_silent"
+                          ],
+                          "description": "webhook_failing: a webhook's delivery was given up, or 5 in a row failed. email_bouncing: a notification recipient bounced or complained. origin_refused: requests from an origin the form doesn't allow were refused 3 or more times in a day. form_silent: no submissions for the days the form's silenceAlertDays sets."
+                        }
+                      },
+                      "required": [
+                        "email",
+                        "inApp",
+                        "kind"
+                      ],
+                      "description": "Your switches for one kind of form alert. Both are on by default."
+                    },
+                    "description": "The kinds to change; kinds left out stay as they are."
+                  }
+                },
+                "required": [
+                  "preferences"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "email": {
+                            "type": "boolean",
+                            "description": "Whether this alert is emailed to you."
+                          },
+                          "inApp": {
+                            "type": "boolean",
+                            "description": "Whether this alert appears in your notifications."
+                          },
+                          "kind": {
+                            "type": "string",
+                            "enum": [
+                              "webhook_failing",
+                              "email_bouncing",
+                              "origin_refused",
+                              "form_silent"
+                            ],
+                            "description": "webhook_failing: a webhook's delivery was given up, or 5 in a row failed. email_bouncing: a notification recipient bounced or complained. origin_refused: requests from an origin the form doesn't allow were refused 3 or more times in a day. form_silent: no submissions for the days the form's silenceAlertDays sets."
+                          }
+                        },
+                        "required": [
+                          "email",
+                          "inApp",
+                          "kind"
+                        ],
+                        "additionalProperties": false,
+                        "description": "Your switches for one kind of form alert. Both are on by default."
+                      }
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "details": {},
+                    "error": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "requestId": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error",
+                    "message"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "details": {},
+                    "error": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "requestId": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error",
+                    "message"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "details": {},
+                    "error": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "requestId": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error",
+                    "message"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "details": {},
+                    "error": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "requestId": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error",
+                    "message"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "details": {},
+                    "error": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "requestId": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error",
+                    "message"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "details": {},
+                    "error": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "requestId": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error",
+                    "message"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "details": {},
+                    "error": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "requestId": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error",
+                    "message"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/management/v1/notifications": {
       "get": {
         "operationId": "listNotifications",
@@ -31256,6 +31803,18 @@
                             "minimum": -9007199254740991,
                             "maximum": 9007199254740991
                           },
+                          "silenceAlertDays": {
+                            "anyOf": [
+                              {
+                                "type": "integer",
+                                "minimum": -9007199254740991,
+                                "maximum": 9007199254740991
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
                           "slug": {
                             "type": "string"
                           },
@@ -31297,6 +31856,7 @@
                           "id",
                           "name",
                           "schemaVersion",
+                          "silenceAlertDays",
                           "slug",
                           "status",
                           "submitButtonLabel",
@@ -33755,6 +34315,18 @@
                           "minimum": -9007199254740991,
                           "maximum": 9007199254740991
                         },
+                        "silenceAlertDays": {
+                          "anyOf": [
+                            {
+                              "type": "integer",
+                              "minimum": -9007199254740991,
+                              "maximum": 9007199254740991
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
                         "slug": {
                           "type": "string"
                         },
@@ -33796,6 +34368,7 @@
                         "id",
                         "name",
                         "schemaVersion",
+                        "silenceAlertDays",
                         "slug",
                         "status",
                         "submitButtonLabel",
@@ -36282,6 +36855,18 @@
                             "minimum": -9007199254740991,
                             "maximum": 9007199254740991
                           },
+                          "silenceAlertDays": {
+                            "anyOf": [
+                              {
+                                "type": "integer",
+                                "minimum": -9007199254740991,
+                                "maximum": 9007199254740991
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
                           "slug": {
                             "type": "string"
                           },
@@ -36323,6 +36908,7 @@
                           "id",
                           "name",
                           "schemaVersion",
+                          "silenceAlertDays",
                           "slug",
                           "status",
                           "submitButtonLabel",
@@ -38779,6 +39365,18 @@
                               "minimum": -9007199254740991,
                               "maximum": 9007199254740991
                             },
+                            "silenceAlertDays": {
+                              "anyOf": [
+                                {
+                                  "type": "integer",
+                                  "minimum": -9007199254740991,
+                                  "maximum": 9007199254740991
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
                             "slug": {
                               "type": "string"
                             },
@@ -38820,6 +39418,7 @@
                             "id",
                             "name",
                             "schemaVersion",
+                            "silenceAlertDays",
                             "slug",
                             "status",
                             "submitButtonLabel",
@@ -41714,6 +42313,18 @@
                               "minimum": -9007199254740991,
                               "maximum": 9007199254740991
                             },
+                            "silenceAlertDays": {
+                              "anyOf": [
+                                {
+                                  "type": "integer",
+                                  "minimum": -9007199254740991,
+                                  "maximum": 9007199254740991
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
                             "slug": {
                               "type": "string"
                             },
@@ -41755,6 +42366,7 @@
                             "id",
                             "name",
                             "schemaVersion",
+                            "silenceAlertDays",
                             "slug",
                             "status",
                             "submitButtonLabel",
@@ -44199,6 +44811,18 @@
                           "minimum": -9007199254740991,
                           "maximum": 9007199254740991
                         },
+                        "silenceAlertDays": {
+                          "anyOf": [
+                            {
+                              "type": "integer",
+                              "minimum": -9007199254740991,
+                              "maximum": 9007199254740991
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
                         "slug": {
                           "type": "string"
                         },
@@ -44240,6 +44864,7 @@
                         "id",
                         "name",
                         "schemaVersion",
+                        "silenceAlertDays",
                         "slug",
                         "status",
                         "submitButtonLabel",
@@ -44515,6 +45140,19 @@
                   "webMcpEnabled": {
                     "description": "Whether Formbrew's SDK and embed make the form a WebMCP tool, so an AI agent in a visitor's browser can fill it in; the visitor still sends it. A page's own webMcp option overrides it. On by default.",
                     "type": "boolean"
+                  },
+                  "silenceAlertDays": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 90
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "Alert the workspace's owner and admins when the form has had no submission for this many days, 1 to 90. null (the default) switches the alert off."
                   }
                 },
                 "additionalProperties": false,
@@ -46723,6 +47361,18 @@
                           "minimum": -9007199254740991,
                           "maximum": 9007199254740991
                         },
+                        "silenceAlertDays": {
+                          "anyOf": [
+                            {
+                              "type": "integer",
+                              "minimum": -9007199254740991,
+                              "maximum": 9007199254740991
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
                         "slug": {
                           "type": "string"
                         },
@@ -46764,6 +47414,7 @@
                         "id",
                         "name",
                         "schemaVersion",
+                        "silenceAlertDays",
                         "slug",
                         "status",
                         "submitButtonLabel",
@@ -49179,6 +49830,18 @@
                           "minimum": -9007199254740991,
                           "maximum": 9007199254740991
                         },
+                        "silenceAlertDays": {
+                          "anyOf": [
+                            {
+                              "type": "integer",
+                              "minimum": -9007199254740991,
+                              "maximum": 9007199254740991
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
                         "slug": {
                           "type": "string"
                         },
@@ -49220,6 +49883,7 @@
                         "id",
                         "name",
                         "schemaVersion",
+                        "silenceAlertDays",
                         "slug",
                         "status",
                         "submitButtonLabel",
@@ -51416,6 +52080,19 @@
                       "webMcpEnabled": {
                         "description": "Whether Formbrew's SDK and embed make the form a WebMCP tool, so an AI agent in a visitor's browser can fill it in; the visitor still sends it. A page's own webMcp option overrides it. On by default.",
                         "type": "boolean"
+                      },
+                      "silenceAlertDays": {
+                        "anyOf": [
+                          {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 90
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ],
+                        "description": "Alert the workspace's owner and admins when the form has had no submission for this many days, 1 to 90. null (the default) switches the alert off."
                       }
                     },
                     "additionalProperties": false,
@@ -53654,6 +54331,18 @@
                               "minimum": -9007199254740991,
                               "maximum": 9007199254740991
                             },
+                            "silenceAlertDays": {
+                              "anyOf": [
+                                {
+                                  "type": "integer",
+                                  "minimum": -9007199254740991,
+                                  "maximum": 9007199254740991
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
                             "slug": {
                               "type": "string"
                             },
@@ -53695,6 +54384,7 @@
                             "id",
                             "name",
                             "schemaVersion",
+                            "silenceAlertDays",
                             "slug",
                             "status",
                             "submitButtonLabel",
@@ -56213,6 +56903,18 @@
                           "minimum": -9007199254740991,
                           "maximum": 9007199254740991
                         },
+                        "silenceAlertDays": {
+                          "anyOf": [
+                            {
+                              "type": "integer",
+                              "minimum": -9007199254740991,
+                              "maximum": 9007199254740991
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
                         "slug": {
                           "type": "string"
                         },
@@ -56254,6 +56956,7 @@
                         "id",
                         "name",
                         "schemaVersion",
+                        "silenceAlertDays",
                         "slug",
                         "status",
                         "submitButtonLabel",
@@ -58672,6 +59375,18 @@
                           "minimum": -9007199254740991,
                           "maximum": 9007199254740991
                         },
+                        "silenceAlertDays": {
+                          "anyOf": [
+                            {
+                              "type": "integer",
+                              "minimum": -9007199254740991,
+                              "maximum": 9007199254740991
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
                         "slug": {
                           "type": "string"
                         },
@@ -58713,6 +59428,7 @@
                         "id",
                         "name",
                         "schemaVersion",
+                        "silenceAlertDays",
                         "slug",
                         "status",
                         "submitButtonLabel",
@@ -62894,6 +63610,18 @@
                               "minimum": -9007199254740991,
                               "maximum": 9007199254740991
                             },
+                            "silenceAlertDays": {
+                              "anyOf": [
+                                {
+                                  "type": "integer",
+                                  "minimum": -9007199254740991,
+                                  "maximum": 9007199254740991
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
                             "slug": {
                               "type": "string"
                             },
@@ -62935,6 +63663,7 @@
                             "id",
                             "name",
                             "schemaVersion",
+                            "silenceAlertDays",
                             "slug",
                             "status",
                             "submitButtonLabel",
@@ -63310,6 +64039,7 @@
                                     "webhook_failing",
                                     "recipient_bouncing",
                                     "origin_refused",
+                                    "no_submissions",
                                     "recent_failures",
                                     "form_off",
                                     "no_traffic"
@@ -63686,6 +64416,7 @@
                                   "webhook_failing",
                                   "recipient_bouncing",
                                   "origin_refused",
+                                  "no_submissions",
                                   "recent_failures",
                                   "form_off",
                                   "no_traffic"
@@ -66736,6 +67467,18 @@
                                   "minimum": -9007199254740991,
                                   "maximum": 9007199254740991
                                 },
+                                "silenceAlertDays": {
+                                  "anyOf": [
+                                    {
+                                      "type": "integer",
+                                      "minimum": -9007199254740991,
+                                      "maximum": 9007199254740991
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ]
+                                },
                                 "slug": {
                                   "type": "string"
                                 },
@@ -66777,6 +67520,7 @@
                                 "id",
                                 "name",
                                 "schemaVersion",
+                                "silenceAlertDays",
                                 "slug",
                                 "status",
                                 "submitButtonLabel",
@@ -71857,6 +72601,18 @@
                                       "minimum": -9007199254740991,
                                       "maximum": 9007199254740991
                                     },
+                                    "silenceAlertDays": {
+                                      "anyOf": [
+                                        {
+                                          "type": "integer",
+                                          "minimum": -9007199254740991,
+                                          "maximum": 9007199254740991
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    },
                                     "slug": {
                                       "type": "string"
                                     },
@@ -71898,6 +72654,7 @@
                                     "id",
                                     "name",
                                     "schemaVersion",
+                                    "silenceAlertDays",
                                     "slug",
                                     "status",
                                     "submitButtonLabel",
@@ -75068,6 +75825,18 @@
                                   "minimum": -9007199254740991,
                                   "maximum": 9007199254740991
                                 },
+                                "silenceAlertDays": {
+                                  "anyOf": [
+                                    {
+                                      "type": "integer",
+                                      "minimum": -9007199254740991,
+                                      "maximum": 9007199254740991
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ]
+                                },
                                 "slug": {
                                   "type": "string"
                                 },
@@ -75109,6 +75878,7 @@
                                 "id",
                                 "name",
                                 "schemaVersion",
+                                "silenceAlertDays",
                                 "slug",
                                 "status",
                                 "submitButtonLabel",
@@ -78207,6 +78977,18 @@
                               "minimum": -9007199254740991,
                               "maximum": 9007199254740991
                             },
+                            "silenceAlertDays": {
+                              "anyOf": [
+                                {
+                                  "type": "integer",
+                                  "minimum": -9007199254740991,
+                                  "maximum": 9007199254740991
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
                             "slug": {
                               "type": "string"
                             },
@@ -78248,6 +79030,7 @@
                             "id",
                             "name",
                             "schemaVersion",
+                            "silenceAlertDays",
                             "slug",
                             "status",
                             "submitButtonLabel",

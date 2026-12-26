@@ -1,6 +1,6 @@
 ---
 title: "Form health"
-description: "See whether a form is working: what's failing now, what failed recently, and what happened to its submissions, emails, webhooks, and refused requests by day."
+description: "See whether a form is working: what's failing now, what failed recently, what happened to its submissions, emails, webhooks, and refused requests by day, and the alerts that tell you when it stops."
 ---
 
 Formbrew checks each form about every 15 minutes and keeps a daily count of what happened to its submissions. Use it to see that a form works, and to show a client that it does, without reading submissions one by one.
@@ -13,7 +13,7 @@ Each row on the **Forms** page shows a dot with the form's health:
 
 | Dot | Means |
 | --- | --- |
-| Red, **Failing now** | Something fails now: a webhook's latest delivery failed, a notification recipient's latest email bounced or was reported as spam, or Formbrew stopped sending to the recipient, or a website was refused in the last 24 hours because the form doesn't allow its origin. |
+| Red, **Failing now** | Something fails now: a webhook's latest delivery failed, a notification recipient's latest email bounced or was reported as spam, or Formbrew stopped sending to the recipient, a website was refused in the last 24 hours because the form doesn't allow its origin, or the form went longer without a submission than its [no-submissions alert](#alert-when-no-submissions-arrive) allows. |
 | Amber, **Failed recently** | One of those happened in the last 7 days, and has since recovered. |
 | Green | Nothing failed in the last 7 days. |
 | Grey | The form is deactivated, or has had no submissions or refused requests yet. |
@@ -36,6 +36,25 @@ Formbrew counts each email, webhook, and file on the day its submission arrived,
 
 Formbrew keeps the daily counts for 13 months. Refused requests themselves are kept for 30 days, so a form's refused counts start at most 30 days before Formbrew first counted the form. To see one submission's emails and webhooks in full, open it and look at [**Delivery**](/dashboard-guide/submissions#delivery).
 
+## Alerts
+
+Formbrew tells the workspace's owner and admins when a form stops working, in their notifications and by email:
+
+| Alert | When |
+| --- | --- |
+| **Webhook failing** | A webhook gave up a delivery after every retry, or its last 5 deliveries failed. |
+| **Email bouncing** | An email to one of the form's recipients bounced or was reported as spam, so Formbrew stopped sending to the address, or its last 3 emails bounced. |
+| **Refused on a site** | Requests from a website the form doesn't allow were refused 3 or more times in a day, as after a move to a new domain. |
+| **No submissions** | The form went the days you set without a submission. Off unless you switch it on. |
+
+Each alert comes once, and clears itself when the problem ends: the webhook delivers again, the address stops bouncing, the website isn't refused for 24 hours, or a submission arrives. If the problem comes back later, you're alerted again. A refused website alerts a form at most once in 30 days, and a form gets at most one such alert a day, so requests from made-up sites can't flood your inbox. The email doesn't name the website; open the form's refused requests to see it.
+
+Editors and viewers don't get alerts. To choose which alerts you get, and whether in the app, by email, or both, open **Notifications** from the bell and use **Form alerts** below the list. Your choice applies in every workspace.
+
+### Alert when no submissions arrive
+
+On the form's **Health** tab, choose how long the form can go without a submission before the owner and admins hear about it: from 1 to 90 days, or **Off**. Test submissions and spam don't count. The choice saves at once. Viewers can't change it.
+
 ## For agents and the API
 
-Agents read the same health with the MCP tool [`get_form_health`](/agents/mcp#submissions), and the Management API returns it from `GET /forms/{formId}/health` and, for every form in the workspace, `GET /forms/health`. See [Management API resources](/api-reference/management-resources#form-health).
+Agents read the same health with the MCP tool [`get_form_health`](/agents/mcp#submissions), and the Management API returns it from `GET /forms/{formId}/health` and, for every form in the workspace, `GET /forms/health`. See [Management API resources](/api-reference/management-resources#form-health). Agents see alerts with `list_notifications`, and set the silence alert with `update_form_settings` or `PATCH /forms/{formId}` and `silenceAlertDays`.
